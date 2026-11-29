@@ -1,0 +1,243 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns, arrows.meta}
+
+\newtheorem{remark}{Замечание}
+
+\begin{document}
+
+\section*{Задача 15}
+
+\textbf{Условие:}
+\[
+\int_0^1 x\,dt \to \operatorname{extr}, \quad |\ddot{x}| \le 2, \quad x(0) + x(1) = 0, \quad \dot{x}(0) + \dot{x}(1) = 1.
+\]
+
+\subsection*{1. Приведение к задаче оптимального управления}
+
+Замена переменных: \(x_1 = x\), \(x_2 = \dot{x}\), управление \(u = \ddot{x}\), \(u \in [-2, 2]\):
+\[
+\int_0^1 x_1\,dt \to \operatorname{extr}; \quad \dot{x}_1 = x_2, \quad \dot{x}_2 = u, \quad u \in [-2, 2],
+\]
+\[
+x_1(0) + x_1(1) = 0, \quad x_2(0) + x_2(1) = 1.
+\]
+
+\subsection*{2. Функция Лагранжа}
+
+\[
+\mathscr{L} = \int_0^1 \bigl[\lambda_0 x_1 + p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)\bigr]\,dt
++ \lambda_1\bigl(x_1(0) + x_1(1)\bigr)
++ \lambda_2\bigl(x_2(0) + x_2(1) - 1\bigr).
+\]
+
+\subsection*{3. Необходимые условия}
+
+\textbf{а) Уравнения Эйлера} для \(L = \lambda_0 x_1 + p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)\):
+\begin{align*}
+\dot{p}_1 &= \lambda_0 \implies p_1(t) = \lambda_0 t + C_1, \\
+\dot{p}_2 &= -p_1 \implies p_2(t) = -\frac{\lambda_0}{2}t^2 - C_1 t + C_2.
+\end{align*}
+\textbf{б) Условия трансверсальности.} Терминант
+\[
+l = \lambda_1(x_1(0) + x_1(1)) + \lambda_2(x_2(0) + x_2(1) - 1):
+\]
+\[
+p_1(0) = \lambda_1, \quad p_1(1) = -\lambda_1, \quad p_2(0) = \lambda_2, \quad p_2(1) = -\lambda_2.
+\]
+
+Из \(p_1(0) + p_1(1) = 0\):
+\[
+C_1 + (\lambda_0 + C_1) = 0 \implies 2C_1 + \lambda_0 = 0. \tag{1}
+\]
+
+Из \(p_2(0) + p_2(1) = 0\):
+\[
+C_2 + \left(-\frac{\lambda_0}{2} - C_1 + C_2\right) = 0
+\implies 2C_2 - C_1 - \frac{\lambda_0}{2} = 0. \tag{2}
+\]
+
+\textbf{в) Оптимальность по \(u\).} Минимизируем функцию Понтрягина по управлению:
+\[
+\min_{u \in [-2, 2]} \bigl(-p_2(t)u\bigr).
+\]
+Для найденного \(p_2\):
+\[
+p_2(t)=\frac{t(1-t)}2.
+\]
+На отрезке \([0,1]\) имеем \(p_2(t)\ge 0\), причём
+\[
+p_2(t)>0 \quad \text{при } t\in(0,1),
+\qquad
+p_2(0)=p_2(1)=0.
+\]
+Поэтому
+\[
+\min_{u\in[-2,2]}\bigl(-p_2(t)u\bigr)
+=
+\begin{cases}
+-2p_2(t), & 0<t<1,\\[2mm]
+0, & t=0,\ t=1.
+\end{cases}
+\]
+Значит, внутри интервала оптимальное управление равно
+\[
+\hat u(t)=2,\qquad 0<t<1.
+\]
+На концах \(t=0\) и \(t=1\) значение управления не влияет на функционал, так как \(p_2(0)=p_2(1)=0\).
+
+В общем случае условие минимума даёт
+\[
+\hat u(t)=2\operatorname{sign}p_2(t).
+\]
+То есть если бы \(p_2(t)<0\), то минимум достигался бы при \(u=-2\). В нашей задаче \(p_2(t)\ge0\), поэтому всюду внутри \((0,1)\) получаем \(\hat u(t)=2\).
+
+\vspace{0.5cm}
+\begin{center}
+% ==================== ГРАФИК 1 (ВЫБОР УПРАВЛЕНИЯ) ====================
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    width=11cm, height=7.5cm,
+    xmin=-3, xmax=5.5,
+    ymin=-2.5, ymax=3.5,
+    xlabel={\(u\)},
+    xtick={-2, 2},
+    xticklabels={\(-2\), \(2\)},
+    ytick=\empty,
+    clip=false,
+    axis line style={thick, -stealth}
+]
+% Пунктирные вертикальные линии
+\draw[dashed, gray] (axis cs:-2, -2.2) -- (axis cs:-2, 2.2);
+\draw[dashed, gray] (axis cs:2, -2.2) -- (axis cs:2, 2.2);
+
+% Красная линия по оси u от -2 до 2
+\draw[red, line width=1.5pt] (axis cs:-2,0) -- (axis cs:2,0);
+
+% Перекрестие (две прямые)
+\addplot[thick, black, domain=-2:2, samples=2] {-x};
+\addplot[thick, black, domain=-2:2, samples=2] {x};
+
+% Красная пунктирная линия (подпись поднята выше и сдвинута правее)
+\draw[red, densely dotted, thick] (axis cs:0,0) -- (axis cs:3.5,0) node[pos=0.85, above, text=red] {\(p_2(t) = 0\)};
+
+% Точка минимума
+\filldraw[black] (axis cs:2,-2) circle (1.5pt) node[right] {\(-p_2(t)\)};
+
+% Текст вверху (опущен чуть ниже к пересечению)
+\node[anchor=south west, align=left] at (axis cs:2, 1.9) {\(-p_2(t)u, \ -p_2(t)>0, \ p_2(t) = \lambda_1(t^2 - t)\)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{1cm}
+
+% ==================== ГРАФИК 2 (ЗНАК p2(t)) ====================
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    width=9cm, height=5.5cm,
+    xmin=-0.5, xmax=2.0,
+    ymin=-1.2, ymax=0.8,
+    xlabel={\(t\)},
+    xtick={0, 1},
+    xticklabels={\(0\), \(1\)},
+    ytick=\empty,
+    clip=false,
+    axis line style={thick, -stealth}
+]
+% Пунктирная вертикальная линия
+\draw[dashed, gray] (axis cs:1, -1.2) -- (axis cs:1, 0.8);
+
+% Парабола с заливкой
+\addplot[thick, black, domain=0:1, samples=100, fill=blue!5] {-3*x*(1-x)} \closedcycle;
+
+% Вершина параболы
+\filldraw[black] (axis cs:0.5, -0.75) circle (1.2pt);
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+
+\textbf{г) Нормальность.} Рассмотрим случай \(\lambda_0 = 0\). Из (1): \(C_1 = 0\). Из (2): \(C_2 = 0\). Тогда \(p_1 \equiv 0\), \(p_2 \equiv 0\) — противоречие с нетривиальностью множителей.
+
+\(\Rightarrow \lambda_0 \neq 0\), нормируем \(\lambda_0 = 1\). Тогда из (1): \(C_1 = -1/2\). Из (2): \(C_2 = 0\).
+
+\[
+p_1(t) = t - \frac{1}{2}, \qquad
+p_2(t) = -\frac{t^2}{2} + \frac{t}{2} = \frac{t(1-t)}{2}.
+\]
+
+Заметим, что \(p_2(t) = \frac{t(1-t)}{2} \ge 0\) на \([0, 1]\), причём \(p_2(t) > 0\) при \(t \in (0, 1)\).\\
+
+Следовательно, \(\hat{u}(t) = 2\) на \((0, 1)\).
+
+\subsection*{4. Нахождение экстремали}
+
+При \(u = 2\):
+\[
+\ddot{x} = 2 \implies \dot{x}(t) = 2t + C_1, \quad x(t) = t^2 + C_1 t + C_2.
+\]
+
+Из граничных условий:
+\[
+\dot{x}(0) + \dot{x}(1) = 1 \implies C_1 + (2 + C_1) = 1 \implies C_1 = -\frac{1}{2}.
+\]
+\[
+x(0) + x(1) = 0 \implies C_2 + \left(1 - \frac{1}{2} + C_2\right) = 0 \implies C_2 = -\frac{1}{4}.
+\]
+
+\[
+\hat{x}(t) = t^2 - \frac{t}{2} - \frac{1}{4}.
+\]
+
+\subsection*{5. Значение функционала}
+
+\[
+J[\hat{x}] = \int_0^1 \left(t^2 - \frac{t}{2} - \frac{1}{4}\right)dt
+= \frac{1}{3} - \frac{1}{4} - \frac{1}{4} = -\frac{1}{6}.
+\]
+
+\subsection*{6. Проверка второй экстремали (максимум)}
+
+Рассмотрим случай \(u = -2\) (противоположное управление):
+\[
+\ddot{x} = -2 \implies \dot{x}(t) = -2t + C_1, \quad x(t) = -t^2 + C_1 t + C_2.
+\]
+
+Из граничных условий:
+\[
+\dot{x}(0) + \dot{x}(1) = 1 \implies C_1 + (-2 + C_1) = 1 \implies C_1 = \frac{3}{2}.
+\]
+\[
+x(0) + x(1) = 0 \implies C_2 + \left(-1 + \frac{3}{2} + C_2\right) = 0 \implies C_2 = -\frac{1}{4}.
+\]
+
+\[
+\tilde{x}(t) = -t^2 + \frac{3t}{2} - \frac{1}{4}.
+\]
+
+\[
+J[\tilde{x}] = \int_0^1 \left(-t^2 + \frac{3t}{2} - \frac{1}{4}\right)dt
+= -\frac{1}{3} + \frac{3}{4} - \frac{1}{4} = \frac{1}{6}.
+\]
+
+\subsection*{Ответ}
+
+\[
+\boxed{\hat{x}(t) = t^2 - \frac{t}{2} - \frac{1}{4}, \quad J_{\min} = -\frac{1}{6}.}
+\]
+\[
+\boxed{\tilde{x}(t) = -t^2 + \frac{3t}{2} - \frac{1}{4}, \quad J_{\max} = \frac{1}{6}.}
+\]
+
+\end{document}

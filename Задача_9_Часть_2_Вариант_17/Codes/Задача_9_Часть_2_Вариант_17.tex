@@ -1,30 +1,19 @@
 \documentclass[12pt,a4paper,fleqn]{article}
 
-%------------------------------------------------
-% Кодировки и шрифты
-%------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T2A]{fontenc}
 \usepackage[russian]{babel}
 \usepackage{amsmath,amssymb,mathtools}
-
-%------------------------------------------------
-% Оформление, отступы и выравнивание
-%------------------------------------------------
 \usepackage{geometry}
 \geometry{left=20mm,right=20mm,top=20mm,bottom=20mm}
-
 \usepackage{setspace}
 \onehalfspacing
-
 \usepackage{enumitem}
 \setlist[enumerate,itemize]{leftmargin=*}
-
 \raggedright
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
 \setlength{\mathindent}{0pt}
-
 \allowdisplaybreaks
 
 \begin{document}
@@ -38,110 +27,111 @@
 & g(x):=\int_0^1 x^2\,dt-1\ge 0,\qquad x(0)=x(1)=0. &
 \end{flalign*}
 
-\section*{2. Необходимые условия (KKT)}
+\section*{2. Этап I. Условия KKT для неравенства $g(x)\ge 0$}
 
-Лагранжиан для \(g(x)\ge0\):
+Лагранжиан $g(x)\ge 0$:
 \begin{flalign*}
-& \mathcal L[x,\mu]=J[x]-\mu g(x)=\int_0^1\bigl(\dot x^2-\mu x^2\bigr)\,dt+\mu,\quad \mu\ge0, & \\
-& \mu\left(\int_0^1 x^2\,dt-1\right)=0. &
+& \mathcal L_{\text{KKT}}[x,\mu]=J[x]-\mu\, g(x)=\int_0^1\bigl(\dot x^2-\mu x^2\bigr)\,dt+\mu,\quad \mu\ge0, & \\
+& \mu\cdot g(x)=0 \quad \text{(условие дополняющей нежёсткости)}. &
 \end{flalign*}
 
-Вариация:
+Вариация по $x$:
 \begin{flalign*}
-& \delta \mathcal L=2\int_0^1\bigl(\dot x\,\delta\dot x-\mu x\,\delta x\bigr)\,dt=-2\int_0^1\bigl(\ddot x+\mu x\bigr)\delta x\,dt, & \\
+& \delta \mathcal L_{\text{KKT}}=2\int_0^1\bigl(\dot x\,\delta\dot x-\mu x\,\delta x\bigr)\,dt
+=-2\int_0^1\bigl(\ddot x+\mu x\bigr)\delta x\,dt, & \\
 & \delta x(0)=\delta x(1)=0\;\Rightarrow\;\ddot x+\mu x=0. &
 \end{flalign*}
 
 \section*{3. Обоснование активности ограничения}
 
-\textbf{Предположим, что ограничение неактивно:} \(\int_0^1 x^2\,dt>1\).
+\textbf{Предположим, что ограничение неактивно:} $g(x)>0$, т.\,е. $\int_0^1 x^2\,dt>1$.
 
-Тогда по условию дополняющей нежёсткости \(\mu=0\), и уравнение Эйлера даёт:
+Тогда по условию дополняющей нежёсткости $\mu=0$, и уравнение Эйлера даёт:
 \begin{flalign*}
 & \ddot x=0,\quad x(0)=x(1)=0\;\Rightarrow\;x\equiv 0. &
 \end{flalign*}
 
-Но тогда \(\int_0^1 x^2\,dt=0<1\), что противоречит допустимости \(x\).
+Но тогда $\int_0^1 x^2\,dt=0<1$, что противоречит допустимости $x$.
 
-\(\Rightarrow\) \textbf{ограничение активно:} \(\int_0^1 x^2\,dt=1,\quad \mu>0.\)
-
-\section*{4. Сведение к задаче Лагранжа}
-
-Так как ограничение активно (\(\int_0^1 x^2 dt = 1\)), переходим к задаче с дифференциальной связью. Введём замену \(u = \dot{x}\):
+$\Rightarrow$ \textbf{ограничение активно:}
 \begin{flalign*}
-& J = \int_0^1 u^2 dt \to \operatorname{extr}, & \\
-& \dot{x} - u = 0, \quad x(0)=x(1)=0, \quad \int_0^1 x^2 dt = 1. &
+& g(x)=0,\quad \text{т.\,е.}\ \int_0^1 x^2\,dt=1,\qquad \mu>0. &
 \end{flalign*}
+\begin{center}
+\newpage
+\textbf{Пояснения:}
+
+\vspace{0.3cm}
+
+$\underbrace{g(x)\ge 0 \xrightarrow{\text{KKT}} \mu,\ \text{доказали } g(x)=0}_{\text{Этап I}} \quad\Longrightarrow\quad \underbrace{g(x)=0 \xrightarrow{\text{Принцип Лагранжа}} \lambda_0,\lambda,\ \text{доказали } \lambda_0=1}_{\text{Этап II}}$
+
+\end{center}
+\section*{4. Этап II. Принцип Лагранжа для равенства $g(x)=0$}
+
+Теперь ограничение стало \emph{равенством}. Переходим к принципу Лагранжа.
+
+Введём управление $u=\dot x$ и дифференциальную связь $\dot x - u = 0$. Задача:
+\begin{flalign*}
+& J=\int_0^1 u^2\,dt\to\operatorname{extr}, & \\
+& \dot x - u = 0,\quad x(0)=x(1)=0,\quad \int_0^1 x^2\,dt = 1. &
+\end{flalign*}
+
 Функция Лагранжа:
 \begin{flalign*}
-& L = \lambda_0 u^2 + p(t)(\dot{x} - u) + \lambda x^2. &
+& \Lambda = \lambda_0\int_0^1 u^2\,dt + \lambda\left(\int_0^1 x^2\,dt - 1\right) + \int_0^1 p(t)(\dot x - u)\,dt, & \\
+& \lambda_0\ge 0,\quad (\lambda_0,\lambda,p(\cdot))\neq 0. &
 \end{flalign*}
 
-\textbf{Интегрант:}
+Интегрант:
 \begin{flalign*}
-& \mathcal{L}(t, x, \dot{x}, u, p, \lambda_0, \lambda) = \lambda_0 u^2 + p(t)(\dot{x} - u) + \lambda x^2. &
+& \mathcal{L}(t,x,\dot x,u,p) = \lambda_0 u^2 + p(t)(\dot x - u) + \lambda x^2. &
 \end{flalign*}
 
-\textbf{Терминант:}
+Терминант: $l(x(0),x(1))=0$ (концы фиксированы).
+
+\section*{5. Необходимые условия принципа Лагранжа}
+
+1. \textbf{Уравнение Эйлера для $x$:}
 \begin{flalign*}
-& l(x(0), x(1)) = 0 \quad \text{(отсутствует, так как концы фиксированы: } x(0)=x(1)=0\text{)}. &
+& \frac{d}{dt}\mathcal{L}_{\dot x} = \mathcal{L}_x \;\Rightarrow\; \dot p = 2\lambda x. &
 \end{flalign*}
-Множители: \(\lambda_0, \lambda\) и \(p(t)\).
-\section*{5. Необходимые условия}
 
-1. \textbf{Уравнения Эйлера:}
+2. \textbf{Трансверсальность:} концы фиксированы ($x(0)=x(1)=0$), поэтому $\delta x(0)=\delta x(1)=0$ и граничные условия для $p$ не возникают.
+
+3. \textbf{Стационарность по $u$:}
 \begin{flalign*}
-& \frac{d}{dt}L_{\dot{x}} = L_x \;\Rightarrow\; \dot{p} = 2\lambda x. &
+& \mathcal{L}_u = 0 \;\Rightarrow\; 2\lambda_0 u - p = 0 \;\Rightarrow\; p = 2\lambda_0 u = 2\lambda_0 \dot x. &
 \end{flalign*}
+Усиленное условие Лежандра: $\mathcal{L}_{uu} = 2\lambda_0 > 0$ при $\lambda_0 > 0$.
 
-2. \textbf{Трансверсальность по \(x\):}
-\begin{flalign*}
-& L_{\dot{x}}(t_k) = (-1)^k l_{x(t_k)},\quad k=0,1. &
-\end{flalign*}
-Концы фиксированы: \(x(0)=x(1)=0 \;\Rightarrow\; \delta x(0)=\delta x(1)=0 \;\Rightarrow\; \bigl[L_{\dot{x}}\delta x\bigr]_0^1=0.\)
-
-3. \textbf{Оптимальность по \(u\):}
-\begin{flalign*}
-& L_u = 0 \;\Rightarrow\; 2\lambda_0 u - p = 0 \;\Rightarrow\; p = 2\lambda_0 u. &
-\end{flalign*}
-\(L_{uu} = 2\lambda_0 > 0\) при \(\lambda_0 > 0 \;\Rightarrow\; u\) доставляет минимум \(L\) по \(u\).
-
-4. \textbf{Согласование знаков:} \(\lambda_0 \ge 0\); \(\lambda\) любого знака.
-
-\newpage
 \section*{6. Исследование нормальности}
 
-\textbf{Случай \(\lambda_0=0\):}
+\textbf{Случай $\lambda_0=0$:}
 \begin{flalign*}
-& p\equiv 0 \;\Rightarrow\; \lambda x\equiv 0. &
+& p\equiv 0 \;\Rightarrow\; \dot p = 0 \;\Rightarrow\; 2\lambda x \equiv 0. &
 \end{flalign*}
-Так как по ограничению \(x\not\equiv 0\), то \(\lambda=0\), и все множители нулевые — невозможно.
+Так как $x\not\equiv 0$ (иначе $\int x^2\,dt=0\neq 1$), то $\lambda=0$. Получаем $(\lambda_0,\lambda,p)\equiv(0,0,0)$ — противоречие с нетривиальностью множителей.
 
-\textbf{Случай \(\lambda_0\neq 0\):}
+$\Rightarrow$ \textbf{задача нормальна:} $\lambda_0>0$.
 
-Если \(\lambda_0>0\), то можно разделить все уравнения на \(\lambda_0\) и переобозначить \(\lambda/\lambda_0\) как новую \(\lambda\). Полагаем \(\lambda_0=1\):
+Нормируем $\lambda_0=1$ (делим все уравнения на $\lambda_0$ и переобозначаем $\lambda/\lambda_0\to\lambda$):
 \begin{flalign*}
-& \lambda_0=1 \;\Rightarrow\; p=2\dot x,\quad \dot p=2\ddot x. &
+& p = 2\dot x,\quad \dot p = 2\ddot x,\quad \dot p = 2\lambda x \;\Rightarrow\; \ddot x = \lambda x. &
 \end{flalign*}
-Из \(\dot p=2\lambda x\) получаем
-\begin{flalign*}
-& \ddot x=\lambda x,\qquad x(0)=x(1)=0. &
-\end{flalign*}
-
-Усиленнное условие Лежандра: \(L_{uu}=2>0\).\\
-\vspace{0.5 cm}
-Кандидаты на экстремум — все \(x_n(t)=\pm\sqrt2\sin(\pi n t)\), \(n\in\mathbb{N}\).
 
 \section*{7. Краевая задача}
 
 \begin{flalign*}
-& \ddot x-\lambda x=0,\quad \lambda=-\omega^2 \;\Rightarrow\; \ddot x+\omega^2 x=0, & \\
-& x(t)=A\cos\omega t+B\sin\omega t, & \\
-& x(0)=0 \;\Rightarrow\; A=0 \;\Rightarrow\; x(t)=B\sin\omega t, & \\
-& x(1)=0 \;\Rightarrow\; B\sin\omega=0,\ B\neq0 \;\Rightarrow\; \omega=\pi n,\ n=1,2,\dots &
+& \ddot x - \lambda x = 0,\quad x(0)=x(1)=0. &
+\end{flalign*}
+
+При $\lambda\ge 0$ нетривиальных решений нет. Полагаем $\lambda=-\omega^2<0$:
+\begin{flalign*}
+& \ddot x + \omega^2 x = 0 \;\Rightarrow\; x(t)=A\cos\omega t+B\sin\omega t, & \\
+& x(0)=0 \Rightarrow A=0,\quad x(1)=0 \Rightarrow B\sin\omega=0,\ B\neq0 \Rightarrow \omega=\pi n,\ n\in\mathbb{N}. &
 \end{flalign*}
 \begin{flalign*}
-& \lambda=-\pi^2 n^2,\qquad x_n(t)=B\sin(\pi n t). &
+& \lambda_n=-\pi^2 n^2,\qquad x_n(t)=B\sin(\pi n t). &
 \end{flalign*}
 
 \section*{8. Интегральное ограничение}
@@ -156,50 +146,36 @@
 
 \section*{9. Достаточность}
 
-\textbf{9.1. Неравенство Виртингера}
-
-\(x\in C^1[0,1],\ x(0)=x(1)=0\):
+\textbf{9.1. Неравенство Виртингера.} Для $x\in C^1[0,1]$, $x(0)=x(1)=0$:
 \begin{flalign*}
-& \int_0^1 x^2\,dt\le\frac{1}{\pi^2}\int_0^1\dot x^2\,dt,\qquad =\,\Leftrightarrow\,x(t)=C\sin(\pi t). &
+& \int_0^1 x^2\,dt\le\frac{1}{\pi^2}\int_0^1\dot x^2\,dt,\qquad \text{равенство}\Leftrightarrow x(t)=C\sin(\pi t). &
 \end{flalign*}
 
-Оценка $J[x]$ через $\int_0^1 x^2\,dt$:
+Отсюда:
 \begin{flalign*}
-& J[x]\ge\pi^2\int_0^1 x^2\,dt\ge\pi^2, & \\
-& J[x]=\pi^2\;\Leftrightarrow\;\int_0^1 x^2\,dt=1\ \wedge\ x=C\sin(\pi t)\;\Rightarrow\;\frac{C^2}{2}=1\;\Rightarrow\;C=\pm\sqrt2. &
+& J[x]=\int_0^1\dot x^2\,dt\ge\pi^2\int_0^1 x^2\,dt=\pi^2\cdot 1=\pi^2, & \\
+& J[x]=\pi^2\;\Leftrightarrow\; x(t)=C\sin(\pi t),\ \frac{C^2}{2}=1\;\Rightarrow\;C=\pm\sqrt2. &
 \end{flalign*}
 
-\textbf{9.2. Разложение $J[\hat x + h]$.}
-
-Пусть \(x(t) = \hat x(t) + h(t)\) — допустимая функция (\(h(0)=h(1)=0\), \(\int_0^1 (\hat x+h)^2 dt = 1\)). Тогда:
+\textbf{9.2. Разложение $J[\hat x + h]$.} Пусть $x=\hat x+h$ — допустимая функция ($h(0)=h(1)=0$, $\int(\hat x+h)^2\,dt=1$). Тогда:
 \begin{flalign*}
-& J[x] = \int_0^1 (\dot{\hat x}+\dot h)^2 dt = J[\hat x] + 2\int_0^1 \dot{\hat x}\dot h\,dt + \int_0^1 \dot h^2 dt. &
+& J[x] = J[\hat x] + 2\int_0^1 \dot{\hat x}\dot h\,dt + \int_0^1 \dot h^2\,dt. &
 \end{flalign*}
-Интегрируем по частям:
+Интегрируя по частям и используя $\ddot{\hat x}=-\pi^2\hat x$:
 \begin{flalign*}
-& \int_0^1 \dot{\hat x}\dot h\,dt = \dot{\hat x}h\big|_0^1 - \int_0^1 \ddot{\hat x}h\,dt = -\int_0^1 \ddot{\hat x}h\,dt. &
+& 2\int_0^1 \dot{\hat x}\dot h\,dt = -2\int_0^1 \ddot{\hat x}\,h\,dt = 2\pi^2\int_0^1 \hat x\,h\,dt. &
 \end{flalign*}
-Так как \(\hat x = \pm\sqrt2\sin(\pi t)\), то \(\ddot{\hat x} = -\pi^2\hat x\), и:
+Из $\int(\hat x+h)^2\,dt=1$ и $\int\hat x^2\,dt=1$:
 \begin{flalign*}
-& 2\int_0^1 \dot{\hat x}\dot h\,dt = 2\pi^2\int_0^1 \hat x h\,dt. &
-\end{flalign*}
-Из условия \(\int_0^1 (\hat x+h)^2 dt = 1\) и \(\int_0^1 \hat x^2 dt = 1\):
-\begin{flalign*}
-& 2\int_0^1 \hat x h\,dt + \int_0^1 h^2 dt = 0 \;\Rightarrow\; \int_0^1 \hat x h\,dt = -\frac{1}{2}\int_0^1 h^2 dt. &
+& 2\int_0^1 \hat x\,h\,dt + \int_0^1 h^2\,dt = 0 \;\Rightarrow\; \int_0^1 \hat x\,h\,dt = -\tfrac{1}{2}\int_0^1 h^2\,dt. &
 \end{flalign*}
 Подставляем:
 \begin{flalign*}
-& J[x] = J[\hat x] - \pi^2\int_0^1 h^2 dt + \int_0^1 \dot h^2 dt. &
+& J[x] = J[\hat x] - \pi^2\int_0^1 h^2\,dt + \int_0^1 \dot h^2\,dt. &
 \end{flalign*}
-По неравенству Виртингера \(\int_0^1 \dot h^2 dt \ge \pi^2\int_0^1 h^2 dt\), поэтому:
-\begin{flalign*}
-& J[x] \ge J[\hat x] = \pi^2. &
-\end{flalign*}
-Равенство достигается только при \(h\equiv 0\).
+По Виртингеру $\int\dot h^2\,dt\ge\pi^2\int h^2\,dt$, поэтому $J[x]\ge J[\hat x]=\pi^2$, причём равенство только при $h\equiv 0$.
 
-\(\Rightarrow\) \(\hat x_\pm(t)=\pm\sqrt2\sin(\pi t)\) — строгий глобальный минимум.
-
-Глобального максимума нет: \(\alpha\to+\infty\Rightarrow J[\alpha x]=\alpha^2 J[x]\to+\infty\).
+$\Rightarrow$ $\hat x_\pm(t)=\pm\sqrt2\sin(\pi t)$ — строгий глобальный минимум. Глобального максимума нет ($J[\alpha x]=\alpha^2 J[x]\to+\infty$).
 
 \section*{10. Оптимальное управление}
 
@@ -208,28 +184,27 @@
 \end{flalign*}
 Две оптимальные пары:
 \begin{flalign*}
-& \bigl(\hat x_+,\hat u_+\bigr)=\bigl(\sqrt2\sin(\pi t),\ \sqrt2\pi\cos(\pi t)\bigr), & \\
-& \bigl(\hat x_-,\hat u_-\bigr)=\bigl(-\sqrt2\sin(\pi t),\ -\sqrt2\pi\cos(\pi t)\bigr). &
+& (\hat x_+,\hat u_+)=(\sqrt2\sin\pi t,\ \sqrt2\pi\cos\pi t), & \\
+& (\hat x_-,\hat u_-)=(-\sqrt2\sin\pi t,\ -\sqrt2\pi\cos\pi t), & \\
+& J[\hat x_+]=J[\hat x_-]=\pi^2. &
 \end{flalign*}
-\(J[\hat x_+]=J[\hat x_-]=\pi^2\;\Rightarrow\) обе пары оптимальны.
 
 \section*{11. Локальные экстремумы и седловые точки}
 
-При \(n=1\): \(\hat x_\pm=\pm\sqrt2\sin(\pi t)\) — глобальный минимум (раздел 9) \(\Rightarrow\) локальный.
+При $n=1$: $\hat x_\pm=\pm\sqrt2\sin(\pi t)$ — глобальный (и локальный) минимум.
 
-При \(n\ge2\): исследуем знак второй вариации на допустимых направлениях.
-
-Вариация \(x_\varepsilon=(1+\delta)x_n+\varepsilon\sin(\pi t)\), \(\delta=-\tfrac{\varepsilon^2}{4}+O(\varepsilon^4)\):
+При $n\ge 2$: рассмотрим вариацию $x_\varepsilon=(1+\delta)x_n+\varepsilon\sin(\pi t)$, где $\delta=-\tfrac{\varepsilon^2}{4}+O(\varepsilon^4)$ (для сохранения нормы):
 \begin{flalign*}
-& J[x_\varepsilon]=(1+\delta)^2J[x_n]+\varepsilon^2J[\sin(\pi t)]=\pi^2 n^2+\varepsilon^2\pi^2\!\left(1-\tfrac{n^2}{2}\right)+O(\varepsilon^4). &
+& J[x_\varepsilon]=(1+\delta)^2 J[x_n]+\varepsilon^2 J[\sin\pi t]=\pi^2 n^2+\varepsilon^2\pi^2\!\left(1-\tfrac{n^2}{2}\right)+O(\varepsilon^4). &
 \end{flalign*}
-\(n\ge2\Rightarrow 1-\tfrac{n^2}{2}<0\Rightarrow J[x_\varepsilon]<J[x_n]\) при \(\varepsilon\neq0\) малых \(\Rightarrow x_n\) не локальный минимум.
+При $n\ge 2$ коэффициент $1-\tfrac{n^2}{2}<0$, значит $J[x_\varepsilon]<J[x_n]$ — не локальный минимум.
 
-Вариация \(x_\varepsilon=(1+\delta)x_n+\varepsilon\sin(M\pi t)\), \(M>n\):
+Вариация $x_\varepsilon=(1+\delta)x_n+\varepsilon\sin(M\pi t)$, $M>n$:
 \begin{flalign*}
-& J[x_\varepsilon]=\pi^2 n^2+\varepsilon^2\pi^2\!\left(M^2-\tfrac{n^2}{2}\right)+O(\varepsilon^4)>J[x_n]\ \Rightarrow\ x_n \text{ не локальный максимум.} &
+& J[x_\varepsilon]=\pi^2 n^2+\varepsilon^2\pi^2\!\left(M^2-\tfrac{n^2}{2}\right)+O(\varepsilon^4)>J[x_n] \;\Rightarrow\; \text{не локальный максимум}. &
 \end{flalign*}
-\(\Rightarrow x_n=\pm\sqrt2\sin(\pi n t),\ n\ge2\) — седловые точки.
+
+$\Rightarrow$ $x_n=\pm\sqrt2\sin(\pi n t)$, $n\ge 2$ — седловые точки.
 
 \vspace{0.6cm}
 \section*{Ответ}
@@ -238,6 +213,6 @@
 & \hat x_\pm(t)=\pm\sqrt2\sin(\pi t),\qquad \hat u_\pm(t)=\pm\sqrt2\,\pi\cos(\pi t),\qquad J_{\min}=\pi^2. &
 \end{flalign*}
 
-Обе пары \((\hat x_\pm,\hat u_\pm)\) дают \(J_{\min}=\pi^2\) \(\Rightarrow\) обе оптимальны. Глобального максимума нет; \(x_n,\ n\ge2\) — седловые точки.
+Обе пары $(\hat x_\pm,\hat u_\pm)$ оптимальны. Глобального максимума нет; $x_n$, $n\ge 2$ — седловые точки.
 
 \end{document}

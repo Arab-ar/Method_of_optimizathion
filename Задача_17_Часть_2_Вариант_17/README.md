@@ -33,7 +33,7 @@ $Г: x_1 = -x_2^2/4 + 1/4$ при $x_2 \ge 1$, и $x_1 = x_2^2/2 - 1/2$ при $
 
 ## 3. 🎬 Анимации
 
-### Анимация 1. Фазовый портрет
+### Фазовый портрет
 **Файл:** `phase_portrait.gif`
 
 ![Phase Portrait](https://raw.githubusercontent.com/Arab-ar/Method_of_optimizathion/main/Задача_17_Часть_2_Вариант_17/images/phase_portrait.gif)
@@ -46,7 +46,7 @@ $$\dot{x}_2 = 1 > 0 \text{ при } u = 1 \quad (\text{синяя дуга}), \q
 
 ---
 
-### Анимация 2. Координата и скорость во времени
+### Координата и скорость во времени
 **Файл:** `time_plots.gif`
 
 ![Time Plots](https://raw.githubusercontent.com/Arab-ar/Method_of_optimizathion/main/Задача_17_Часть_2_Вариант_17/images/time_plots.gif)
@@ -59,7 +59,7 @@ $$\dot{x}_2 = 1 > 0 \text{ на } [0, \tau], \qquad \dot{x}_2 = -2 < 0 \text{ н
 
 ---
 
-### Анимация 3. Релейное управление
+### Релейное управление
 **Файл:** `control.gif`
 
 ![Control](https://raw.githubusercontent.com/Arab-ar/Method_of_optimizathion/main/Задача_17_Часть_2_Вариант_17/images/control.gif)

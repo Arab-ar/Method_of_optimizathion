@@ -3,7 +3,7 @@
 ### Постановка задачи
 Найти экстремум функционала:
 $$
- \int_0^1 x\,dt \to \operatorname{extr} 
+int_0^1 x\,dt \to \operatorname{extr} 
 $$
 при ограничениях: \(|\ddot{x}| \le 2\), \(x(0) + x(1) = 0\), \(\dot{x}(0) + \dot{x}(1) = 1\).
 

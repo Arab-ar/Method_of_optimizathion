@@ -38,6 +38,6 @@ $$
   $\hat{x}(t)$ = $t^2 - \frac{t}{2}$ - $\frac{1}{4}$, $\qquad J_{\min}$ = $-\frac{1}{6}.$
   
 * **Максимум:**
-  $$
-  \tilde{x}(t) = -t^2 + \frac{3t}{2} - \frac{1}{4}, \qquad J_{\max} = \frac{1}{6}.
-  $$
+  
+  $\tilde{x}(t)$ = $-t^2$ + $\frac{3t}{2}$ - $\frac{1}{4}$, $\qquad J_{\max}$ = $\frac{1}{6}.$
+  

@@ -5,7 +5,7 @@
 Найти экстремум функционала:
 
 $$
-\int_0^1 x\,dt \to \operatorname{extr}
+\int_0^1 x\,dt \to \text{extr}
 $$
 
 при ограничениях:

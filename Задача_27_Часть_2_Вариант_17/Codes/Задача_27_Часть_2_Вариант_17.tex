@@ -1,0 +1,321 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{iftex}
+\usepackage{amsmath}
+
+% ================= ШРИФТ С КИРИЛЛИЦЕЙ НА ЛЮБОМ ДВИЖКЕ =================
+\ifPDFTeX
+  % --- pdfLaTeX ---
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tempora}      % текстовый Times с кириллицей
+  \usepackage{newtxmath}    % формулы в том же Times
+\else
+  % --- XeLaTeX / LuaLaTeX ---
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \IfFontExistsTF{Tempora-Regular.otf}{%
+    \setmainfont{Tempora}[
+      Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+      ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]%
+  }{\setmainfont{Liberation Serif}}
+  \IfFontExistsTF{texgyretermes-math.otf}{\setmathfont{texgyretermes-math.otf}}%
+                                          {\setmathfont{latinmodern-math.otf}}
+\fi
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,shapes.geometric,calc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ================= макросы =================
+\newlength{\px}\setlength{\px}{0.011cm}
+\newcommand{\sn}[3]{\node[anchor=west,inner sep=0pt] at (#1,#2) {#3};}
+\newcommand{\cn}[3]{\node[anchor=center,inner sep=0pt] at (#1,#2) {#3};}
+\newcommand{\rn}[4]{\node[anchor=center,inner sep=0pt,rotate=#3] at (#1,#2) {#4};}
+\newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
+         axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+
+\begin{document}
+
+%=============================== СТРАНИЦА 1 ===============================
+{\large 27)\quad $T\to\inf$}
+\[
+\dot x_1=u_1,\qquad \dot x_2=u_2,\qquad u_1^2+4u_2^2\le 4,
+\]
+\[
+x_1(0)=3,\quad x_2(0)=-4,\qquad x_1(T)=0,\quad x_2(T)=0.
+\]
+
+\medskip
+\begin{center}
+% ---------- рисунок 1: плоскость состояний ----------
+\begin{minipage}{0.47\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=\px,y=-\px,line width=0.5pt,scale=0.9]
+    \useasboundingbox (15,415) rectangle (830,965);
+    \draw[ax] (353,950)--(353,430);
+    \draw[ax] (60,682)--(780,682);
+    \foreach \xx in {408,469,522} \draw (\xx,674)--(\xx,690);
+    \foreach \yy in {737,795,851,903} \draw (343,\yy)--(365,\yy);
+    \cn{522}{655}{\small $3$}
+    \cn{312}{903}{\small $-4$}
+    \cn{795}{655}{\small $x_1$}
+    \cn{385}{440}{\small $x_2$}
+    \fill (353,682) circle (4.5);
+    \fill (522,908) circle (4.5);
+    \cn{300}{648}{\small $x(T)$}
+    \sn{545}{908}{\small $x(0)$}
+    \draw (353,682)--(522,908);
+    \draw (27,653)--(578,938);
+    \draw[axs] (432,862)--(404,848);
+  \end{tikzpicture}}
+\end{minipage}\hfill
+% ---------- рисунок 2: эллипс + подписи на местах ----------
+\begin{minipage}{0.51\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,line width=0.5pt]
+    \useasboundingbox (-2.9,-2.75) rectangle (5.4,2.35);
+    \draw[ax] (0,-1.75)--(0,2.05);
+    \draw[ax] (-2.85,0)--(3.25,0);
+    \cn{-0.35}{2.15}{\small $u_2$}
+    \cn{3.45}{-0.2}{\small $u_1$}
+    \begin{scope}
+      \clip (0,0) ellipse (2 and 1);
+      \foreach \k in {-2.6,-2.3,...,2.6}
+        \draw[line width=0.35pt] (\k-0.45,-1.1)--(\k+0.45,1.1);
+    \end{scope}
+    \draw (0,0) ellipse (2 and 1);
+    \draw (2,-0.08)--(2,0.08);   \draw (-2,-0.08)--(-2,0.08);
+    \draw (-0.08,1)--(0.08,1);   \draw (-0.08,-1)--(0.08,-1);
+    \cn{2.2}{-0.3}{\small $2$}
+    \cn{-2.25}{-0.3}{\small $-2$}
+    \cn{0.3}{1.2}{\small $1$}
+    \cn{0.35}{-1.3}{\small $-1$}
+    \draw (0,0)--(-0.684,0.940);
+    \fill (-0.684,0.940) circle (2pt);
+    \draw[axs] (-0.72,1.0)--(-0.95,1.5);
+    \draw[axs] (1.25,0.72)--(1.7,1.12);
+    \sn{0.75}{1.95}{\small Малая полуось $=1$}
+    \node[anchor=west,inner sep=0pt,align=left] at (1.85,1.05)
+      {\small Взять любой\\коллинеарный вектор};
+    \node[anchor=north west,inner sep=0pt,align=left] at (-1.7,-1.85)
+      {\small Взять точку с эллипса,\\чтобы он был коллинеарен};
+  \end{tikzpicture}}
+\end{minipage}
+\end{center}
+\medskip
+
+Функция Лагранжа:
+\[
+\begin{aligned}
+\mathcal{L}={}&\underbrace{\int\limits_{0}^{T}
+   \bigl[\lambda_0+p_1(t)(\dot x_1-u_1)+p_2(t)(\dot x_2-u_2)\bigr]\,dt}_{\mathcal{L}}\\[4pt]
+&+\underbrace{\lambda_1\bigl(x_1(0)-3\bigr)+\lambda_2\bigl(x_2(0)+4\bigr)
+   +\lambda_3x_1(T)+\lambda_4x_2(T)}_{\ell}
+\end{aligned}
+\]
+
+\medskip
+{\large Необходимые условия:}
+\medskip
+
+\punkt{1}\quad Стационарность по $x$:
+\[
+L_{x_1}=0=L_{x_2},\qquad
+\left.\begin{aligned}
+L_{\dot x_1}&=p_1(t)\\
+L_{\dot x_2}&=p_2(t)
+\end{aligned}\right\}
+\;\Longrightarrow\;
+\begin{aligned}
+\dot p_1(t)&=0\\
+\dot p_2(t)&=0
+\end{aligned}
+\]
+
+\punkt{2}\quad Условия трансверсальности:
+\[
+\frac{\partial \ell}{\partial x_1(0)}=\lambda_1,\qquad
+\frac{\partial \ell}{\partial x_1(T)}=\lambda_3,\qquad
+\frac{\partial \ell}{\partial x_2(0)}=\lambda_2,\qquad
+\frac{\partial \ell}{\partial x_2(T)}=\lambda_4,
+\]
+\[
+p_1(0)=\lambda_1,\quad p_2(0)=\lambda_2,\qquad
+p_1(T)=-\lambda_3,\quad p_2(T)=-\lambda_4,
+\]
+\[
+p_1(t)\equiv\lambda_1=-\lambda_3,\qquad
+p_2(t)\equiv\lambda_2=-\lambda_4 .
+\]
+
+\newpage
+%=============================== СТРАНИЦА 2 ===============================
+\punkt{3}\quad Принцип максимума Понтрягина:
+\[
+\begin{aligned}
+\min_{u_1^2+4u_2^2\le 4}\bigl(-p_1(t)u_1-p_2(t)u_2\bigr)
+&=\min_{u_1^2+4u_2^2\le 4}\bigl(-\lambda_1u_1-\lambda_2u_2\bigr)\\
+&=\min_{u_1^2+4u_2^2\le 4}\bigl(-(\lambda_1,\lambda_2),(u_1,u_2)\bigr)
+\end{aligned}
+\]
+
+У нас есть задача, надо найти глобальный min:
+\[
+-\lambda_1u_1-\lambda_2u_2\longrightarrow\min,\qquad u_1^2+4u_2^2\le 4 .
+\]
+\[
+L=\mu_0\bigl(-\lambda_1u_1-\lambda_2u_2\bigr)+\mu_1\bigl(u_1^2+4u_2^2-4\bigr)
+\]
+\[
+\left.\begin{aligned}
+-\mu_0\lambda_1+2\mu_1u_1&=0\\
+-\mu_0\lambda_2+8\mu_1u_2&=0\\
+\mu_1\bigl(u_1^2+4u_2^2-4\bigr)&=0\\
+\text{если}\ \mu_0\ge 0,\ \text{то}\ \quad \mu_1&\ge 0\quad(\text{loc min})
+\end{aligned}\right\}
+\]
+
+\medskip
+% ---------- рисунок 3: линии уровня, крайние прямые касаются эллипса ----------
+\begin{center}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,line width=0.6pt]
+  \useasboundingbox (-4.0,-3.75) rectangle (9.0,3.25);
+  \draw[ax] (0,-3.0)--(0,3.0);
+  \draw[ax] (-3.3,0)--(3.6,0);
+  \cn{-0.3}{3.15}{\small $u_2$}
+  \cn{3.8}{-0.2}{\small $u_1$}
+  \draw (0,0) ellipse (2 and 1);
+  \draw (-3.05,1.1205)--(0.35,-3.1295);
+  \draw (-2.35,2.9375)--(2.35,-2.9375);
+  \draw (-1.35,2.9875)--(3.3,-2.825);
+  \draw (-0.25,3.005)--(3.9,-2.183);      % верхняя касательная
+  \fill (-1.857,-0.371) circle (2.4pt);
+  \draw[ax] (-1.857,-0.371)--(2.6,0.52);
+  \draw[axs] (-1.95,-0.45)--(-2.45,-0.85);
+  \draw[axs] (1.75,1.6)--(1.75,2.5);
+  \draw[axs] (-1.4,-1.9)--(-1.4,-2.6);
+  \draw[axs] (3.3,-1.9)--(4.05,-1.55);
+  \draw (2,-0.08)--(2,0.08);   \draw (-2,-0.08)--(-2,0.08);
+  \draw (-0.08,1)--(0.08,1);   \draw (-0.08,-1)--(0.08,-1);
+  \cn{2.15}{-0.3}{\small $2$}
+  \cn{-2.2}{0.3}{\small $-2$}
+  \cn{-0.3}{1.2}{\small $1$}
+  \cn{0.3}{-1.25}{\small $-1$}
+  \sn{1.15}{2.75}{\small Положительные}
+  \node[anchor=north west,inner sep=0pt,align=left] at (-3.5,-0.95)
+    {\small Самая\\маленькая};
+  \node[anchor=north,inner sep=0pt,align=center] at (-1.4,-2.75)
+    {\small $0,1,2$\\на min};
+  \sn{4.2}{-1.4}{\small Пока мы пересекаемся с эллипсом}
+  \sn{1.4}{-3.35}{\small $-\lambda_1u_1-\lambda_2u_2=0$}
+  \sn{4.2}{-3.35}{\small Получается уравнение прямой}
+\end{tikzpicture}}
+\end{center}
+
+\newpage
+%=============================== СТРАНИЦА 3 ===============================
+\begin{center}
+\begin{minipage}{0.49\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=\px,y=-\px,line width=0.5pt,scale=0.85]
+    \useasboundingbox (25,730) rectangle (940,1520);
+    \draw[ax] (383,1445)--(383,790);
+    \draw[ax] (40,1165)--(845,1165);
+    \draw (142,1148)--(142,1182);
+    \draw (618,1148)--(618,1182);
+    \cn{408}{760}{\small $\lambda_2$}
+    \cn{880}{1140}{\small $\lambda_1$}
+    \draw[ax] (383,1165)--(612,945);
+    \draw[ax] (383,1165)--(88,1465);
+    \draw[ax] (383,1165)--(150,962);
+    \draw[ax] (383,1165)--(655,1430);
+    \fill (150,962) circle (6);
+    \rn{187}{905}{-12}{\small $(\lambda_1,\lambda_2)$}
+    \rn{705}{940}{12}{\small $(-\lambda_1,-\lambda_2)$}
+    \rn{170}{1497}{-8}{\small $(\lambda_1,\lambda_2)$}
+    \rn{748}{1440}{-6}{\small $(-\lambda_1,-\lambda_2)$}
+    \sn{505}{790}{\small Нужно строить касательную}
+  \end{tikzpicture}}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=\px,y=-\px,line width=0.5pt]
+    \useasboundingbox (190,10) rectangle (1010,700);
+    \draw (593,30)--(593,395);
+    \draw[ax] (308,240)--(905,240);
+    \draw (593,240) ellipse (208 and 108);
+    \draw (440,75)--(820,467);
+    \draw (230,236)--(685,408);
+    \draw[ax] (475,329)--(735,142);
+    \fill (593,240) circle (5);
+    \fill (475,329) circle (6);
+    \cn{800}{95}{\small $(-\lambda_1,-\lambda_2)$}
+    \cn{850}{45}{\small $-\lambda_1>0,\ -\lambda_2>0$}
+    \sn{200}{560}{\small $-\lambda_1u_1-\lambda_2u_2=0$}
+    \sn{200}{650}{\small $\Rightarrow\lambda_1=\lambda_2=0
+      \Rightarrow\lambda_3=\lambda_4=0$}
+  \end{tikzpicture}}
+\end{minipage}
+\end{center}
+
+\medskip
+\punkt{4}\quad Условие стационарности по $T$:
+\[
+\mathcal{L}_T=\lambda_0-\lambda_1\dot x_1(T)-\lambda_2\dot x_2(T)=0
+\]
+
+I. $(\lambda_1,\lambda_2)=(0,0)$ — нулевой набор, $\emptyset$.
+
+II. $(\lambda_1,\lambda_2)\neq(0,0)$, тогда
+\[
+\hat u_1(t)\equiv u_1,\qquad \hat u_2(t)\equiv u_2
+\qquad\Longrightarrow\qquad
+\begin{aligned}
+x_1(t)&=3+u_1t,\\
+x_2(t)&=-4+u_2t,
+\end{aligned}
+\]
+\[
+x_1(T)=3+u_1T=0,\qquad x_2(T)=-4+u_2T=0 .
+\]
+
+\newpage
+%=============================== СТРАНИЦА 4 ===============================
+Из условий на концах:
+\[
+u_1=-\frac{3}{T},\qquad u_2=\frac{4}{T},\qquad u_1^2+4u_2^2=4 .
+\]
+Время перехода $T$ подчиняется $(\ast)$
+\[
+\frac{9}{T^2}+\frac{4\cdot 16}{T^2}=4\quad(\ast)
+\qquad\Longrightarrow\qquad
+T^2=\frac{73}{4},\qquad T=\frac{\sqrt{73}}{2}
+\]
+\[
+u_1=-\frac{3}{T}=-\frac{6}{\sqrt{73}},\qquad
+u_2=\frac{4}{T}=\frac{8}{\sqrt{73}} .
+\]
+
+$T=\dfrac{\sqrt{73}}{2}$ — самое маленькое из всех возможных.
+
+\bigskip
+Ответ:
+\[
+\hat x_1(t)=3-\frac{6}{\sqrt{73}}\,t,\qquad
+\hat x_2(t)=-4+\frac{8}{\sqrt{73}}\,t,
+\]
+\[
+\hat u_1(t)\equiv-\frac{6}{\sqrt{73}},\qquad
+\hat u_2(t)\equiv\frac{8}{\sqrt{73}},\qquad
+\hat T=\frac{\sqrt{73}}{2}
+\]
+— абсолютный строгий сильный min.
+
+\end{document}

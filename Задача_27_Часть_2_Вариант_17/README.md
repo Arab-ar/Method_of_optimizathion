@@ -2,7 +2,7 @@
 
 **Условие задачи:**
 
-$T \to \inf$
+$$T \to \inf$$
 
 $$\dot x_1 = u_1, \qquad \dot x_2 = u_2, \qquad u_1^2 + 4u_2^2 \le 4,$$
 

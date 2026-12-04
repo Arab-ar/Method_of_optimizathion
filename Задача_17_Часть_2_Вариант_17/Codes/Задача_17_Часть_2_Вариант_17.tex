@@ -1,0 +1,185 @@
+\documentclass[12pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{CMU Serif}{\setmainfont{CMU Serif}}{\setmainfont{Liberation Serif}}
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsthm, mathrsfs}
+\usepackage{geometry}
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+\usepackage{enumitem}
+
+\begin{document}
+
+\section*{Задача 17}
+\textbf{Условие:}
+\[
+T \to \inf, \quad -2 \le \ddot{x} \le 1, \quad x(0) = 1, \quad \dot{x}(0) = -2, \quad \dot{x}(T) = 1, \quad x(T) = 0.
+\]
+
+\subsection*{1. Приведение к виду задачи оптимального управления}
+Введём замены $x_1 = x$, $x_2 = \dot{x}$, $u = \ddot{x}$:
+\[
+T \to \inf; \quad \dot{x}_1 = x_2, \quad \dot{x}_2 = u, \quad u \in [-2, 1],
+\]
+\[
+x_1(0) = 1, \quad x_2(0) = -2, \quad x_1(T) = 0, \quad x_2(T) = 1.
+\]
+В матричной форме:
+\[
+\begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix}
+= \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+  \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
++ \begin{pmatrix} 0 \\ 1 \end{pmatrix} u,
+\qquad\text{т.е.}\qquad \dot{x} = Ax + bu,
+\]
+\[
+A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad u \in [-2,1].
+\]
+
+\subsection*{2. Проверка ЛНЗ (условие общей позиции)}
+\[
+Ab = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 1 \\ 0 \end{pmatrix},
+\]
+\[
+\bigl(b,\ Ab,\ \ldots,\ A^{n-1}b\bigr) = \bigl(b,\ Ab\bigr)
+= \left( \begin{pmatrix} 0 \\ 1 \end{pmatrix},\ \begin{pmatrix} 1 \\ 0 \end{pmatrix} \right),
+\qquad
+\det\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \neq 0
+\quad \Longrightarrow \quad \textbf{ЛНЗ}.
+\]
+
+$\Rightarrow$ Значит, возможны лишь две структуры управления:
+\[
+\hat{u}(t) = \begin{cases} -2, & t \in [0, \tau), \\ 1, & t \in [\tau, T], \end{cases}
+\qquad\qquad
+\hat{u}(t) = \begin{cases} 1, & t \in [0, \tau), \\ -2, & t \in [\tau, T]. \end{cases}
+\]
+
+\subsection*{3. Функция Лагранжа}
+\[
+\mathscr{L} = \int_0^T \bigl(p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)\bigr)\,dt + \lambda_0 T + \lambda_1(x_1(0) - 1) + \lambda_2(x_2(0) + 2) + \lambda_3 x_1(T) + \lambda_4(x_2(T) - 1).
+\]
+
+\newpage
+\subsection*{4. Необходимые условия}
+
+\textbf{а) Уравнения Эйлера} для лагранжиана $L = p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)$:
+\begin{align*}
+-\frac{d}{dt} L_{\dot{x}_i} + L_{x_i} = 0, \quad i = 1,2
+&\implies \dot{p}_1 = 0, \quad \dot{p}_2 = -p_1 \\
+&\implies p_1(t) = C_1, \quad p_2(t) = C_2 - C_1 t.
+\end{align*}
+Значит, $p_1$ --- константа, $p_2$ --- линейная функция (не более одного корня $\Rightarrow$ не более одного переключения управления), что + с выводом из ЛНЗ.
+
+\medskip
+\textbf{б) Условия трансверсальности:}
+\[
+p_1(0) = \lambda_1, \quad p_2(0) = \lambda_2, \quad p_1(T) = -\lambda_3, \quad p_2(T) = -\lambda_4.
+\]
+
+\medskip
+\textbf{в) Оптимальность по $u$} (принцип максимума Понтрягина):
+\[
+\min_{u \in [-2, 1]} (-p_2(t)u) = -p_2(t)\hat{u}(t) \implies
+\hat{u}(t) = \begin{cases}
+1, & p_2(t) > 0, \\
+-2, & p_2(t) < 0.
+\end{cases}
+\]
+
+\medskip
+\textbf{г) Стационарность по $T$:}
+\[
+\mathscr{L}_T = 0 \implies \lambda_0 = p_1(T)x_2(T) + p_2(T)\hat{u}(T) = p_1(T) + p_2(T)\hat{u}(T).
+\]
+Нормальность ($\lambda_0 \neq 0$) уже обеспечена условием ЛНЗ из п.~2, поэтому полагаем $\lambda_0 = 1$.
+
+\newpage
+\subsection*{5. Выбор структуры управления}
+
+ЛНЗ (п.~2) $\Rightarrow$ $\hat{u}(t) \in \{-2,\,1\}$, число переключений $\le n-1 = 1$:
+\[
+\mathrm{(I)}\ \hat{u}:\ -2 \to 1,
+\qquad
+\mathrm{(II)}\ \hat{u}:\ 1 \to -2 .
+\]
+
+\medskip
+$\mathrm{(I)}$: $\dot{x}_2 = -2,\ x_2(0) = -2 \Rightarrow x_2(t) \le -2$ на первом участке,
+\[
+x_1 = -\frac{x_2^2}{4} + C,\qquad
+(1,-2):\ 1 = -1 + C \Rightarrow C = 2
+\quad\Rightarrow\quad
+x_1 = -\frac{x_2^2}{4} + 2,\quad x_2 \le -2 .
+\]
+Переход на $u = 1$ возможен лишь на $\Gamma_{x_2 \le 1}:\ x_1 = \dfrac{x_2^2}{2} - \dfrac{1}{2}$:
+\[
+-\frac{x_2^2}{4} + 2 = \frac{x_2^2}{2} - \frac{1}{2}
+\ \Rightarrow\ \frac{3}{4}\,x_2^2 = \frac{5}{2}
+\ \Rightarrow\ x_2 = -\sqrt{\frac{10}{3}} \approx -1{,}83 \,\notin\, (-\infty,\,-2]
+\ \Rightarrow\ \mathrm{(I)} = \varnothing .
+\]
+
+\medskip
+$\mathrm{(II)}$: $x_2(0) = -2 < 1 = x_2(T)$, $\dot{x}_2 = 1 > 0$ на $[0,\tau)$ $\Rightarrow$ достижимо:
+\[
+\hat{u}(t) = \begin{cases}
+1, & 0 \le t < \tau, \\
+-2, & \tau \le t \le T.
+\end{cases}
+\]
+
+\subsection*{6. Фазовые траектории и линия переключения}
+\begin{align*}
+\hat{u}=1: \quad \dot{x}_2 = 1 &\implies x_2 = t + C_1 \implies x_1 = \frac{x_2^2}{2} + C \quad (\dot{x}_2 > 0). \\
+\hat{u}=-2: \quad \dot{x}_2 = -2 &\implies x_2 = -2t + C_1 \implies x_1 = -\frac{x_2^2}{4} + C \quad (\dot{x}_2 < 0).
+\end{align*}
+Условие попадания в $(0,1)$:
+\[
+\begin{cases}
+u=1: \quad 0 = \dfrac{1^2}{2} + C \implies C = -\dfrac{1}{2}, \\[6pt]
+u=-2: \quad 0 = -\dfrac{1^2}{4} + C \implies C = \dfrac{1}{4},
+\end{cases}
+\implies \Gamma: x_1 = \begin{cases}
+-\dfrac{x_2^2}{4} + \dfrac{1}{4}, & x_2 \ge 1, \\[6pt]
+\dfrac{x_2^2}{2} - \dfrac{1}{2}, & x_2 \le 1.
+\end{cases}
+\]
+
+\subsection*{7. Траектория из $(1, -2)$}
+$u=1$:
+\[
+(x_1, x_2) = (1, -2) \implies 1 = \frac{(-2)^2}{2} + C \implies C = -1 \implies x_1 = \frac{x_2^2}{2} - 1.
+\]
+Точка переключения (пересечение с $\Gamma_{x_2 \ge 1}$):
+\begin{align*}
+\frac{x_2^2}{2} - 1 &= -\frac{x_2^2}{4} + \frac{1}{4} \implies \frac{3}{4}x_2^2 = \frac{5}{4} \implies x_2(\tau) = \sqrt{\frac{5}{3}}. \\
+x_1(\tau) &= \frac{1}{2}\left(\frac{5}{3}\right) - 1 = -\frac{1}{6} \implies M_\tau \left( -\frac{1}{6}, \sqrt{\frac{5}{3}} \right).
+\end{align*}
+
+\subsection*{8. Вычисление времени}
+\begin{align*}
+t \in [0, \tau]: \quad x_2(t) &= -2 + t \implies \sqrt{\frac{5}{3}} = -2 + \tau \implies \tau = 2 + \sqrt{\frac{5}{3}}. \\
+t \in [\tau, T]: \quad x_2(t) &= \sqrt{\frac{5}{3}} - 2(t - \tau) \implies 1 = \sqrt{\frac{5}{3}} - 2(T - \tau) \\
+&\implies T - \tau = \frac{\sqrt{5/3} - 1}{2}. \\
+T &= \tau + (T - \tau) = 2 + \sqrt{\frac{5}{3}} + \frac{\sqrt{5/3} - 1}{2} = \frac{3}{2}\left(1 + \sqrt{\frac{5}{3}}\right).
+\end{align*}
+
+\subsection*{Ответ}
+\[
+u^*(t) = \begin{cases}
+1, & 0 \le t < 2 + \sqrt{5/3}, \\
+-2, & 2 + \sqrt{5/3} \le t \le T_{\min}.
+\end{cases}
+\]
+\[
+T_{\min} = \frac{3}{2}\left(1 + \sqrt{\frac{5}{3}}\right) = \frac{3 + \sqrt{15}}{2} \approx 3{,}436.
+\]
+
+\end{document}

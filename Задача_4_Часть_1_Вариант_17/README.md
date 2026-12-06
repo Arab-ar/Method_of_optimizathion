@@ -23,11 +23,11 @@ $$
 
 ### Алгоритм действий (кратко)
 
-1. **Функция Лагранжа:** $\mathscr{L}$ = $\lambda_0 \langle \alpha, x \rangle$ + $\lambda_{n+1}\!\left(\sum \frac{1}{x_i}$ - $1\right)$ - $\sum \lambda_i x_i$; стационарность, дополняющая нежесткость, условия знаков.
+1. **Функция Лагранжа:** $L = \lambda_0 \langle \alpha, x \rangle + \lambda_{n+1}\left(\sum \frac{1}{x_i} - 1\right) - \sum \lambda_i x_i$; стационарность, дополняющая нежесткость, условия знаков.
 
 2. **$\alpha_i > 0$:** $x_i^* = \frac{\sum \sqrt{\alpha_j}}{\sqrt{\alpha_i}}$, ограничение активно: $\sum \frac{1}{x_i^*} = 1$.
 
-3. **Матрица Гессе:** $\mathscr{L}'' = \operatorname{diag}\!\left(\frac{2\lambda_{n+1}}{x_i^3}\right) > 0$ на критическом конусе $\Rightarrow$ строгий локальный минимум, $J_{\min} = \left(\sum \sqrt{\alpha_i}\right)^2$.
+3. **Матрица Гессе:** $L'' = \text{diag}\left(\frac{2\lambda_{n+1}}{x_i^3}\right) > 0$ на критическом конусе $\Rightarrow$ строгий локальный минимум, $J_{\min} = \left(\sum \sqrt{\alpha_i}\right)^2$.
 
 4. **$\alpha_i \equiv 0$:** $J \equiv 0$, любая допустимая точка — нестрогий экстремум.
 

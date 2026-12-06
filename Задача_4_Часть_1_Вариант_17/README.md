@@ -27,7 +27,7 @@ $$
 
 2. **Для $\alpha_i > 0$:** $x_i^* = \frac{\sum \sqrt{\alpha_j}}{\sqrt{\alpha_i}}$, ограничение активно: $\sum \frac{1}{x_i^*} = 1$.
 
-3. **Матрица Гессе:** $L'' = \text{diag}\left(\frac{2\lambda_{n+1}}{x_i^3}\right) > 0$ на $\Rightarrow$ строгий локальный минимум, $J_{\min} = \left(\sum \sqrt{\alpha_i}\right)^2$.
+3. **Матрица Гессе:** $L'' = \text{diag}\left(\frac{2\lambda_{n+1}}{x_i^3}\right) > 0$ $\Rightarrow$ строгий локальный минимум, $J_{\min} = \left(\sum \sqrt{\alpha_i}\right)^2$.
 
 4. **$\alpha_i \equiv 0$:** $J \equiv 0$, любая допустимая точка — нестрогий экстремум.
 

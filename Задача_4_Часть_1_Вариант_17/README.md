@@ -23,7 +23,7 @@ $$
 
 ### Алгоритм действий (кратко)
 
-1. **Функция Лагранжа:** $\mathscr{L} = \lambda_0 \langle \alpha, x \rangle + \lambda_{n+1}\!\left(\sum \frac{1}{x_i} - 1\right) - \sum \lambda_i x_i$; стационарность, дополняющая нежесткость, условия знаков.
+1. **Функция Лагранжа:** $\mathscr{L}$ = $\lambda_0 \langle \alpha, x \rangle$ + $\lambda_{n+1}\!\left(\sum \frac{1}{x_i}$ - $1\right)$ - $\sum \lambda_i x_i$; стационарность, дополняющая нежесткость, условия знаков.
 
 2. **$\alpha_i > 0$:** $x_i^* = \frac{\sum \sqrt{\alpha_j}}{\sqrt{\alpha_i}}$, ограничение активно: $\sum \frac{1}{x_i^*} = 1$.
 

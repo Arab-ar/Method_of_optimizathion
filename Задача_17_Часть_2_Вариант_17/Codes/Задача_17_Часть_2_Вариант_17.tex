@@ -18,168 +18,183 @@
 \section*{Задача 17}
 \textbf{Условие:}
 \[
-T \to \inf, \quad -2 \le \ddot{x} \le 1, \quad x(0) = 1, \quad \dot{x}(0) = -2, \quad \dot{x}(T) = 1, \quad x(T) = 0.
+T \to \inf, \qquad -2 \le \ddot{x} \le 1, \qquad
+x(0) = 1,\quad \dot{x}(0) = -2,\quad \dot{x}(T) = 1,\quad x(T) = 0.
 \]
 
-\subsection*{1. Приведение к виду задачи оптимального управления}
-Введём замены $x_1 = x$, $x_2 = \dot{x}$, $u = \ddot{x}$:
+\subsection*{1. Постановка задачи оптимального управления}
+Введём фазовые переменные и управление:
 \[
-T \to \inf; \quad \dot{x}_1 = x_2, \quad \dot{x}_2 = u, \quad u \in [-2, 1],
+x_1 = x, \qquad x_2 = \dot{x}, \qquad u = \ddot{x}.
+\]
+Тогда
+\[
+T \to \inf; \qquad \dot{x}_1 = x_2, \qquad \dot{x}_2 = u, \qquad u \in [-2,\,1],
 \]
 \[
-x_1(0) = 1, \quad x_2(0) = -2, \quad x_1(T) = 0, \quad x_2(T) = 1.
+x_1(0)=1,\quad x_2(0)=-2,\quad x_1(T)=0,\quad x_2(T)=1.
 \]
-В матричной форме:
+В матричном виде:
 \[
-\begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix}
-= \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
-  \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
-+ \begin{pmatrix} 0 \\ 1 \end{pmatrix} u,
-\qquad\text{т.е.}\qquad \dot{x} = Ax + bu,
-\]
-\[
-A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad b = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad u \in [-2,1].
-\]
-
-\subsection*{2. Проверка ЛНЗ (условие общей позиции)}
-\[
-Ab = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix}
-= \begin{pmatrix} 1 \\ 0 \end{pmatrix},
-\]
-\[
-\bigl(b,\ Ab,\ \ldots,\ A^{n-1}b\bigr) = \bigl(b,\ Ab\bigr)
-= \left( \begin{pmatrix} 0 \\ 1 \end{pmatrix},\ \begin{pmatrix} 1 \\ 0 \end{pmatrix} \right),
+\dot{x}=Ax+bu,
 \qquad
-\det\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = -1 \neq 0
-\quad \Longrightarrow \quad \textbf{ЛНЗ}.
+A=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\qquad
+b=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad
+u\in[-2,1].
 \]
 
-$\Rightarrow$ Значит, возможны лишь две структуры управления:
+\subsection*{2. Проверка условия ЛНЗ}
+Вычислим
 \[
-\hat{u}(t) = \begin{cases} -2, & t \in [0, \tau), \\ 1, & t \in [\tau, T], \end{cases}
+Ab=
+\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\begin{pmatrix}0\\1\end{pmatrix}
+=
+\begin{pmatrix}1\\0\end{pmatrix},
+\]
+\[
+\bigl(b,\ Ab\bigr)
+=
+\left(
+\begin{pmatrix}0\\1\end{pmatrix},
+\begin{pmatrix}1\\0\end{pmatrix}
+\right),
+\qquad
+\det
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
+=-1\neq 0.
+\]
+Следовательно, условие общей позиции (ЛНЗ) выполнено.\\
+\\
+\\Из этого следует, что оптимальное управление кусочно-постоянно, принимает значения только \(\{-2,\,1\}\), а число переключений не превосходит
+\[
+n-1 = 1.
+\]
+Значит, возможны лишь две структуры:
+\[
+\mathrm{(I)}\ \ \hat{u}:\ -2\to 1,
 \qquad\qquad
-\hat{u}(t) = \begin{cases} 1, & t \in [0, \tau), \\ -2, & t \in [\tau, T]. \end{cases}
+\mathrm{(II)}\ \ \hat{u}:\ 1\to -2.
+\]
+\\
+Остаётся подставить \(u=\pm 2\) в систему
+\[
+\dot{x}_1=x_2,\qquad \dot{x}_2=u
+\]
+и проинтегрировать её для каждой структуры.
+
+\subsection*{3. Структура I: \(u:\,-2\to 1\) (решение ДУ)}
+\(u=-2\), \(x_1(0)=1\), \(x_2(0)=-2\):
+\[
+x_2(t)=-2-2t,\qquad
+x_1(t)=1-2t-t^2.
+\]
+Исключая \(t\), получаем фазовую траекторию:
+\[
+x_1=2-\frac{x_2^2}{4},
+\qquad x_2\le -2.
+\]
+На втором участке \(u=1\), и для попадания в точку \((0,1)\) нужно лежать на параболе:
+\[
+x_1=\frac{x_2^2}{2}-\frac12.
+\]
+Приравнивая, находим точку возможного переключения:
+\[
+2-\frac{x_2^2}{4}
+=
+\frac{x_2^2}{2}-\frac12
+\quad\Longrightarrow\quad
+\frac34 x_2^2=\frac52
+\quad\Longrightarrow\quad
+x_2=-\sqrt{\frac{10}{3}}\approx -1{,}83>-2.
 \]
 
-\subsection*{3. Функция Лагранжа}
+\(x_2\le -2\), значит, такой точки нет:
 \[
-\mathscr{L} = \int_0^T \bigl(p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)\bigr)\,dt + \lambda_0 T + \lambda_1(x_1(0) - 1) + \lambda_2(x_2(0) + 2) + \lambda_3 x_1(T) + \lambda_4(x_2(T) - 1).
+\Longrightarrow\quad \mathrm{(I)}=\varnothing.
 \]
 
-\newpage
-\subsection*{4. Необходимые условия}
-
-\textbf{а) Уравнения Эйлера} для лагранжиана $L = p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - u)$:
-\begin{align*}
--\frac{d}{dt} L_{\dot{x}_i} + L_{x_i} = 0, \quad i = 1,2
-&\implies \dot{p}_1 = 0, \quad \dot{p}_2 = -p_1 \\
-&\implies p_1(t) = C_1, \quad p_2(t) = C_2 - C_1 t.
-\end{align*}
-Значит, $p_1$ --- константа, $p_2$ --- линейная функция (не более одного корня $\Rightarrow$ не более одного переключения управления), что + с выводом из ЛНЗ.
-
-\medskip
-\textbf{б) Условия трансверсальности:}
+\subsection*{4. Структура II: \(u:\,1\to -2\) (решение ДУ)}
+Пусть \(\tau\) — момент переключения. На \([0,\tau]\) имеем \(u=1\):
 \[
-p_1(0) = \lambda_1, \quad p_2(0) = \lambda_2, \quad p_1(T) = -\lambda_3, \quad p_2(T) = -\lambda_4.
+x_2(t)=t-2,\qquad
+x_1(t)=1-2t+\frac{t^2}{2}.
 \]
-
-\medskip
-\textbf{в) Оптимальность по $u$} (принцип максимума Понтрягина):
+Тогда в точке переключения
 \[
-\min_{u \in [-2, 1]} (-p_2(t)u) = -p_2(t)\hat{u}(t) \implies
-\hat{u}(t) = \begin{cases}
-1, & p_2(t) > 0, \\
--2, & p_2(t) < 0.
-\end{cases}
-\]
-
-\medskip
-\textbf{г) Стационарность по $T$:}
-\[
-\mathscr{L}_T = 0 \implies \lambda_0 = p_1(T)x_2(T) + p_2(T)\hat{u}(T) = p_1(T) + p_2(T)\hat{u}(T).
-\]
-Нормальность ($\lambda_0 \neq 0$) уже обеспечена условием ЛНЗ из п.~2, поэтому полагаем $\lambda_0 = 1$.
-
-\newpage
-\subsection*{5. Выбор структуры управления}
-
-ЛНЗ (п.~2) $\Rightarrow$ $\hat{u}(t) \in \{-2,\,1\}$, число переключений $\le n-1 = 1$:
-\[
-\mathrm{(I)}\ \hat{u}:\ -2 \to 1,
+X_2=x_2(\tau)=\tau-2,
 \qquad
-\mathrm{(II)}\ \hat{u}:\ 1 \to -2 .
+X_1=x_1(\tau)=1-2\tau+\frac{\tau^2}{2}.
 \]
-
-\medskip
-$\mathrm{(I)}$: $\dot{x}_2 = -2,\ x_2(0) = -2 \Rightarrow x_2(t) \le -2$ на первом участке,
+На \([\tau,T]\) имеем \(u=-2\). С учётом \(s=t-\tau\):
 \[
-x_1 = -\frac{x_2^2}{4} + C,\qquad
-(1,-2):\ 1 = -1 + C \Rightarrow C = 2
-\quad\Rightarrow\quad
-x_1 = -\frac{x_2^2}{4} + 2,\quad x_2 \le -2 .
+x_2(s)=X_2-2s,\qquad
+x_1(s)=X_1+X_2s-s^2.
 \]
-Переход на $u = 1$ возможен лишь на $\Gamma_{x_2 \le 1}:\ x_1 = \dfrac{x_2^2}{2} - \dfrac{1}{2}$:
+Из условия \(x_2(T)=1\):
 \[
--\frac{x_2^2}{4} + 2 = \frac{x_2^2}{2} - \frac{1}{2}
-\ \Rightarrow\ \frac{3}{4}\,x_2^2 = \frac{5}{2}
-\ \Rightarrow\ x_2 = -\sqrt{\frac{10}{3}} \approx -1{,}83 \,\notin\, (-\infty,\,-2]
-\ \Rightarrow\ \mathrm{(I)} = \varnothing .
+X_2-2(T-\tau)=1
+\quad\Longrightarrow\quad
+T-\tau=\frac{\tau-3}{2},
+\qquad \tau>3.
 \]
-
-\medskip
-$\mathrm{(II)}$: $x_2(0) = -2 < 1 = x_2(T)$, $\dot{x}_2 = 1 > 0$ на $[0,\tau)$ $\Rightarrow$ достижимо:
+Из условия \(x_1(T)=0\):
 \[
-\hat{u}(t) = \begin{cases}
-1, & 0 \le t < \tau, \\
--2, & \tau \le t \le T.
-\end{cases}
+0=X_1+X_2\frac{\tau-3}{2}-\left(\frac{\tau-3}{2}\right)^2.
 \]
-
-\subsection*{6. Фазовые траектории и линия переключения}
-\begin{align*}
-\hat{u}=1: \quad \dot{x}_2 = 1 &\implies x_2 = t + C_1 \implies x_1 = \frac{x_2^2}{2} + C \quad (\dot{x}_2 > 0). \\
-\hat{u}=-2: \quad \dot{x}_2 = -2 &\implies x_2 = -2t + C_1 \implies x_1 = -\frac{x_2^2}{4} + C \quad (\dot{x}_2 < 0).
-\end{align*}
-Условие попадания в $(0,1)$:
+Подставляя \(X_1,\,X_2\):
 \[
-\begin{cases}
-u=1: \quad 0 = \dfrac{1^2}{2} + C \implies C = -\dfrac{1}{2}, \\[6pt]
-u=-2: \quad 0 = -\dfrac{1^2}{4} + C \implies C = \dfrac{1}{4},
-\end{cases}
-\implies \Gamma: x_1 = \begin{cases}
--\dfrac{x_2^2}{4} + \dfrac{1}{4}, & x_2 \ge 1, \\[6pt]
-\dfrac{x_2^2}{2} - \dfrac{1}{2}, & x_2 \le 1.
-\end{cases}
+0=
+1-2\tau+\frac{\tau^2}{2}
++(\tau-2)\frac{\tau-3}{2}
+-\frac{(\tau-3)^2}{4}.
 \]
-
-\subsection*{7. Траектория из $(1, -2)$}
-$u=1$:
+После упрощения:
 \[
-(x_1, x_2) = (1, -2) \implies 1 = \frac{(-2)^2}{2} + C \implies C = -1 \implies x_1 = \frac{x_2^2}{2} - 1.
+\frac34\tau^2-3\tau+\frac74=0
+\quad\Longleftrightarrow\quad
+3\tau^2-12\tau+7=0,
 \]
-Точка переключения (пересечение с $\Gamma_{x_2 \ge 1}$):
-\begin{align*}
-\frac{x_2^2}{2} - 1 &= -\frac{x_2^2}{4} + \frac{1}{4} \implies \frac{3}{4}x_2^2 = \frac{5}{4} \implies x_2(\tau) = \sqrt{\frac{5}{3}}. \\
-x_1(\tau) &= \frac{1}{2}\left(\frac{5}{3}\right) - 1 = -\frac{1}{6} \implies M_\tau \left( -\frac{1}{6}, \sqrt{\frac{5}{3}} \right).
-\end{align*}
-
-\subsection*{8. Вычисление времени}
-\begin{align*}
-t \in [0, \tau]: \quad x_2(t) &= -2 + t \implies \sqrt{\frac{5}{3}} = -2 + \tau \implies \tau = 2 + \sqrt{\frac{5}{3}}. \\
-t \in [\tau, T]: \quad x_2(t) &= \sqrt{\frac{5}{3}} - 2(t - \tau) \implies 1 = \sqrt{\frac{5}{3}} - 2(T - \tau) \\
-&\implies T - \tau = \frac{\sqrt{5/3} - 1}{2}. \\
-T &= \tau + (T - \tau) = 2 + \sqrt{\frac{5}{3}} + \frac{\sqrt{5/3} - 1}{2} = \frac{3}{2}\left(1 + \sqrt{\frac{5}{3}}\right).
-\end{align*}
+\[
+\tau=2\pm\frac{\sqrt{15}}{3}.
+\]
+Условию \(\tau>3\) удовлетворяет корень:
+\[
+\tau=2+\frac{\sqrt{15}}{3}=2+\sqrt{\frac53}.
+\]
+Тогда
+\[
+T-\tau=\frac{\tau-3}{2}=\frac{\sqrt{5/3}-1}{2},
+\]
+\[
+T=\tau+(T-\tau)=\frac{3\tau-3}{2}=\frac{3+\sqrt{15}}{2}.
+\]
+Координаты точки переключения:
+\[
+x_2(\tau)=\sqrt{\frac53},\qquad
+x_1(\tau)=-\frac16.
+\]
 
 \subsection*{Ответ}
 \[
-u^*(t) = \begin{cases}
-1, & 0 \le t < 2 + \sqrt{5/3}, \\
--2, & 2 + \sqrt{5/3} \le t \le T_{\min}.
+u^*(t)=
+\begin{cases}
+1, & 0\le t< 2+\sqrt{\dfrac53},\\[6pt]
+-2, & 2+\sqrt{\dfrac53}\le t\le T_{\min},
 \end{cases}
 \]
 \[
-T_{\min} = \frac{3}{2}\left(1 + \sqrt{\frac{5}{3}}\right) = \frac{3 + \sqrt{15}}{2} \approx 3{,}436.
+T_{\min}
+=
+\frac{3+\sqrt{15}}{2}
+=
+\frac32\left(1+\sqrt{\frac53}\right)
+\approx 3{,}436.
 \]
 
 \end{document}

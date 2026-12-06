@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,left=2.5cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+{\large Вариант 17, задача 5, часть 1}
+
+\bigskip
+
+\textbf{Условие:}
+\[
+    y^3 \to \text{extr}, \qquad \underbrace{-36x^3}_{\leqslant 0} + y^3 \underbrace{- 27xy}_{\leqslant 0} \leqslant 8, \qquad x \geqslant 1.
+\]
+
+\bigskip
+
+\textbf{1. Точка \(A_1 = (x;\,0),\ x \geqslant 1\)\\}
+
+Вычисляем значения функций в окрестности:
+\begin{align*}
+    &f_0(x;\varepsilon) = \varepsilon^3 > 0, \\
+    &f_0(x;-\varepsilon) = -\varepsilon^3 < 0, \\
+    &f_1(x;-\varepsilon) = -36x^3 - \varepsilon^3 + 27x\varepsilon - 8, \\
+    &f_1(x;0) = -36x^3 - 8 \leqslant -44 < 0 \quad \forall x \geqslant 1
+\end{align*}
+Так как \(f_1\) непрерывна, \(\exists \varepsilon > 0\) такое, что \(f_1(x;-\varepsilon) < 0\). Обе точки \((x;\pm\varepsilon)\) допустимы.\\
+
+Получаем систему:
+\[
+    \begin{cases}
+        f_0(x;-\varepsilon) < 0, \\
+        f_0(x;\varepsilon) > 0,
+    \end{cases}
+    \quad \Longrightarrow \quad A_1 \text{ --- не extr.}
+\]
+
+\bigskip
+
+\textbf{2. Точка \(A_2 = (0{,}5;\,-1)\)\\}
+
+Из стационарности по \(x\) при \(\lambda_2=0\):
+\[
+    y = -4x^2.
+\]
+Подстановка в ограничение \(f_1=0\) дает:
+\[
+    8x^6 - 9x^3 + 1 = 0,
+\]
+\[
+    x^3 \in \left\{1; \tfrac{1}{8}\right\} \quad \Longrightarrow \quad x \in \left\{1; \tfrac{1}{2}\right\}.
+\]
+
+Ветвь \(x=\tfrac{1}{2}\) дает точку \((0{,}5; -1)\):
+\[
+    x = 0{,}5 < 1.
+\]
+\[
+    \Longrightarrow \quad A_2 \text{ --- не extr (вне допустимого множества).}
+\]
+
+\bigskip
+
+\textbf{3. Точка \(A_3 = (1;\,-4)\)}
+
+\[
+    \lambda_1 = -\tfrac{16}{7} \approx -2{,}2857 < 0, \quad \lambda_2 = 0.
+\]
+
+Активны оба ограничения.
+Градиенты:
+\[
+    \nabla f_1(A_3) = (0; 21), \quad \nabla f_2(A_3) = (-1; 0).
+\]
+
+\[
+    21h_2 = 0, \quad -h_1 \leqslant 0
+    \quad \Longrightarrow \quad h = \begin{pmatrix} h_1 \\ 0 \end{pmatrix}, \quad h_1 \geqslant 0.
+\]
+Матрица Гессе:
+\[
+    L''(A_3) = \frac{1}{7}\begin{pmatrix} 3456 & 432 \\ 432 & 216 \end{pmatrix}
+    = \begin{pmatrix} 493{,}714 & 61{,}714 \\[1mm] 61{,}714 & 30{,}857 \end{pmatrix}.
+\]
+Критерий Сильвестра:
+\[
+    493{,}714 > 0,
+\]
+
+\[
+    \det L''(A_3) = \frac{559872}{49} \approx 11426 > 0
+    \quad \Longrightarrow \quad L''(A_3) > 0.
+\]
+
+\[
+    h^T L''(A_3)h = 493{,}714\,h_1^2 > 0.
+\]
+
+Так как \(\lambda_1 < 0\), то условие знака для минимума нарушено:
+\[
+    \Longrightarrow \quad \text{не минимум.}
+\]
+
+Так как \(L'' > 0\), то необходимое условие \(h^TL''h \leqslant 0\) для максимума нарушено:
+\[
+    \Longrightarrow \quad \text{не максимум.}
+\]
+
+\[
+    \Longrightarrow \quad A_3 \text{ --- не extr.}
+\]
+
+\bigskip
+
+\textbf{Ответ:} Ни одна из точек \(A_1, A_2, A_3\) не является точкой экстремума.
+
+\end{document}

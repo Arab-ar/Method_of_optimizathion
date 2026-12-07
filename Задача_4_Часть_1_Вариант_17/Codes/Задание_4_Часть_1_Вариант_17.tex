@@ -27,6 +27,7 @@
 \end{gather*}
 
 Обозначим \(\alpha = (\alpha_1, \dots, \alpha_n)\), \(x = (x_1, \dots, x_n)\). В векторном виде:
+
 \[
     \langle \alpha, x \rangle \to \text{extr}.
 \]
@@ -121,22 +122,38 @@
 
 {\large\textbf{Решение системы:\\}}
 
+Из стационарности: \(\lambda_0 \alpha_i = \lambda_i + \dfrac{\lambda_{n+1}}{x_i^2}\).
+Правая часть \(\geqslant 0\), поэтому \(\lambda_0 \alpha_i \geqslant 0\).
+
 \textbf{Случай 1:} \(\lambda_0 = 0\).\\
 
-Из условия стац,: \(\lambda_i + \lambda_{n+1}/x_i^2 = 0\).\\
+Тогда \(\lambda_i + \lambda_{n+1}/x_i^2 = 0\) для всех \(i\).\\
 
-Так как \(\lambda_i \geqslant 0\), \(\lambda_{n+1} \geqslant 0\) и \(x_i > 0\), возможно только при \(\lambda_i = 0\) и \(\lambda_{n+1} = 0\).\\
+Так как \(\lambda_i \geqslant 0\), \(\lambda_{n+1} \geqslant 0\), \(x_i > 0\), отсюда
+\(\lambda_i = 0\) и \(\lambda_{n+1} = 0\).\\
 
-Все множители нулевые --- вырожденный случай, необходимое условие выполнено тривиально(целевая функция линейна, ограничение неактивно).\\
+Все множители нулевые --- вырожденный случай, необходимое условие выполнено
+тривиально(целевая функция линейна, ограничение неактивно).
 
-\textbf{Случай 2:} \(\lambda_0 \neq 0\) (нормируем \(\lambda_0 = 1\)).
-Из стационарности:
+\textbf{Случай 2:} \(\lambda_0 \neq 0\) (для min нормируем \(\lambda_0 = 1\)).\\
+
+Тогда \(\alpha_i = \lambda_i + \lambda_{n+1}/x_i^2 \geqslant 0\).\\
+
+\textbf{2.1. Все \(\alpha_i = 0\).}\\
+
+Тогда \(\lambda_i = 0\) и \(\lambda_{n+1} = 0\); целевая функция \(J \equiv 0\),
+любая допустимая точка --- нестрогий экстремум.\\
+
+\textbf{2.2. Все \(\alpha_i > 0\).}\\
+
+Ограничения \(x_i \geqslant 1\) не активны, \(\lambda_i = 0\). Из стационарности
+(деление на \(\alpha_i > 0\) корректно):
 \[
     x_i^2 = \frac{\lambda_{n+1}}{\alpha_i}, \quad i=1,\dots,n.
 \]
-Подставляем в условие доп. нежесткости \(\lambda_{n+1}\left(\sum \frac{1}{x_i} - 1\right) = 0\):
+Подставляем в доп. нежесткость \(\lambda_{n+1}\left(\sum \frac{1}{x_i} - 1\right) = 0\):\\
 
-Если \(\lambda_{n+1} = 0\), то \(x_i^2 = 0\), что противоречит \(x_i \geqslant 1\).
+Если \(\lambda_{n+1} = 0\), то \(x_i^2 = 0\), что противоречит \(x_i \geqslant 1\).\\
 
 Если \(\lambda_{n+1} > 0\), то ограничение активно: \(\sum \frac{1}{x_i} = 1\).
 Подставляем \(x_i = \sqrt{\frac{\lambda_{n+1}}{\alpha_i}}\):
@@ -154,58 +171,51 @@
 
 \bigskip
 
-\newpage
 {\large\textbf{Достаточное условие:\\}}
 
-Поскольку задача с ограничениями, знак квадратичной формы проверяем лишь на векторах \(h\), ортогональных градиенту активного ограничения в точке \(x^*\).\\
-
-Матрица Гессе:
+Поскольку задача с ограничениями, знак квадратичной формы \(h^T \mathscr{L}''(x^*)\,h\) проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(x^*\):
 \[
-    \frac{\partial^2 \mathscr{L}}{\partial x_i \partial x_j} =
-    \begin{cases}
-        0, & i \neq j, \\[3mm]
-        \frac{2\lambda_{n+1}}{x_i^3}, & i = j.
-    \end{cases}
+    \nabla f_j(x^*) \cdot h = 0 \quad \text{для всех } j \text{ с } \lambda_j \neq 0.
 \]
-В найденной точке \(\lambda_{n+1} = \left(\sum \sqrt{\alpha_i}\right)^2 > 0\) и \(x_i^* \geqslant 1 > 0\), значит все диагональные элементы положительны.\\
 
-Ограничения \(x_i\geqslant1\) в точке \(x^*\) не активны (\(x_i^*>1\)), их множители \(\lambda_1=\dots=\lambda_n=0\).\\
+В нашей задаче активно лишь ограничение \(g(x) = \sum \frac{1}{x_i} - 1 = 0\) с \(\lambda_{n+1} > 0\); ограничения \(x_i \geqslant 1\) не активны (\(\lambda_1 = \dots = \lambda_n = 0\)).\\
 
-Активно лишь ограничение \(g(x)=\sum \frac{1}{x_i}-1=0\); его градиент в точке \(x^*\):
+Градиент активного ограничения:
 \[
     \nabla g(x^*) = \left(-\frac{1}{(x_1^*)^2}, \dots, -\frac{1}{(x_n^*)^2}\right).
 \]
 
-Рассматриваем векторы \(h \perp \nabla g(x^*)\):
+Условие ортогональности:
 \[
-    \nabla g(x^*)\cdot h = 0
-    \quad\Longrightarrow\quad \sum_{i=1}^n \frac{h_i}{(x_i^*)^2}=0
-    \quad\Longrightarrow\quad
-    h_1 = -(x_1^*)^2 \sum_{i=2}^n \frac{h_i}{(x_i^*)^2}.
+    \nabla g(x^*) \cdot h = 0 \quad\Longrightarrow\quad \sum_{i=1}^n \frac{h_i}{(x_i^*)^2} = 0.
 \]
 
-Квадратичная форма на таких векторах:
+Вторые производные функции Лагранжа:
 \[
-    h^T \mathscr{L}''(x^*) h = \sum_{i=1}^n \frac{2\lambda_{n+1}}{(x_i^*)^3}\, h_i^2.
+    \frac{\partial^2 \mathscr{L}}{\partial x_i \partial x_j} =
+    \begin{cases}
+        0, & i \neq j, \\[3mm]
+        \dfrac{2\lambda_{n+1}}{x_i^3}, & i = j.
+    \end{cases}
 \]
 
-Все коэффициенты \(\frac{2\lambda_{n+1}}{(x_i^*)^3}>0\), поэтому для любого \(h\neq0\) форма строго положительна:
+Квадратичная форма на векторах \(h \perp \nabla g(x^*)\):
 \[
-    h^T \mathscr{L}''(x^*) h > 0.
+    h^T \mathscr{L}''(x^*)\,h = \sum_{i=1}^n \frac{2\lambda_{n+1}}{(x_i^*)^3}\,h_i^2.
 \]
 
-Следовательно, выполняется достаточное условие строгого локального минимума в точке \(x^*\).\\
-
-Значение целевой функции в этой точке:
+Так как \(\lambda_{n+1} = \left(\sum \sqrt{\alpha_i}\right)^2 > 0\) и \(x_i^* \geqslant 1 > 0\), все коэффициенты положительны, поэтому для любого \(h \neq 0\):
 \[
-    J(x^*) = \sum_{i=1}^n \alpha_i x_i^*
-    = \sum_{i=1}^n \alpha_i \frac{\sum_j \sqrt{\alpha_j}}{\sqrt{\alpha_i}}
-    = \left(\sum_{i=1}^n \sqrt{\alpha_i}\right)^2 .
+    h^T \mathscr{L}''(x^*)\,h > 0 \quad\Longrightarrow\quad x^* \text{ --- строгий локальный минимум.}
+\]
+
+Значение целевой функции:
+\[
+    J(x^*) = \sum_{i=1}^n \alpha_i x_i^* = \left(\sum_{i=1}^n \sqrt{\alpha_i}\right)^2.
 \]
 
 \bigskip
 
-\newpage
 \begin{center}
 \begin{tikzpicture}[scale=0.9, >=Stealth]
     \draw[step=0.5cm, gray!25, thin] (-4,-3) grid (10,5);

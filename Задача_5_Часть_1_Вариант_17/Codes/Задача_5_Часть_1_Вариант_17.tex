@@ -19,8 +19,43 @@
 
 \textbf{Условие:}
 \[
-    y^3 \to \text{extr}, \qquad \underbrace{-36x^3}_{\leqslant 0} + y^3 \underbrace{- 27xy}_{\leqslant 0} \leqslant 8, \qquad x \geqslant 1.
+    y^3 \to \text{extr}, \qquad -36x^3 + y^3 - 27xy \leqslant 8, \qquad x \geqslant 1.
 \]
+
+\bigskip
+
+\textbf{Функция Лагранжа:}
+\[
+    \mathscr{L} = \lambda_0 y^3 + \lambda_1\!\left(-36x^3 + y^3 - 27xy - 8\right) + \lambda_2(1-x).
+\]
+
+\bigskip
+
+\textbf{Необходимые условия:}
+\begin{enumerate}
+    \item \textbf{Стационарность:}
+    \[
+        \frac{\partial \mathscr{L}}{\partial x} = \lambda_1(-108x^2 - 27y) - \lambda_2 = 0,
+        \qquad
+        \frac{\partial \mathscr{L}}{\partial y} = 3\lambda_0 y^2 + \lambda_1(3y^2 - 27x) = 0.
+    \]
+    \item \textbf{Дополняющая нежесткость:}
+    \[
+        \lambda_1\!\left(-36x^3 + y^3 - 27xy - 8\right) = 0,
+        \qquad
+        \lambda_2(1-x) = 0.
+    \]
+    \item \textbf{Согласование знаков:}
+    \[
+        \lambda_0 \geqslant 0,\ \lambda_1 \geqslant 0,\ \lambda_2 \geqslant 0 \quad (\min);
+        \qquad
+        \lambda_0 \leqslant 0,\ \lambda_1 \geqslant 0,\ \lambda_2 \geqslant 0 \quad (\max).
+    \]
+    \item \textbf{Ограничение задачи:}
+    \[
+        -36x^3 + y^3 - 27xy \leqslant 8, \qquad x \geqslant 1.
+    \]
+\end{enumerate}
 
 \bigskip
 
@@ -31,9 +66,9 @@
     &f_0(x;\varepsilon) = \varepsilon^3 > 0, \\
     &f_0(x;-\varepsilon) = -\varepsilon^3 < 0, \\
     &f_1(x;-\varepsilon) = -36x^3 - \varepsilon^3 + 27x\varepsilon - 8, \\
-    &f_1(x;0) = -36x^3 - 8 \leqslant -44 < 0 \quad \forall x \geqslant 1
+    &f_1(x;0) = -36x^3 - 8 \leqslant -44 < 0 \quad \forall x \geqslant 1.
 \end{align*}
-Так как \(f_1\) непрерывна, \(\exists \varepsilon > 0\) такое, что \(f_1(x;-\varepsilon) < 0\). Обе точки \((x;\pm\varepsilon)\) допустимы.\\
+Так как \(f_1\) непрерывна, \(\exists\,\varepsilon > 0\) такое, что \(f_1(x;-\varepsilon) < 0\). Обе точки \((x;\pm\varepsilon)\) допустимы.\\
 
 Получаем систему:
 \[
@@ -46,21 +81,23 @@
 
 \bigskip
 
+\newpage
 \textbf{2. Точка \(A_2 = (0{,}5;\,-1)\)\\}
 
 Из стационарности по \(x\) при \(\lambda_2=0\):
 \[
     y = -4x^2.
 \]
-Подстановка в ограничение \(f_1=0\) дает:
+Подстановка в ограничение \(f_1=0\) даёт:
 \[
     8x^6 - 9x^3 + 1 = 0,
-\]
-\[
-    x^3 \in \left\{1; \tfrac{1}{8}\right\} \quad \Longrightarrow \quad x \in \left\{1; \tfrac{1}{2}\right\}.
+    \quad
+    x^3 \in \left\{1;\ \tfrac{1}{8}\right\}
+    \quad \Longrightarrow \quad
+    x \in \left\{1;\ \tfrac{1}{2}\right\}.
 \]
 
-Ветвь \(x=\tfrac{1}{2}\) дает точку \((0{,}5; -1)\):
+Ветвь \(x=\tfrac{1}{2}\) даёт точку \((0{,}5;\,-1)\):
 \[
     x = 0{,}5 < 1.
 \]
@@ -79,38 +116,36 @@
 Активны оба ограничения.
 Градиенты:
 \[
-    \nabla f_1(A_3) = (0; 21), \quad \nabla f_2(A_3) = (-1; 0).
+    \nabla f_1(A_3) = (0;\ 21), \quad \nabla f_2(A_3) = (-1;\ 0).
 \]
 
+Критерий Сильвестра не применим (задача с ограничениями), поэтому знак формы проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(A_3\):
 \[
-    21h_2 = 0, \quad -h_1 \leqslant 0
-    \quad \Longrightarrow \quad h = \begin{pmatrix} h_1 \\ 0 \end{pmatrix}, \quad h_1 \geqslant 0.
+    \nabla f_1 \cdot h = 0 \;\Rightarrow\; 21h_2 = 0 \;\Rightarrow\; h_2 = 0,
+    \qquad
+    \nabla f_2 \cdot h \leqslant 0 \;\Rightarrow\; -h_1 \leqslant 0 \;\Rightarrow\; h_1 \geqslant 0.
 \]
+\[
+    h = \begin{pmatrix} h_1 \\ 0 \end{pmatrix}, \quad h_1 \geqslant 0.
+\]
+
 Матрица Гессе:
 \[
-    L''(A_3) = \frac{1}{7}\begin{pmatrix} 3456 & 432 \\ 432 & 216 \end{pmatrix}
+    \mathscr{L}''(A_3) = \frac{1}{7}\begin{pmatrix} 3456 & 432 \\ 432 & 216 \end{pmatrix}
     = \begin{pmatrix} 493{,}714 & 61{,}714 \\[1mm] 61{,}714 & 30{,}857 \end{pmatrix}.
 \]
-Критерий Сильвестра:
+
+Квадратичная форма на этих векторах:
 \[
-    493{,}714 > 0,
+    h^T \mathscr{L}''(A_3) h = 493{,}714\,h_1^2 > 0 \quad \forall\, h \neq 0.
 \]
 
-\[
-    \det L''(A_3) = \frac{559872}{49} \approx 11426 > 0
-    \quad \Longrightarrow \quad L''(A_3) > 0.
-\]
-
-\[
-    h^T L''(A_3)h = 493{,}714\,h_1^2 > 0.
-\]
-
-Так как \(\lambda_1 < 0\), то условие знака для минимума нарушено:
+Так как \(\lambda_1 < 0\), условие знака для минимума нарушено:
 \[
     \Longrightarrow \quad \text{не минимум.}
 \]
 
-Так как \(L'' > 0\), то необходимое условие \(h^TL''h \leqslant 0\) для максимума нарушено:
+Так как \(h^T \mathscr{L}'' h > 0\), необходимое условие \(h^T \mathscr{L}'' h \leqslant 0\) для максимума нарушено:
 \[
     \Longrightarrow \quad \text{не максимум.}
 \]
@@ -121,6 +156,6 @@
 
 \bigskip
 
-\textbf{Ответ:} Ни одна из точек \(A_1, A_2, A_3\) не является точкой экстремума.
+\textbf{Ответ:} Ни одна из точек \(A_1,\, A_2,\, A_3\) не является точкой экстремума.
 
 \end{document}

@@ -32,8 +32,8 @@ $$
 4. **Достаточное условие:** Сильвестр не применим (задача с ограничениями); знак формы проверяем лишь на векторах, ортогональных градиенту активного ограничения:
 
    $$
-   \sum \frac{h_i}{(x_i^{\ast})^2} = 0 \quad\Rightarrow\quad h^T L'' h = \sum \frac{2\lambda_{n+1}}{(x_i^{\ast})^3} h_i^2 > 0
-   $$
+\sum \frac{h_i}{(x_i^{\ast})^2} = 0 \quad\Rightarrow\quad h^T L'' h = \sum \frac{2\lambda_{n+1}}{(x_i^{\ast})^3} h_i^2 > 0
+$$
 
    ⇒ строгий локальный минимум, $J_{\min} = \left(\sum \sqrt{\alpha_i}\right)^2$.
 

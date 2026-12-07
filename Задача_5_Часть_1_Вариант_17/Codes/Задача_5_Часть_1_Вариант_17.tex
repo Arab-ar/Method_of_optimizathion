@@ -68,6 +68,7 @@
     &f_1(x;-\varepsilon) = -36x^3 - \varepsilon^3 + 27x\varepsilon - 8, \\
     &f_1(x;0) = -36x^3 - 8 \leqslant -44 < 0 \quad \forall x \geqslant 1.
 \end{align*}
+
 Так как \(f_1\) непрерывна, \(\exists\,\varepsilon > 0\) такое, что \(f_1(x;-\varepsilon) < 0\). Обе точки \((x;\pm\varepsilon)\) допустимы.\\
 
 Получаем систему:
@@ -82,9 +83,9 @@
 \bigskip
 
 \newpage
-\textbf{2. Точка \(A_2 = (0{,}5;\,-1)\)\\}
+\textbf{2. Точка \(A_2 = (0{,}5;\,-1)\)}\\
 
-Из стационарности по \(x\) при \(\lambda_2=0\):
+Из стационарности по \(x\) при \(\lambda_2=0\):\\
 \[
     y = -4x^2.
 \]
@@ -113,43 +114,48 @@
     \lambda_1 = -\tfrac{16}{7} \approx -2{,}2857 < 0, \quad \lambda_2 = 0.
 \]
 
-Активны оба ограничения.
-Градиенты:
-\[
-    \nabla f_1(A_3) = (0;\ 21), \quad \nabla f_2(A_3) = (-1;\ 0).
-\]
+Активны оба ограничения.\\
 
-Критерий Сильвестра не применим (задача с ограничениями), поэтому знак формы проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(A_3\):
-\[
-    \nabla f_1 \cdot h = 0 \;\Rightarrow\; 21h_2 = 0 \;\Rightarrow\; h_2 = 0,
-    \qquad
-    \nabla f_2 \cdot h \leqslant 0 \;\Rightarrow\; -h_1 \leqslant 0 \;\Rightarrow\; h_1 \geqslant 0.
-\]
-\[
-    h = \begin{pmatrix} h_1 \\ 0 \end{pmatrix}, \quad h_1 \geqslant 0.
-\]
+\textbf{Определения.}
+\begin{itemize}
+    \item \textbf{Градиент} функции \(f(x_1, \dots, x_n)\) --- вектор её частных производных:
+    \[
+        \nabla f = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right).
+    \]
+    Градиент указывает направление максимального роста функции. Противоположное направление соответствует максимальному уменьшению.
+    \item Векторы \(u, v\) называются \textbf{ортогональными} (\(u \perp v\)), если их скалярное произведение равно нулю: \((u, v) = 0\).
+\end{itemize}
 
-Матрица Гессе:
+\bigskip
+
+\textbf{Градиенты активных ограничений в точке \(A_3\):}
+
+\begin{align*}
+    &\nabla f_1 = \left(\frac{\partial f_1}{\partial x},\ \frac{\partial f_1}{\partial y}\right) = (-108x^2 - 27y;\ 3y^2 - 27x), \\
+    &\nabla f_1(A_3) = (-108\cdot1 - 27\cdot(-4);\ 3\cdot16 - 27\cdot1) = (0;\ 21), \\
+    &\nabla f_2 = \left(\frac{\partial f_2}{\partial x},\ \frac{\partial f_2}{\partial y}\right) = (-1;\ 0), \quad \nabla f_2(A_3) = (-1;\ 0).
+\end{align*}
+
+\bigskip
+
+\newpage
+Так как задача с ограничениями, знак квадратичной формы проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(A_3\):
+\begin{align*}
+    &h \perp \nabla f_1(A_3) \iff (\nabla f_1(A_3), h) = 0 \iff 0\cdot h_1 + 21\cdot h_2 = 0 \iff h_2 = 0, \\
+    &h \perp \nabla f_2(A_3) \iff (\nabla f_2(A_3), h) = 0 \iff (-1)\cdot h_1 + 0\cdot h_2 = 0 \iff h_1 = 0.
+\end{align*}
+
+Единственный вектор, ортогональный обоим градиентам: \(h = (0;\,0)\).
+
+\bigskip
+
+\textbf{Матрица Гессе:}
 \[
     \mathscr{L}''(A_3) = \frac{1}{7}\begin{pmatrix} 3456 & 432 \\ 432 & 216 \end{pmatrix}
     = \begin{pmatrix} 493{,}714 & 61{,}714 \\[1mm] 61{,}714 & 30{,}857 \end{pmatrix}.
 \]
 
-Квадратичная форма на этих векторах:
-\[
-    h^T \mathscr{L}''(A_3) h = 493{,}714\,h_1^2 > 0 \quad \forall\, h \neq 0.
-\]
-
-Так как \(\lambda_1 < 0\), условие знака для минимума нарушено:
-\[
-    \Longrightarrow \quad \text{не минимум.}
-\]
-
-Так как \(h^T \mathscr{L}'' h > 0\), необходимое условие \(h^T \mathscr{L}'' h \leqslant 0\) для максимума нарушено:
-\[
-    \Longrightarrow \quad \text{не максимум.}
-\]
-
+Так как \(\lambda_1 < 0\), условие знаков для минимума (\(\lambda_i \geqslant 0\)) и для максимума (\(\lambda_1 \geqslant 0\)) нарушено:
 \[
     \Longrightarrow \quad A_3 \text{ --- не extr.}
 \]

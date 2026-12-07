@@ -18,7 +18,8 @@
 
 {\Large\textbf{Задача 4}} \\[2mm]
 
-\textbf{Исходная постановка:}
+{\large\textbf{Исходная постановка:\\}}
+
 \begin{gather*}
     \alpha_1 x_1 + \alpha_2 x_2 + \dots + \alpha_n x_n \to \text{extr}, \\[2mm]
     \frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n} \leqslant 1, \\[2mm]
@@ -30,6 +31,7 @@
     \langle \alpha, x \rangle \to \text{extr}.
 \]
 Скалярное произведение ограничено:
+
 \[
     \|\alpha\| \cdot \|x\| \cdot \cos(\widehat{\alpha, x}) \leqslant \|\alpha\| \cdot \|x\|.
 \]
@@ -72,9 +74,36 @@
 
 \bigskip
 
+{\large\textbf{Замена строгих ограничений нестрогими:\\}}
+
+\[
+    x_i>0,\ \ \sum_{j=1}^n \frac{1}{x_j}\leqslant 1
+    \quad\Longrightarrow\quad
+    0<\frac{1}{x_i}\leqslant \sum_{j=1}^n \frac{1}{x_j}\leqslant 1
+    \quad\Longrightarrow\quad
+    x_i\geqslant 1.
+\]
+
+Обратно, \(x_i\geqslant1 \Rightarrow x_i>0\). Следовательно:
+\[
+    \left\{x>0:\ \sum \frac{1}{x_i}\leqslant1\right\}
+    =
+    \left\{x\geqslant1:\ \sum \frac{1}{x_i}\leqslant1\right\}.
+\]
+
+\[
+    x_i>0 \;\Rightarrow\; x_i\geqslant1 \;\;(1-x_i\leqslant0),
+    \qquad
+    D=\overline{D}
+    \;\Rightarrow\;
+    \text{необходимые условия применимы.\\}
+\]
+
+\bigskip
+
 \textbf{Функция Лагранжа:}
 \[
-    \mathscr{L} = \lambda_0 (\alpha_1 x_1 + \dots + \alpha_n x_n) + \lambda_{n+1} \left( \frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n} - 1 \right) + \lambda_1 (-x_1) + \lambda_2 (-x_2) + \dots + \lambda_n (-x_n)
+    \mathscr{L} = \lambda_0 (\alpha_1 x_1 + \dots + \alpha_n x_n) + \lambda_{n+1} \left( \frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n} - 1 \right) + \lambda_1 (1-x_1) + \lambda_2 (1-x_2) + \dots + \lambda_n (1-x_n)
 \]
 
 \bigskip
@@ -87,22 +116,21 @@
     \[
         \lambda_0 \alpha_i - \lambda_i - \lambda_{n+1}\frac{1}{x_i^2} = 0, \quad i=1,\dots,n.
     \]
-    
+
     \item \textbf{Дополняющая нежесткость:}
     \[
-        \lambda_{n+1} \left( \sum_{i=1}^n \frac{1}{x_i} - 1 \right) = 0, \quad \lambda_i (-x_i) = 0.
+        \lambda_{n+1} \left( \sum_{i=1}^n \frac{1}{x_i} - 1 \right) = 0, \quad \lambda_i (1-x_i) = 0.
     \]
-    
+
     \item \textbf{Согласование знаков:}
     \[
         \lambda_0 \geqslant 0, \quad \lambda_i \geqslant 0, \quad i = 1, \dots, n+1 \quad (\min)
     \]
-    
     \[
         \lambda_0 \leqslant 0, \quad \lambda_i \geqslant 0, \quad i = 1, \dots, n+1 \quad (\max)
     \]
-    
-    \item \textbf{Ограничение задачи:} \(\sum_{i=1}^n \frac{1}{x_i} \leqslant 1, \quad x_i > 0\).
+
+    \item \textbf{Ограничение задачи:} \(\sum_{i=1}^n \frac{1}{x_i} \leqslant 1, \quad x_i \geqslant 1\).
 \end{enumerate}
 
 \bigskip
@@ -129,7 +157,7 @@
     \forall\, x = (x_1, \dots, x_n): \quad
     \begin{cases}
         \frac{1}{x_1} + \dots + \frac{1}{x_n} \leqslant 1 \\[2mm]
-        x_i > 0
+        x_i \geqslant 1
     \end{cases}
 \]
 
@@ -178,17 +206,15 @@
 В найденной точке \(\lambda_{n+1} = \left(\sum \sqrt{\alpha_i}\right)^2 \lambda_0 > 0\)
 (при \(\lambda_0>0\)) и \(x_i^*>0\), значит все диагональные элементы положительны.\\
 
-Ограничения \(x_i>0\) в точке \(x^*\) не активны (строгие), их множители
+Ограничения \(x_i\geqslant1\) в точке \(x^*\) не активны (\(x_i^*>1\)), их множители
 \(\lambda_1=\dots=\lambda_n=0\).\\
 
-\\Активно лишь ограничение
-\(g(x)=\sum \frac{1}{x_i}-1=0\); его градиент в точке \(x^*\):
+Активно лишь ограничение \(g(x)=\sum \frac{1}{x_i}-1=0\); его градиент в точке \(x^*\):
 \[
     \nabla g(x^*) = \left(-\frac{1}{(x_1^*)^2}, \dots, -\frac{1}{(x_n^*)^2}\right).
 \]
 
-Рассматриваем векторы \(h\) \perp \textbf{этому $\nabla$:}
-
+Рассматриваем векторы \(h \perp \nabla g(x^*)\):
 \[
     \nabla g(x^*)\cdot h = 0
     \quad\Longrightarrow\quad \sum_{i=1}^n \frac{h_i}{(x_i^*)^2}=0

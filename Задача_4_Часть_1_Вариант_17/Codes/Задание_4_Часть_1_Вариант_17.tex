@@ -122,51 +122,54 @@
 
 {\large\textbf{Решение системы:\\}}
 
-Из стационарности: \(\lambda_0 \alpha_i = \lambda_i + \dfrac{\lambda_{n+1}}{x_i^2}\).
-Правая часть \(\geqslant 0\), поэтому \(\lambda_0 \alpha_i \geqslant 0\).
+Из стационарности: \(\lambda_0 \alpha_i = \lambda_i + \dfrac{\lambda_{n+1}}{x_i^2} \geqslant 0\).
 
 \textbf{Случай 1:} \(\lambda_0 = 0\).\\
 
-Тогда \(\lambda_i + \lambda_{n+1}/x_i^2 = 0\) для всех \(i\).\\
+\(\Rightarrow \lambda_i + \lambda_{n+1}/x_i^2 = 0 \;\forall i\).\\
 
-Так как \(\lambda_i \geqslant 0\), \(\lambda_{n+1} \geqslant 0\), \(x_i > 0\), отсюда
-\(\lambda_i = 0\) и \(\lambda_{n+1} = 0\).\\
+Так как \(\lambda_i, \lambda_{n+1} \geqslant 0\), \(x_i > 0\): \(\lambda_i = \lambda_{n+1} = 0\).\\
 
-Все множители нулевые --- вырожденный случай, необходимое условие выполнено
-тривиально(целевая функция линейна, ограничение неактивно).
+Вырожденный случай, необходимое условие выполнено тривиально.\\
 
-\textbf{Случай 2:} \(\lambda_0 \neq 0\) (для min нормируем \(\lambda_0 = 1\)).\\
+\textbf{Случай 2:} \(\lambda_0 \neq 0\) (нормируем \(\lambda_0 = 1\)).\\
 
-Тогда \(\alpha_i = \lambda_i + \lambda_{n+1}/x_i^2 \geqslant 0\).\\
+\(\Rightarrow \alpha_i = \lambda_i + \lambda_{n+1}/x_i^2 \geqslant 0\).\\
 
-\textbf{2.1. Все \(\alpha_i = 0\).}\\
+\textbf{2.1.} \(\alpha_i = 0 \;\forall i\).\\
 
-Тогда \(\lambda_i = 0\) и \(\lambda_{n+1} = 0\); целевая функция \(J \equiv 0\),
-любая допустимая точка --- нестрогий экстремум.\\
+\(\Rightarrow \lambda_i = \lambda_{n+1} = 0\), \(J \equiv 0\), любая допустимая точка --- нестрогий экстремум.\\
 
-\textbf{2.2. Все \(\alpha_i > 0\).}\\
+\textbf{2.2.} \(\exists k: \alpha_k = 0\), \(\exists m: \alpha_m > 0\).\\
 
-Ограничения \(x_i \geqslant 1\) не активны, \(\lambda_i = 0\). Из стационарности
-(деление на \(\alpha_i > 0\) корректно):
-\[
-    x_i^2 = \frac{\lambda_{n+1}}{\alpha_i}, \quad i=1,\dots,n.
-\]
-Подставляем в доп. нежесткость \(\lambda_{n+1}\left(\sum \frac{1}{x_i} - 1\right) = 0\):\\
+\(\alpha_k = 0 \Rightarrow \lambda_k + \lambda_{n+1}/x_k^2 = 0 \Rightarrow \lambda_{n+1} = 0\).\\
 
-Если \(\lambda_{n+1} = 0\), то \(x_i^2 = 0\), что противоречит \(x_i \geqslant 1\).\\
+Ограничение \(\sum 1/x_i \leqslant 1\) неактивно.\\
 
-Если \(\lambda_{n+1} > 0\), то ограничение активно: \(\sum \frac{1}{x_i} = 1\).
-Подставляем \(x_i = \sqrt{\frac{\lambda_{n+1}}{\alpha_i}}\):
+\(\alpha_i > 0 \Rightarrow x_i = 1\) (ограничение \(x_i \geqslant 1\) активно).\\
+
+\(\alpha_i = 0 \Rightarrow x_i \geqslant 1\) произвольно.\\
+
+\(J = \sum_{\alpha_i > 0} \alpha_i\).\\
+
+\textbf{2.3.} \(\alpha_i > 0 \;\forall i\).\\
+
+\(\lambda_i = 0\) (ограничения \(x_i \geqslant 1\) не активны).\\
+
+\(\Rightarrow x_i^2 = \lambda_{n+1}/\alpha_i\).\\
+
+\(\lambda_{n+1} = 0 \Rightarrow x_i = 0\) --- противоречие \(x_i \geqslant 1\).\\
+
+\(\lambda_{n+1} > 0 \Rightarrow \sum 1/x_i = 1\).\\
+
+Подстановка \(x_i = \sqrt{\lambda_{n+1}/\alpha_i}\):
 \[
     \sum_{i=1}^n \sqrt{\frac{\alpha_i}{\lambda_{n+1}}} = 1
     \quad\Longrightarrow\quad
     \sqrt{\lambda_{n+1}} = \sum_{i=1}^n \sqrt{\alpha_i}.
 \]
-Отсюда:
 \[
-    x_i = \frac{\sum_{j=1}^n \sqrt{\alpha_j}}{\sqrt{\alpha_i}}, \quad i=1,\dots,n,
-    \qquad
-    \lambda_1=\dots=\lambda_n=0.
+    x_i = \frac{\sum_{j=1}^n \sqrt{\alpha_j}}{\sqrt{\alpha_i}}, \quad \lambda_1=\dots=\lambda_n=0.
 \]
 
 \bigskip

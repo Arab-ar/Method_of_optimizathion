@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+
+\newtheorem{remark}{Замечание}
+
+\begin{document}
+
+\section*{Задача 13}
+
+\textbf{Условие:}
+\[
+\int_0^1 \dddot{x}^2\,dt \to \operatorname{extr}, \quad x(0) = \dot{x}(0) = \ddot{x}(0), \quad x(1) = 1.
+\]
+
+\subsection*{1. Приведение к задаче оптимального управления\\}
+
+Замена переменных: $x_1 = x$, $x_2 = \dot{x}$, $x_3 = \ddot{x}$, управление $u = \dddot{x}$:
+\[
+\int_0^1 u^2\,dt \to \operatorname{extr}; \quad \dot{x}_1 = x_2, \quad \dot{x}_2 = x_3, \quad \dot{x}_3 = u,
+\]
+\[
+x_1(0) = x_2(0) = x_3(0), \quad x_1(1) = 1.
+\]
+
+\subsection*{2. Функция Лагранжа}
+
+\[
+\mathscr{L} = \int_0^1 \bigl[\lambda_0 u^2 + p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - x_3) + p_3(\dot{x}_3 - u)\bigr]\,dt
++ \lambda_1\bigl(x_1(0) - x_2(0)\bigr)
++ \lambda_2\bigl(x_2(0) - x_3(0)\bigr)
++ \lambda_3\bigl(x_1(1) - 1\bigr).
+\]
+
+\subsection*{3. Необходимые условия\\}
+
+\textbf{а) Уравнения Эйлера} для $L = \lambda_0 u^2 + p_1(\dot{x}_1 - x_2) + p_2(\dot{x}_2 - x_3) + p_3(\dot{x}_3 - u)$:\\
+
+\begin{align*}
+\dot{p}_1 &= 0 \implies p_1(t) = C_1, \\
+\dot{p}_2 &= p_1 = C_1 \implies p_2(t) = C_1 t + C_2, \\
+\dot{p}_3 &= p_2 = C_1 t + C_2 \implies p_3(t) = \frac{C_1}{2}t^2 + C_2 t + C_3.
+\end{align*}
+\textbf{б) Условия трансверсальности.} Терминант
+\[
+l = \lambda_1(x_1(0) - x_2(0)) + \lambda_2(x_2(0) - x_3(0)) + \lambda_3(x_1(1) - 1):
+\]
+\[
+p_1(0) = \lambda_1, \quad p_2(0) = -\lambda_1 + \lambda_2, \quad p_3(0) = -\lambda_2,
+\]
+\[
+p_1(1) = \lambda_3, \quad p_2(1) = 0, \quad p_3(1) = 0.
+\]
+
+Из $p_2(1) = 0$:
+\[
+C_1 + C_2 = 0 \implies C_2 = -C_1. \tag{1}
+\]
+
+Из $p_3(1) = 0$:
+\[
+\frac{C_1}{2} + C_2 + C_3 = 0 \implies C_3 = \frac{C_1}{2}. \tag{2}
+\]
+
+Тогда:
+\[
+p_3(t) = \frac{C_1}{2}t^2 - C_1 t + \frac{C_1}{2} = \frac{C_1}{2}(t-1)^2.
+\]
+\textbf{в) Оптимальность по \(u\).} Минимизируем функцию Понтрягина по управлению:
+\[
+\min_{u \in \mathbb{R}} \bigl(\lambda_0 u^2 - p_3(t)u\bigr).
+\]
+
+Условие минимума:
+\[
+\frac{d}{du}\bigl(\lambda_0 u^2 - p_3(t)u\bigr) = 2\lambda_0 u - p_3(t) = 0
+\quad\Longrightarrow\quad
+u = \frac{p_3(t)}{2\lambda_0}.
+\]
+
+Подставляем \(p_3(t) = \frac{C_1}{2}(t-1)^2\):
+\[
+u(t) = \frac{C_1}{4\lambda_0}(t-1)^2.
+\]
+\textbf{г) Нормальность.} Рассмотрим случай $\lambda_0 = 0$.\\
+
+Тогда условие оптимальности даёт $-p_3(t) = 0$, то есть $p_3 \equiv 0$.\\
+
+$p_3(1) = 0$ и $p_3(0) = -\lambda_2$ получаем $\lambda_2 = 0$.\\
+
+$p_3(t) = \frac{C_1}{2}(t-1)^2 \equiv 0$ следует $C_1 = 0$.\\
+
+$C_2 = -C_1$ (уравнение (1)) получаем $C_2 = 0$.\\
+
+Тогда $p_2 \equiv 0$, $p_1 \equiv 0$. Все сопряжённые переменные нулевые --- противоречие с нетривиальностью множителей.\\
+
+$\Rightarrow \lambda_0 \neq 0$, нормируем $\lambda_0 = 1$.\\
+
+$p_3(0) = -\lambda_2$ и $p_3(0) = \frac{C_1}{2}$:
+\[
+\frac{C_1}{2} = -\lambda_2. \tag{3}
+\]
+
+$p_2(0) = -\lambda_1 + \lambda_2$ и $p_2(0) = C_2 = -C_1$:
+\[
+-C_1 = -\lambda_1 + \lambda_2. \tag{4}
+\]
+
+$p_1(0) = \lambda_1$ и $p_1(0) = C_1$:
+\[
+C_1 = \lambda_1. \tag{5}
+\]
+
+(5) в (4):
+\[
+-C_1 = -C_1 + \lambda_2 \implies \lambda_2 = 0.
+\]
+
+\\Из (3): $C_1 = 0$. Тогда $C_2 = -C_1 = 0$, $C_3 = \frac{C_1}{2} = 0$.\\
+
+Следовательно:
+\[
+p_1(t) = 0, \quad p_2(t) = 0, \quad p_3(t) = 0.
+\]
+
+Из условия оптимальности по $u$:
+\[
+u(t) = \frac{p_3(t)}{2} = 0.
+\]
+
+\subsection*{4. Нахождение экстремали}
+
+При $u = 0$:
+\[
+\dddot{x}(t) = 0.
+\]
+
+\textbf{1:}
+\[
+\ddot{x}(t) = C_1.
+\]
+
+\textbf{2:}
+\[
+\dot{x}(t) = C_1 t + C_2.
+\]
+
+\textbf{3:}
+\[
+x(t) = \frac{C_1}{2} t^2 + C_2 t + C_3.
+\]
+
+Обозначим:
+\[
+a_0 = C_3, \quad a_1 = C_2, \quad a_2 = \frac{C_1}{2},
+\]
+
+запишем:
+\[
+x(t) = a_0 + a_1 t + a_2 t^2.
+\]
+
+Из граничных условий:
+\[
+x(0) = \dot{x}(0) \implies a_0 = a_1,
+\]
+\[
+\dot{x}(0) = \ddot{x}(0) \implies a_1 = 2a_2 \implies a_2 = \frac{a_0}{2},
+\]
+\[
+x(1) = 1 \implies a_0 + a_1 + a_2 = 1 \implies a_0 + a_0 + \frac{a_0}{2} = 1 \implies \frac{5a_0}{2} = 1 \implies a_0 = \frac{2}{5}.
+\]
+
+Тогда:
+\[
+a_0 = \frac{2}{5}, \quad a_1 = \frac{2}{5}, \quad a_2 = \frac{1}{5}.
+\]
+
+\[
+\hat{x}(t) = \frac{2}{5} + \frac{2}{5}t + \frac{1}{5}t^2 = \frac{1}{5}(2 + 2t + t^2).
+\]
+
+\subsection*{5. Значение функционала\\}
+
+Так как $\dddot{x}(t) = 0$ для найденной экстремали:
+\[
+J[\hat{x}] = \int_0^1 \dddot{x}^2\,dt = \int_0^1 0\,dt = 0.
+\]
+
+Поскольку $\dddot{x}^2 \geqslant 0$ для любой допустимой функции, значение $J = 0$ является абсолютным минимумом.
+
+\end{document}

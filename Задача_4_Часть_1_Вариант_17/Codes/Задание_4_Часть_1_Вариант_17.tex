@@ -79,26 +79,31 @@
 
 \bigskip
 
-\textbf{4 условия:}
+\newpage
+{\large\textbf{Необходимые условия:\\}}
+
 \begin{enumerate}
     \item \textbf{Стационарность:} \(\mathscr{L}_{x_i} = 0\)
     \[
         \lambda_0 \alpha_i - \lambda_i - \lambda_{n+1}\frac{1}{x_i^2} = 0, \quad i=1,\dots,n.
     \]
-    \item \textbf{Доп. нежесткость:}
+    
+    \item \textbf{Дополняющая нежесткость:}
     \[
         \lambda_{n+1} \left( \sum_{i=1}^n \frac{1}{x_i} - 1 \right) = 0, \quad \lambda_i (-x_i) = 0.
     \]
-    \item \textbf{Согласование задачи:} (см. условия знаков ниже).
+    
+    \item \textbf{Согласование знаков:}
+    \[
+        \lambda_0 \geqslant 0, \quad \lambda_i \geqslant 0, \quad i = 1, \dots, n+1 \quad (\min)
+    \]
+    
+    \[
+        \lambda_0 \leqslant 0, \quad \lambda_i \geqslant 0, \quad i = 1, \dots, n+1 \quad (\max)
+    \]
+    
     \item \textbf{Ограничение задачи:} \(\sum_{i=1}^n \frac{1}{x_i} \leqslant 1, \quad x_i > 0\).
 \end{enumerate}
-
-\smallskip
-\textbf{Условия знаков:}
-\begin{gather*}
-    \lambda_0 \geqslant 0, \quad \lambda_i \geqslant 0, \quad i = 1, \dots, n+1 \quad (\min) \\[2mm]
-    \underbrace{\lambda_0 \leqslant 0}, \quad \underbrace{\lambda_i \geqslant 0}, \quad i = 1, \dots, n+1 \quad (\max)
-\end{gather*}
 
 \bigskip
 
@@ -123,7 +128,7 @@
 \[
     \forall\, x = (x_1, \dots, x_n): \quad
     \begin{cases}
-        x_1 + \dots + \frac{1}{x_n} \\[2mm]
+        \frac{1}{x_1} + \dots + \frac{1}{x_n} \leqslant 1 \\[2mm]
         x_i > 0
     \end{cases}
 \]
@@ -155,7 +160,14 @@
 
 \bigskip
 
-\textbf{Матрица Гессе и условие на \(h\):}
+\newpage
+{\large\textbf{Достаточное условие:\\}}
+
+Критерий Сильвестра не применим (задача с ограничениями), поэтому поведение
+квадратичной формы отслеживаем лишь на векторах \(h\), ортогональных градиентам
+ограничений в исследуемой точке \(x^*\).\\
+
+Матрица Гессе:
 \[
     \frac{\partial^2 \mathscr{L}}{\partial x_i \partial x_j} =
     \begin{cases}
@@ -163,10 +175,45 @@
         \frac{2\lambda_{n+1}}{x_i^3}, & i = j.
     \end{cases}
 \]
-Для любого \(h \neq 0\): \quad \(h^T \mathscr{L}'' h > 0\).
-Условие на вектор \(h\):
+В найденной точке \(\lambda_{n+1} = \left(\sum \sqrt{\alpha_i}\right)^2 \lambda_0 > 0\)
+(при \(\lambda_0>0\)) и \(x_i^*>0\), значит все диагональные элементы положительны.\\
+
+Ограничения \(x_i>0\) в точке \(x^*\) не активны (строгие), их множители
+\(\lambda_1=\dots=\lambda_n=0\).\\
+
+\\Активно лишь ограничение
+\(g(x)=\sum \frac{1}{x_i}-1=0\); его градиент в точке \(x^*\):
 \[
-    -\left( \frac{1}{x_1^2}, \frac{1}{x_2^2}, \dots, \frac{1}{x_n^2} \right) \cdot \begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix} = 0 \quad \Longrightarrow \quad \left\{ h \ \middle|\ h_1 = -x_1^2 \left( \frac{h_2}{x_2^2} + \dots + \frac{h_n}{x_n^2} \right) \right\}.
+    \nabla g(x^*) = \left(-\frac{1}{(x_1^*)^2}, \dots, -\frac{1}{(x_n^*)^2}\right).
+\]
+
+Рассматриваем векторы \(h\) \perp \textbf{этому $\nabla$:}
+
+\[
+    \nabla g(x^*)\cdot h = 0
+    \quad\Longrightarrow\quad \sum_{i=1}^n \frac{h_i}{(x_i^*)^2}=0
+    \quad\Longrightarrow\quad
+    h_1 = -(x_1^*)^2 \sum_{i=2}^n \frac{h_i}{(x_i^*)^2}.
+\]
+
+Квадратичная форма на таких векторах:
+\[
+    h^T \mathscr{L}''(x^*) h = \sum_{i=1}^n \frac{2\lambda_{n+1}}{(x_i^*)^3}\, h_i^2.
+\]
+
+Все коэффициенты \(\frac{2\lambda_{n+1}}{(x_i^*)^3}>0\), поэтому для любого
+\(h\neq0\) (в том числе ортогонального \(\nabla g(x^*)\)) форма строго положительна:
+\[
+    h^T \mathscr{L}''(x^*) h > 0.
+\]
+
+Следовательно, выполняется достаточное условие строгого локального минимума в точке \(x^*\).\\
+
+Значение целевой функции в этой точке:
+\[
+    J(x^*) = \sum_{i=1}^n \alpha_i x_i^*
+    = \sum_{i=1}^n \alpha_i \frac{\sum_j \sqrt{\alpha_j}}{\sqrt{\alpha_i}}
+    = \left(\sum_{i=1}^n \sqrt{\alpha_i}\right)^2 .
 \]
 
 \bigskip
@@ -237,10 +284,8 @@
     J_{\min} = \left( \sum_{i=1}^n \sqrt{\alpha_i} \right)^2 .
 \]
 
-При \(\alpha_i>0\) --- строгий локальный (и глобальный?) минимум, ограничение активно:\\
+При \(\alpha_i>0\) --- строгий локальный минимум, ограничение активно: \(\sum \frac{1}{x_i^*}=1\); максимума нет.
 
-\(\sum \frac{1}{x_i^*}=1\); максимума нет (\(\sup J = +\infty\)).\\
-
-При всех \(\alpha_i=0\) \(\Rightarrow\) \(J\equiv0\), \(\forall\) допустимая точка --- нестрогий экстремум.
+При всех \(\alpha_i=0\) \(\Rightarrow\) \(J\equiv0\): любая допустимая точка --- нестрогий экстремум.
 
 \end{document}

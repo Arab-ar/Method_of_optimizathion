@@ -122,7 +122,9 @@
 
 {\large\textbf{Решение системы:\\}}
 
-Из стационарности: \(\lambda_0 \alpha_i = \lambda_i + \dfrac{\lambda_{n+1}}{x_i^2} \geqslant 0\).
+Из стационарности: \(\lambda_0 \alpha_i = \lambda_i + \dfrac{\lambda_{n+1}}{x_i^2}\).\\
+
+Правая часть \(\geqslant 0\) (так как \(\lambda_i \geqslant 0\), \(\lambda_{n+1} \geqslant 0\), \(x_i > 0\)), поэтому \(\lambda_0 \alpha_i \geqslant 0\) для всех \(i\).\\
 
 \textbf{Случай 1:} \(\lambda_0 = 0\).\\
 
@@ -132,17 +134,23 @@
 
 Вырожденный случай, необходимое условие выполнено тривиально.\\
 
-\textbf{Случай 2:} \(\lambda_0 \neq 0\) (нормируем \(\lambda_0 = 1\)).\\
+\textbf{Случай 2:} \(\lambda_0 > 0\) (минимум).\\
 
-\(\Rightarrow \alpha_i = \lambda_i + \lambda_{n+1}/x_i^2 \geqslant 0\).\\
+Так как \(\lambda_0 \neq 0\) (ноль уже исключён в Случае 1), делим стационарность на \(\lambda_0 > 0\)\\
 
+и вводим \(\mu_i = \lambda_i/\lambda_0 \geqslant 0\), \(\mu_{n+1} = \lambda_{n+1}/\lambda_0 \geqslant 0\):
+\[
+    \alpha_i = \mu_i + \frac{\mu_{n+1}}{x_i^2} \geqslant 0.
+\]
+
+\newpage
 \textbf{2.1.} \(\alpha_i = 0 \;\forall i\).\\
 
-\(\Rightarrow \lambda_i = \lambda_{n+1} = 0\), \(J \equiv 0\), любая допустимая точка --- нестрогий экстремум.\\
+\(\Rightarrow \mu_i = \mu_{n+1} = 0\), \(J \equiv 0\), любая допустимая точка --- нестрогий экстремум.\\
 
 \textbf{2.2.} \(\exists k: \alpha_k = 0\), \(\exists m: \alpha_m > 0\).\\
 
-\(\alpha_k = 0 \Rightarrow \lambda_k + \lambda_{n+1}/x_k^2 = 0 \Rightarrow \lambda_{n+1} = 0\).\\
+\(\alpha_k = 0 \Rightarrow \mu_k + \mu_{n+1}/x_k^2 = 0 \Rightarrow \mu_{n+1} = 0\).\\
 
 Ограничение \(\sum 1/x_i \leqslant 1\) неактивно.\\
 
@@ -154,26 +162,37 @@
 
 \textbf{2.3.} \(\alpha_i > 0 \;\forall i\).\\
 
-\(\lambda_i = 0\) (ограничения \(x_i \geqslant 1\) не активны).\\
+\(\mu_i = 0\) (ограничения \(x_i \geqslant 1\) не активны).\\
 
-\(\Rightarrow x_i^2 = \lambda_{n+1}/\alpha_i\).\\
+\(\Rightarrow x_i^2 = \mu_{n+1}/\alpha_i\).\\
 
-\(\lambda_{n+1} = 0 \Rightarrow x_i = 0\) --- противоречие \(x_i \geqslant 1\).\\
+\(\mu_{n+1} = 0 \Rightarrow x_i = 0\) --- противоречие \(x_i \geqslant 1\).\\
 
-\(\lambda_{n+1} > 0 \Rightarrow \sum 1/x_i = 1\).\\
+\(\mu_{n+1} > 0 \Rightarrow \sum 1/x_i = 1\).\\
 
-Подстановка \(x_i = \sqrt{\lambda_{n+1}/\alpha_i}\):
+Подстановка \(x_i = \sqrt{\mu_{n+1}/\alpha_i}\):
 \[
-    \sum_{i=1}^n \sqrt{\frac{\alpha_i}{\lambda_{n+1}}} = 1
+    \sum_{i=1}^n \sqrt{\frac{\alpha_i}{\mu_{n+1}}} = 1
     \quad\Longrightarrow\quad
-    \sqrt{\lambda_{n+1}} = \sum_{i=1}^n \sqrt{\alpha_i}.
+    \sqrt{\mu_{n+1}} = \sum_{i=1}^n \sqrt{\alpha_i}.
 \]
 \[
-    x_i = \frac{\sum_{j=1}^n \sqrt{\alpha_j}}{\sqrt{\alpha_i}}, \quad \lambda_1=\dots=\lambda_n=0.
+    x_i = \frac{\sum_{j=1}^n \sqrt{\alpha_j}}{\sqrt{\alpha_i}}, \quad \mu_1=\dots=\mu_n=0.
 \]
+
+\textbf{Случай 3:} \(\lambda_0 < 0\) (максимум).\\
+
+Так как \(\lambda_0 \neq 0\), делим стационарность на \(\lambda_0 < 0\), знаки меняются:
+\[
+    \alpha_i = \frac{\lambda_i}{\lambda_0} + \frac{\lambda_{n+1}}{\lambda_0 \, x_i^2} \leqslant 0 \;\forall i.
+\]
+Так как по условию \(\alpha_i \geqslant 0\), это возможно только при \(\alpha_i = 0 \;\forall i\).\\
+
+Тогда \(\lambda_i = \lambda_{n+1} = 0\), \(J \equiv 0\), любая допустимая точка --- нестрогий экстремум.
 
 \bigskip
 
+\newpage
 {\large\textbf{Достаточное условие:\\}}
 
 Поскольку задача с ограничениями, знак квадратичной формы \(h^T \mathscr{L}''(x^*)\,h\) проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(x^*\):

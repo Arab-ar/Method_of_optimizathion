@@ -31,10 +31,6 @@
 \[
     \langle \alpha, x \rangle \to \text{extr}.
 \]
-Скалярное произведение ограничено:
-\[
-    \|\alpha\| \cdot \|x\| \cdot \cos(\widehat{\alpha, x}) \leqslant \|\alpha\| \cdot \|x\|.
-\]
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8, >=Stealth]
@@ -61,28 +57,18 @@
 
 {\large\textbf{Замена строгих ограничений нестрогими:\\}}
 
-\[
-    x_i>0,\ \ \sum_{j=1}^n \frac{1}{x_j}\leqslant 1
-    \quad\Longrightarrow\quad
-    0<\frac{1}{x_i}\leqslant \sum_{j=1}^n \frac{1}{x_j}\leqslant 1
-    \quad\Longrightarrow\quad
-    x_i\geqslant 1.
-\]
+Имеем: если \(x_i>0\) и \(\sum_{j=1}^n 1/x_j\leqslant1\), то
+\(1/x_i\leqslant1\), то есть \(x_i\geqslant1\).\\
 
-Обратно, \(x_i\geqslant1 \Rightarrow x_i>0\). Следовательно:
+Обратно,
+\(x_i\geqslant1 \Rightarrow x_i>0\), поэтому
 \[
     \left\{x>0:\ \sum \frac{1}{x_i}\leqslant1\right\}
     =
     \left\{x\geqslant1:\ \sum \frac{1}{x_i}\leqslant1\right\}.
 \]
-
-\[
-    x_i>0 \;\Rightarrow\; x_i\geqslant1 \;\;(1-x_i\leqslant0),
-    \qquad
-    D=\overline{D}
-    \;\Rightarrow\;
-    \text{необходимые условия применимы.}
-\]
+Далее всюду \(x_i>0\) рассматривается вместе с ограничением
+\(\sum_{j=1}^n 1/x_j\leqslant1\).
 
 \bigskip
 
@@ -136,14 +122,11 @@
 
 \textbf{Случай 2:} \(\lambda_0 > 0\) (минимум).\\
 
-Так как \(\lambda_0 \neq 0\) (ноль уже исключён в Случае 1), делим стационарность на \(\lambda_0 > 0\)\\
-
-и вводим \(\mu_i = \lambda_i/\lambda_0 \geqslant 0\), \(\mu_{n+1} = \lambda_{n+1}/\lambda_0 \geqslant 0\):
+Делим стационарность на \(\lambda_0 > 0\) и вводим \(\mu_i = \lambda_i/\lambda_0 \geqslant 0\), \(\mu_{n+1} = \lambda_{n+1}/\lambda_0 \geqslant 0\):
 \[
     \alpha_i = \mu_i + \frac{\mu_{n+1}}{x_i^2} \geqslant 0.
 \]
 
-\newpage
 \textbf{2.1.} \(\alpha_i = 0 \;\forall i\).\\
 
 \(\Rightarrow \mu_i = \mu_{n+1} = 0\), \(J \equiv 0\), любая допустимая точка --- нестрогий экстремум.\\
@@ -152,17 +135,21 @@
 
 \(\alpha_k = 0 \Rightarrow \mu_k + \mu_{n+1}/x_k^2 = 0 \Rightarrow \mu_{n+1} = 0\).\\
 
-Ограничение \(\sum 1/x_i \leqslant 1\) неактивно.\\
+Из \(\mu_{n+1}=0\) не следует неактивность ограничения; проверим совместность набора с ограничением задачи.\\
 
 \(\alpha_i > 0 \Rightarrow x_i = 1\) (ограничение \(x_i \geqslant 1\) активно).\\
 
 \(\alpha_i = 0 \Rightarrow x_i \geqslant 1\) произвольно.\\
 
-\(J = \sum_{\alpha_i > 0} \alpha_i\).\\
-
 \textbf{2.3.} \(\alpha_i > 0 \;\forall i\).\\
 
-\(\mu_i = 0\) (ограничения \(x_i \geqslant 1\) не активны).\\
+При \(n\ge2\) из \(x_i\ge1\) и \(\sum 1/x_i\le1\) следует \(x_i>1\) для всех \(i\):
+если бы \(x_k=1\), то
+\[
+\sum_{i=1}^n \frac1{x_i}
+\ge 1+\sum_{i\ne k}\frac1{x_i}>1,
+\]
+что невозможно. Поэтому ограничения \(x_i\ge1\) неактивны и \(\mu_i=0\).\\
 
 \(\Rightarrow x_i^2 = \mu_{n+1}/\alpha_i\).\\
 
@@ -180,9 +167,13 @@
     x_i = \frac{\sum_{j=1}^n \sqrt{\alpha_j}}{\sqrt{\alpha_i}}, \quad \mu_1=\dots=\mu_n=0.
 \]
 
+\emph{Замечание.} При \(n=1\) в точке \(x_1^*=1\) множители \(\mu_1,\mu_2\geqslant0\) определяются не единственным\\
+
+образом, но координата и значение \(J_{\min}=\alpha_1\) те же. Для \(n\geqslant2\) в случае 2.3 имеем \(\mu_i=0\).\\
+
 \textbf{Случай 3:} \(\lambda_0 < 0\) (максимум).\\
 
-Так как \(\lambda_0 \neq 0\), делим стационарность на \(\lambda_0 < 0\), знаки меняются:
+Делим стационарность на \(\lambda_0 < 0\), знаки меняются:
 \[
     \alpha_i = \frac{\lambda_i}{\lambda_0} + \frac{\lambda_{n+1}}{\lambda_0 \, x_i^2} \leqslant 0 \;\forall i.
 \]
@@ -193,48 +184,172 @@
 \bigskip
 
 \newpage
-{\large\textbf{Достаточное условие:\\}}
+{\large\textbf{Координаты точек и набор \(\lambda\)}}
 
-Поскольку задача с ограничениями, знак квадратичной формы \(h^T \mathscr{L}''(x^*)\,h\) проверяем лишь на векторах \(h\), ортогональных градиентам активных ограничений в точке \(x^*\):
+\medskip
+
+\textbf{Точка случая 2.1} (\(\alpha \equiv 0\)).
 \[
-    \nabla f_j(x^*) \cdot h = 0 \quad \text{для всех } j \text{ с } \lambda_j \neq 0.
+\]
+Координаты: любая \(x \in D\).\\
+
+Набор: \(\lambda_0 > 0\) произвольное, \(\lambda_1 = \dots = \lambda_n = 0\), \(\lambda_{n+1} = 0\). \(J \equiv 0\).\\
+
+\medskip
+
+\textbf{Точка случая 2.2} (\(I_+ = \{i: \alpha_i > 0\} \neq \varnothing\), \(I_0 = \{i: \alpha_i = 0\} \neq \varnothing\)).\\
+
+Координаты: \(x_i = 1\) при \(i \in I_+\); \(x_i \geqslant 1\) при \(i \in I_0\).\\
+
+Набор: \(\lambda_0 > 0\) произвольное, \(\lambda_i = \lambda_0 \alpha_i\) при \(i \in I_+\); \(\lambda_i = 0\) при \(i \in I_0\); \(\lambda_{n+1} = 0\).\\
+
+Проверка допустимости:
+\[
+    \sum_{i=1}^n \frac{1}{x_i} = |I_+| + \sum_{i \in I_0} \frac{1}{x_i} \geqslant 1 + \frac{1}{x_j}\bigg|_{j \in I_0} > 1,
+\]
+так как \(|I_+| \geqslant 1\) и \(1/x_j > 0\) при \(j \in I_0\).\\
+
+Противоречие с \(\sum 1/x_i \leqslant 1\).\\
+
+\(\Rightarrow\) набор несовместен с ограничением задачи; точка экстремума отсутствует.\\
+
+\medskip
+
+\textbf{Точка случая 2.3} (\(\alpha_i > 0 \;\forall i\)).\\
+
+Обозначим \(S = \sum_{j=1}^n \sqrt{\alpha_j} > 0\).\\
+
+Координаты: \(x_i^* = \dfrac{S}{\sqrt{\alpha_i}}\), \(i = 1, \dots, n\).\\
+
+Набор: \(\lambda_0 > 0\) произвольное, \(\lambda_1 = \dots = \lambda_n = 0\), \(\lambda_{n+1} = \lambda_0 S^2 > 0\).\\
+
+\medskip
+
+\textbf{Точка случая 3} (\(\alpha \equiv 0\)).\\
+
+Координаты: любая \(x \in D\).\\
+
+Набор: \(\lambda_0 < 0\) произвольное, \(\lambda_1 = \dots = \lambda_n = 0\), \(\lambda_{n+1} = 0\). \(J \equiv 0\).
+
+\bigskip
+
+\newpage
+{\large\textbf{Анализ второй квадратичной формы на примере \(n = 2\)\\}}
+
+Пусть \(n = 2\), \(\alpha_1, \alpha_2 > 0\), \(S = \sqrt{\alpha_1} + \sqrt{\alpha_2}\).\\
+
+Точка: \(x^* = \left(\dfrac{S}{\sqrt{\alpha_1}},\ \dfrac{S}{\sqrt{\alpha_2}}\right)\).\\
+
+Набор: \(\lambda_0 > 0\), \(\lambda_1 = 0\), \(\lambda_2 = 0\), \(\lambda_3 = \lambda_0 S^2 > 0\).\\
+
+Активно единственное ограничение \(g(x) = \dfrac{1}{x_1} + \dfrac{1}{x_2} - 1 = 0\).\\
+
+Его градиент в точке \(x^*\):
+\[
+    \nabla g(x^*) = \left(-\frac{1}{(x_1^*)^2},\ -\frac{1}{(x_2^*)^2}\right)
+    = \left(-\frac{\alpha_1}{S^2},\ -\frac{\alpha_2}{S^2}\right).
 \]
 
-В нашей задаче активно лишь ограничение \(g(x) = \sum \frac{1}{x_i} - 1 = 0\) с \(\lambda_{n+1} > 0\); ограничения \(x_i \geqslant 1\) не активны (\(\lambda_1 = \dots = \lambda_n = 0\)).\\
-
-Градиент активного ограничения:
+Условие ортогональности \(\nabla g(x^*) \cdot h = 0\):
 \[
-    \nabla g(x^*) = \left(-\frac{1}{(x_1^*)^2}, \dots, -\frac{1}{(x_n^*)^2}\right).
+    -\frac{\alpha_1}{S^2} h_1 - \frac{\alpha_2}{S^2} h_2 = 0
+    \quad\Longleftrightarrow\quad
+    \alpha_1 h_1 + \alpha_2 h_2 = 0. \tag{6}
 \]
 
-Условие ортогональности:
+Матрица вторых производных \(\mathscr{L}\) в точке \(x^*\) (диагональная, так как \(\lambda_1 = \lambda_2 = 0\)):
 \[
-    \nabla g(x^*) \cdot h = 0 \quad\Longrightarrow\quad \sum_{i=1}^n \frac{h_i}{(x_i^*)^2} = 0.
+    \mathscr{L}''(x^*) =
+    \begin{pmatrix}
+        \dfrac{2\lambda_3}{(x_1^*)^3} & 0 \\[3mm]
+        0 & \dfrac{2\lambda_3}{(x_2^*)^3}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        \dfrac{2 \lambda_0 S^2 \alpha_1^{3/2}}{S^3} & 0 \\[3mm]
+        0 & \dfrac{2 \lambda_0 S^2 \alpha_2^{3/2}}{S^3}
+    \end{pmatrix}
+    = \frac{2\lambda_0}{S}
+    \begin{pmatrix}
+        \alpha_1^{3/2} & 0 \\
+        0 & \alpha_2^{3/2}
+    \end{pmatrix}.
 \]
 
-Вторые производные функции Лагранжа:
+Квадратичная форма на векторе \(h = (h_1, h_2)\):
 \[
-    \frac{\partial^2 \mathscr{L}}{\partial x_i \partial x_j} =
-    \begin{cases}
-        0, & i \neq j, \\[3mm]
-        \dfrac{2\lambda_{n+1}}{x_i^3}, & i = j.
-    \end{cases}
+    h^T \mathscr{L}''(x^*)\, h = \frac{2\lambda_0}{S}\left(\alpha_1^{3/2} h_1^2 + \alpha_2^{3/2} h_2^2\right).
 \]
 
-Квадратичная форма на векторах \(h \perp \nabla g(x^*)\):
+Подставим из (6): \(h_2 = -\dfrac{\alpha_1}{\alpha_2} h_1\). Тогда
 \[
-    h^T \mathscr{L}''(x^*)\,h = \sum_{i=1}^n \frac{2\lambda_{n+1}}{(x_i^*)^3}\,h_i^2.
+    h^T \mathscr{L}''(x^*)\, h
+    = \frac{2\lambda_0}{S} h_1^2 \left(\alpha_1^{3/2} + \alpha_2^{3/2} \cdot \frac{\alpha_1^2}{\alpha_2^2}\right)
+    = \frac{2\lambda_0}{S} h_1^2 \left(\alpha_1^{3/2} + \frac{\alpha_1^2}{\alpha_2^{1/2}}\right).
+\]
+Выносим \(\alpha_1^2\):
+\[
+    \alpha_1^{3/2} + \frac{\alpha_1^2}{\alpha_2^{1/2}}
+    = \alpha_1^2 \left(\frac{1}{\alpha_1^{1/2}} + \frac{1}{\alpha_2^{1/2}}\right)
+    = \alpha_1^2 \cdot \frac{S}{\sqrt{\alpha_1 \alpha_2}}.
+\]
+Следовательно,
+\[
+    h^T \mathscr{L}''(x^*)\, h = \frac{2\lambda_0}{S} \cdot h_1^2 \cdot \alpha_1^2 \cdot \frac{S}{\sqrt{\alpha_1 \alpha_2}}
+    = \frac{2\lambda_0 \alpha_1^{3/2}}{\sqrt{\alpha_2}}\, h_1^2.
+\]
+При \(h \neq 0\) из (6) следует \(h_1 \neq 0\) (иначе \(h_2 = 0\)), а коэффициенты \(\alpha_i > 0\) и \(\lambda_0 > 0\), поэтому
+\[
+    h^T \mathscr{L}''(x^*)\, h > 0 \quad \forall h \neq 0,\ h \text{ удовлетворяет (6)}.
+\]
+\(\Rightarrow\) \(x^*\) --- строгий локальный минимум.
+
+Для неравенства \(\sum 1/x_i\leqslant1\) можно было бы отдельно рассматривать направления с \(\nabla g(x^*)\cdot h\leqslant0\).\\
+
+Но матрица \(\mathscr{L}''(x^*)\) положительно определена на всём \(\mathbb{R}^n\), поэтому положительности квадратичной формы на направлениях \(\nabla g(x^*)\cdot h=0\) уже достаточно для вывода о строгом локальном минимуме.\\
+
+\medskip
+
+{\large\textbf{Переход к произвольному \(n\)\\}}
+
+Для произвольного \(n\) проверка проводится непосредственно.\\
+
+В точке
+\[
+x^*=\left(\frac{S}{\sqrt{\alpha_1}},\dots,\frac{S}{\sqrt{\alpha_n}}\right)
 \]
 
-Так как \(\lambda_{n+1} = \left(\sum \sqrt{\alpha_i}\right)^2 > 0\) и \(x_i^* \geqslant 1 > 0\), все коэффициенты положительны, поэтому для любого \(h \neq 0\):
+с набором \(\lambda_0>0\), \(\lambda_1=\dots=\lambda_n=0\), \(\lambda_{n+1}=\lambda_0S^2\)
+матрица \(\mathscr{L}''(x^*)\) диагональна:
 \[
-    h^T \mathscr{L}''(x^*)\,h > 0 \quad\Longrightarrow\quad x^* \text{ --- строгий локальный минимум.}
+    \mathscr{L}''(x^*) = \frac{2\lambda_0}{S}\,\mathrm{diag}\!\left(\alpha_1^{3/2}, \dots, \alpha_n^{3/2}\right),
+\]
+а условие ортогональности активному ограничению:
+\[
+    \alpha_1 h_1 + \dots + \alpha_n h_n = 0. \tag{6_n}
+\]
+Квадратичная форма
+\[
+    h^T \mathscr{L}''(x^*)\, h = \frac{2\lambda_0}{S} \sum_{i=1}^n \alpha_i^{3/2} h_i^2
+\]
+положительна на любом ненулевом \(h\), в том числе на \(h\) из \((6_n)\), поскольку все \(\alpha_i^{3/2} > 0\) и \(\lambda_0 > 0\).\\
+
+При \(\alpha_i>0\) для всех \(i\) формула \(x_i^*=S/\sqrt{\alpha_i}\) задаёт единственную точку-кандидата; отдельного перебора нет.
+
+\medskip
+
+\textbf{Значение целевой функции в точке минимума:}
+\[
+    J(x^*) = \sum_{i=1}^n \alpha_i \cdot \frac{S}{\sqrt{\alpha_i}} = S \sum_{i=1}^n \sqrt{\alpha_i} = S^2 = \left( \sum_{i=1}^n \sqrt{\alpha_i} \right)^2.
 \]
 
-Значение целевой функции:
-\[
-    J(x^*) = \sum_{i=1}^n \alpha_i x_i^* = \left(\sum_{i=1}^n \sqrt{\alpha_i}\right)^2.
-\]
+\medskip
+
+\textbf{Единственность.\\}
+
+Из стационарности при \(\alpha_i > 0\) и активного ограничения \(\sum 1/x_i = 1\) величина \(\mu_{n+1} = S^2\) и\\
+
+все \(x_i^* = S/\sqrt{\alpha_i}\) определяются однозначно; \(\lambda_0 > 0\) произвольное, \(\lambda_{n+1} = \lambda_0 S^2\).
 
 \bigskip
 
@@ -269,120 +384,6 @@
 \end{center}
 
 \bigskip
-{\large\textbf{Исследование случаев 2.2 и 2.3}}
-
-\bigskip
-
-\textbf{Случай 2.2:} \(\exists k: \alpha_k = 0,\ \exists m: \alpha_m > 0\).\\
-
-Обозначим \(I_+ = \{i : \alpha_i > 0\}\), \(I_0 = \{i : \alpha_i = 0\}\); \(I_+ \neq \varnothing\), \(I_0 \neq \varnothing\).\\
-
-\textbf{1) Множители.} При \(\alpha_k = 0\):
-\[
-    \mu_k + \frac{\mu_{n+1}}{x_k^2} = 0, \quad \mu_k, \mu_{n+1} \geqslant 0, \; x_k > 0
-    \quad\Longrightarrow\quad
-    \mu_k = 0, \;\; \mu_{n+1} = 0.
-\]
-Тогда из стационарности для всех \(i\):
-\[
-    \mu_i = \alpha_i - \frac{\mu_{n+1}}{x_i^2} = \alpha_i.
-\]
-
-\textbf{2) Дополняющая нежёсткость.} \(\mu_i (1 - x_i) = 0\):
-\[
-    i \in I_+:\ \mu_i = \alpha_i > 0 \Rightarrow x_i = 1;
-    \qquad
-    i \in I_0:\ \mu_i = 0 \Rightarrow x_i \geqslant 1 \text{ произвольно}.
-\]
-
-\textbf{3) Проверка ограничения задачи.}
-\[
-    \sum_{i=1}^n \frac{1}{x_i}
-    = |I_+| + \sum_{i \in I_0} \frac{1}{x_i} > 1,
-\]
-так как \(|I_+| \geqslant 1\) и \(\sum_{I_0} 1/x_i > 0\). Противоречие с \(\sum 1/x_i \leqslant 1\).\\
-
-\(\Rightarrow\) В случае 2.2 необходимые условия несовместны с ограничением задачи: минимум не\\
-
-достигается ни в одной допустимой точке.
-
-\newpage
-\textbf{4) Нижняя грань \(J\).} Для допустимой \(x\) и \(i \in I_+\):
-\[
-    \frac{1}{x_i} \leqslant 1 - \sum_{j \neq i} \frac{1}{x_j} < 1
-    \quad\Longrightarrow\quad
-    x_i > 1
-    \quad\Longrightarrow\quad
-    J(x) = \sum_{i \in I_+} \alpha_i x_i > \sum_{i \in I_+} \alpha_i.
-\]
-Последовательность допустимых точек при \(t \to +\infty\):
-\[
-    x_i(t) = t \;\; (i \in I_0), \qquad x_i(t) = \frac{|I_+|\, t}{t - |I_0|} \;\; (i \in I_+):
-\]
-\[
-    \sum_{i=1}^n \frac{1}{x_i(t)} = \frac{|I_0|}{t} + \frac{t - |I_0|}{t} = 1,
-    \qquad
-    J(t) = \frac{|I_+|\, t}{t - |I_0|} \sum_{i \in I_+} \alpha_i \;\longrightarrow\; \sum_{i \in I_+} \alpha_i.
-\]
-
-\(\inf\limits_{D} J = \sum_{\alpha_i > 0} \alpha_i\), грань не достигается.
-
-\bigskip
-
-\textbf{Случай 2.3:} \(\alpha_i > 0 \;\forall i\).\\
-
-Обозначим \(S = \sum_{j=1}^n \sqrt{\alpha_j} > 0\).
-
-Кандидат: \(\mu_1 = \dots = \mu_n = 0,\ \mu_{n+1} = S^2,\quad x_i^* = \dfrac{S}{\sqrt{\alpha_i}}\).\\
-
-\textbf{Проверка необходимых условий:\\}
-
-Стационарность:
-\[
-    \alpha_i - \frac{\mu_{n+1}}{(x_i^*)^2} = \alpha_i - \frac{S^2 \alpha_i}{S^2} = 0.
-\]
-
-Дополняющая нежёсткость:
-\[
-    \mu_i (1 - x_i^*) = 0;
-    \qquad
-    \mu_{n+1} \left( \sum_{i=1}^n \frac{1}{x_i^*} - 1 \right) = S^2 \cdot 0 = 0.
-\]
-
-Согласование знаков: \(\mu_i = 0 \geqslant 0\), \(\mu_{n+1} = S^2 > 0\).\\
-
-Ограничение задачи:
-\[
-    x_i^* = \frac{S}{\sqrt{\alpha_i}} > 1 \iff S > \sqrt{\alpha_i} \quad (\text{верно: сумма содержит остальные положительные слагаемые});
-\]
-\[
-    \sum_{i=1}^n \frac{1}{x_i^*} = \sum_{i=1}^n \frac{\sqrt{\alpha_i}}{S} = \frac{S}{S} = 1 \leqslant 1.
-\]
-
-Активность: \(\sum 1/x_i = 1\) --- активно (\(\mu_{n+1} > 0\)); \(x_i^* > 1\) --- не активны (\(\mu_i = 0\)): согласовано\\
-
-с множителями.
-
-\newpage
-\textbf{Достаточное условие.\\}
-
-На векторах \(h\) с \(\sum_{i=1}^n \frac{h_i}{(x_i^*)^2} = 0\):
-\[
-    h^T \mathscr{L}''(x^*)\, h = \sum_{i=1}^n \frac{2\lambda_{n+1}}{(x_i^*)^3}\, h_i^2 > 0 \quad \forall h \neq 0,
-    \qquad \lambda_{n+1} = \lambda_0 S^2 > 0,
-\]
-следовательно, \(x^*\) --- строгий локальный минимум.\\
-
-\textbf{Значение целевой функции:}
-\[
-    J(x^*) = \sum_{i=1}^n \alpha_i \cdot \frac{S}{\sqrt{\alpha_i}} = S \sum_{i=1}^n \sqrt{\alpha_i} = S^2 = \left( \sum_{i=1}^n \sqrt{\alpha_i} \right)^2.
-\]
-
-\textbf{Единственность.\\}
-
-Из стационарности и активного ограничения \(\mu_{n+1} = S^2\) и все \(x_i^*\) определяются однозначно\\
-
-\(\Rightarrow\) точка-кандидат единственная.\\
 
 \textbf{Ответ:}
 \[
@@ -391,8 +392,12 @@
     J_{\min} = \left( \sum_{i=1}^n \sqrt{\alpha_i} \right)^2 .
 \]
 
-При \(\alpha_i>0\) --- строгий локальный минимум, ограничение активно: \(\sum \frac{1}{x_i^*}=1\); максимума нет.
+При \(\alpha_i>0\) --- строгий локальный минимум, ограничение активно: \(\sum \frac{1}{x_i^*}=1\); максимума нет.\\
 
-При всех \(\alpha_i=0\) \(\Rightarrow\) \(J\equiv0\): любая допустимая точка --- нестрогий экстремум.
+При всех \(\alpha_i=0\) \(\Rightarrow\) \(J\equiv0\): любая допустимая точка --- нестрогий экстремум.\\
+
+При смешанном случае набор \(\lambda\) несовместен с ограничением: минимум не достигается.\\
+
+Если при этом хотя бы одно \(\alpha_i>0\), максимум неограничен.
 
 \end{document}

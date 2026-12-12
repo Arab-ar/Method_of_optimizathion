@@ -1,0 +1,346 @@
+% !TEX program = pdflatex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath}
+
+% ================= pdfLaTeX + кириллица =================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \setmainfont{Liberation Serif}
+  \setmathfont{latinmodern-math.otf}
+\fi
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ================= макросы =================
+\newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
+         axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+
+\begin{document}
+
+%=============================== СТРАНИЦА 1 ===============================
+{\large 30)\quad $T\to\inf$}
+\[
+\dot x_1=x_2-2u_1,\qquad \dot x_2=x_1+u_2,\qquad
+u_1\ge-3,\quad u_2\ge-4,\quad |6u_1+u_2|\le18,
+\]
+\[
+x_1(0)=1,\quad x_2(0)=2,\qquad x_1(T)=0,\quad x_2(T)=0.
+\]
+
+Модуль даёт \textbf{два} неравенства: $-18\le 6u_1+u_2\le18$.\\}
+
+{\large 1. Замена и разделение:\\}
+
+\[
+y_1=x_1+x_2,\qquad y_2=x_1-x_2
+\quad\Longrightarrow\quad
+\dot y_1=y_1+v_1,\qquad \dot y_2=-y_2+v_2,
+\]
+\[
+v_1=-2u_1+u_2,\qquad v_2=-2u_1-u_2;\qquad
+u_1=-\frac{v_1+v_2}{4},\qquad u_2=\frac{v_1-v_2}{2}.
+\]
+\[
+y_1(0)=3,\quad y_2(0)=-1,\qquad y_1(T)=y_2(T)=0.
+\]
+
+Решения при любом управлении (формула Коши):
+\[
+y_1(T)=e^{T}\Bigl(3+\int_0^T e^{-s}v_1(s)\,ds\Bigr)=0
+\ \Longrightarrow\ \int_0^T e^{-s}v_1\,ds=-3,
+\]
+\[
+y_2(T)=e^{-T}\Bigl(-1+\int_0^T e^{s}v_2(s)\,ds\Bigr)=0
+\ \Longrightarrow\ \int_0^T e^{s}v_2\,ds=1.
+\]
+
+{\large 2. Область управлений:}
+\[
+\begin{aligned}
+u_1\ge-3&\iff v_1+v_2\le12,\\
+u_2\ge-4&\iff v_2-v_1\le8,\\
+6u_1+u_2\le18&\iff v_1+2v_2\ge-18,\\
+6u_1+u_2\ge-18&\iff v_1+2v_2\le18.
+\end{aligned}
+\]
+$U$ --- четырёхугольник с вершинами $(-3,0),\ (-3,36),\ \bigl(\tfrac{11}{3},-4\bigr),\ \bigl(-\tfrac{7}{3},-4\bigr)$;
+$W$ в плоскости $(v_1,v_2)$ --- четырёхугольник
+\[
+P_1(6,6),\qquad C(42,-30),\qquad B\Bigl(-\tfrac{34}{3},-\tfrac{10}{3}\Bigr),\qquad D\Bigl(\tfrac{2}{3},\tfrac{26}{3}\Bigr).
+\]
+
+Функция Лагранжа:
+\[
+\begin{aligned}
+\mathcal{L}={}&\underbrace{\int\limits_{0}^{T}
+   \bigl[\lambda_0+p_1(\dot x_1-x_2+2u_1)+p_2(\dot x_2-x_1-u_2)\bigr]\,dt}_{L}\\[4pt]
+&+\underbrace{\lambda_1\bigl(x_1(0)-1\bigr)+\lambda_2\bigl(x_2(0)-2\bigr)
+   +\lambda_3x_1(T)+\lambda_4x_2(T)}_{\ell}
+\end{aligned}
+\]
+
+\punkt{1}\quad Стационарность по $x$ (уравнения Эйлера--Лагранжа):
+\[
+L_{x_1}=-p_2,\quad L_{\dot x_1}=p_1,\qquad
+L_{x_2}=-p_1,\quad L_{\dot x_2}=p_2
+\quad\Longrightarrow\quad
+\dot p_1=-p_2,\qquad \dot p_2=-p_1.
+\]
+
+\punkt{2}\quad Условия трансверсальности:
+$p_i(0)=\lambda_i,\ p_i(T)=-\lambda_{i+2}$, $i=1,2$ (концы закреплены, знаки $p$ свободны).
+
+\newpage
+%=============================== СТРАНИЦА 2 ===============================
+\punkt{3}\quad Принцип максимума Понтрягина:
+\[
+\min_{u\in U}\bigl(2p_1u_1-p_2u_2\bigr)
+\quad\Longleftrightarrow\quad
+\max_{v\in W}\bigl(q_1v_1+q_2v_2\bigr),
+\]
+\[
+q_1=\frac{p_1+p_2}{2}=\alpha e^{-t},\qquad
+q_2=\frac{p_1-p_2}{2}=\beta e^{t}
+\quad(\dot q_1=-q_1,\ \dot q_2=q_2).
+\]
+
+Знаки: условия $\int e^{-s}v_1\,ds=-3<0$ и $\int e^{s}v_2\,ds=1>0$ совместны с ПМП только при
+$\alpha<0<\beta$ (при других знаках все максимизирующие вершины имеют $v_1>0$ либо все $v_2<0$).
+
+Положим $\theta=\dfrac{\beta}{|\alpha|}e^{2t}$ (растёт по $t$).\\
+
+Максимизируем $-v_1+\theta v_2$ по вершинам:
+\[
+B:\ \tfrac{34}{3}-\tfrac{10}{3}\theta,\qquad
+D:\ -\tfrac{2}{3}+\tfrac{26}{3}\theta,\qquad
+P_1:\ -6+6\theta,\qquad
+C:\ -42-30\theta.
+\]
+$D-P_1=\tfrac{16}{3}+\tfrac{8}{3}\theta>0$, $B-C=\tfrac{152}{3}+\tfrac{80}{3}\theta>0$ --- $P_1,C$ никогда не оптимальны.
+$B=D$ при $\theta=1$.\\
+
+Значит \textbf{одно переключение} $B\to D$ в момент $\tau$: $\theta(\tau)=1$.
+
+\medskip
+\begin{center}
+% ---------- рисунок 1: область U (модуль => четыре стороны) ----------
+\begin{minipage}{0.46\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line width=0.5pt,x=0.62cm,y=0.12cm]
+  % сама область
+  \fill[black!8] (-3,0)--(-3,36)--(11/3,-4)--(-7/3,-4)--cycle;
+  \draw (-3,0)--(-3,36)--(11/3,-4)--(-7/3,-4)--cycle;
+  % оси (вертикальная ось НЕ дотягивается до подписей снизу)
+  \draw[ax] (-4.8,0)--(5.3,0) node[below] {\small $u_1$};
+  \draw[ax] (0,-7)--(0,41) node[left] {\small $u_2$};
+  % засечки и числа
+  \draw (-3,-1.2)--(-3,1.2);   \node[above left] at (-3,1.2) {\small $-3$};
+  \draw (-0.25,36)--(0.25,36); \node[right] at (0.3,36) {\small $36$};
+  \draw (-0.25,-4)--(0.25,-4); \node[below right] at (0.3,-5) {\small $-4$};
+  % подписи сторон (каждая в своей свободной зоне)
+  \node[left]  at (-3.3,18) {\small $u_1=-3$};
+  \node[right] at (0.9,16)  {\small $6u_1+u_2=18$};
+  \node[left]  at (-3.6,-2.5) {\small $6u_1+u_2=-18$};
+  % вершины B и D
+  \fill (11/3,-4) circle (2pt);  \node[below right] at (11/3,-4) {\small $B$};
+  \fill (-7/3,-4) circle (2pt);  \node[below left]  at (-7/3,-4) {\small $D$};
+  % стрелка переключения и пояснение — отдельной строкой ниже всего
+  \draw[axs] (2.2,-10)--(-1.0,-10);
+  \node[align=center] at (0.6,-13) {\small $B\to D$, ребро $u_2=-4$};
+\end{tikzpicture}}
+\end{minipage}\hfill
+% ---------- рисунок 2: область W и линии уровня ----------
+\begin{minipage}{0.52\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line width=0.5pt,x=0.14cm,y=0.14cm]
+  % сама область
+  \fill[black!8] (6,6)--(42,-30)--(-34/3,-10/3)--(2/3,26/3)--cycle;
+  \draw (6,6)--(42,-30)--(-34/3,-10/3)--(2/3,26/3)--cycle;
+  % ребро переключения (жирное)
+  \draw[line width=1.4pt] (-34/3,-10/3)--(2/3,26/3);
+  % оси: подпись v2 СПРАВА от стрелки, чтобы не конфликтовать с D
+  \draw[ax] (-18,0)--(47,0) node[below] {\small $v_1$};
+  \draw[ax] (0,-34)--(0,15) node[right] {\small $v_2$};
+  % линии уровня
+  \draw[dashed] (-16,-12.67)--(-6,7.33);
+  \node at (-7.5,9.3) {\small $\theta<1$};
+  \draw[dashed] (-10,3.33)--(7,11.83);
+  \node[above right] at (7,11.83) {\small $\theta>1$};
+  % вершины: каждая подпись в своей свободной зоне
+  \fill (-34/3,-10/3) circle (2pt); \node[below right] at (-34/3,-10/3) {\small $B$};
+  \fill (2/3,26/3) circle (2pt);    \node at (-2.3,10.6) {\small $D$};
+  \fill (6,6) circle (2pt);         \node[right=2pt] at (6,6) {\small $P_1$};
+  \node[below right] at (42,-30) {\small $C$};
+  % пояснение снизу: сюда вынесена подпись ребра u2=-4
+  \node[align=center] at (14,-41)
+    {\small $BD$: $u_2=-4$;\\[-1pt]
+     \small максимум переключается $B\to D$ при $\theta=1$};
+\end{tikzpicture}}
+\end{minipage}
+\end{center}
+
+\medskip
+\punkt{4}\quad Условие стационарности по $T$ (в $y$-координатах, $y(T)=0$):
+\[
+\lambda_0=q_1(T)\hat v_1(T)+q_2(T)\hat v_2(T)
+=\tfrac{2}{3}\alpha e^{-T}+\tfrac{26}{3}\beta e^{T},\qquad \lambda_0\ge0.
+\]
+
+\newpage
+%=============================== СТРАНИЦА 3 ===============================
+{\large Две фазы и поиск $\tau$, $T$:}
+\[
+\hat v(t)=\begin{cases}
+B=\bigl(-\tfrac{34}{3},-\tfrac{10}{3}\bigr), & 0\le t<\tau
+\quad\bigl(\hat u=(\tfrac{11}{3},-4)\bigr),\\[4pt]
+D=\bigl(\tfrac{2}{3},\tfrac{26}{3}\bigr), & \tau\le t\le T
+\quad\bigl(\hat u=(-\tfrac{7}{3},-4)\bigr).
+\end{cases}
+\]
+Подставляем в интегральные условия:
+\[
+-\tfrac{34}{3}(1-e^{-\tau})+\tfrac{2}{3}(e^{-\tau}-e^{-T})=-3
+\ \Longrightarrow\ 36e^{-\tau}-2e^{-T}=25,
+\]
+\[
+-\tfrac{10}{3}(e^{\tau}-1)+\tfrac{26}{3}(e^{T}-e^{\tau})=1
+\ \Longrightarrow\ 26e^{T}-36e^{\tau}=-7.
+\]
+Обозначим $a=e^{\tau}$, $b=e^{T}$, $1<a<b$:
+\[
+\frac{36}{a}-\frac{2}{b}=25,\qquad a=\frac{26b+7}{36}.
+\]
+Из первого: $36b-2a=25ab$.\\
+
+Подставляя $a$ и умножая на $36$:
+\[
+1296b-2(26b+7)=25b(26b+7)
+\quad\Longrightarrow\quad
+650b^2-1069b+14=0.
+\]
+\[
+b=\frac{1069\pm\sqrt{1106361}}{1300}:\qquad
+b_-\approx0{,}0132<1\ \text{--- не годится},\qquad
+b_+\approx1{,}631413.
+\]
+\[
+a=\frac{26b+7}{36}\approx1{,}372687\quad(1<a<b\ \checkmark),\qquad
+\hat T=\ln b\approx0{,}4894,\qquad \tau=\ln a\approx0{,}3168.
+\]
+
+\medskip
+\begin{center}
+% ---------- рисунок 3: графики управлений ----------
+\begin{minipage}{0.47\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,x=8cm,y=0.45cm]
+  \draw[ax] (0,0)--(0.62,0) node[below] {\small $t$};
+  \draw[ax] (0,-4.9)--(0,4.6) node[left] {\small $u$};
+  \draw[dashed] (0,11/3)--(0.31677,11/3);
+  \draw[dashed] (0,-7/3)--(0.48945,-7/3);
+  \node[left] at (0,11/3) {\small $\tfrac{11}{3}$};
+  \node[left] at (0,-7/3) {\small $-\tfrac{7}{3}$};
+  \draw[line width=1.2pt] (0,11/3)--(0.31677,11/3);
+  \draw[line width=1.2pt] (0.31677,-7/3)--(0.48945,-7/3);
+  \draw[dashed] (0.31677,11/3)--(0.31677,-7/3);
+  \draw[dashed] (0.31677,-7/3)--(0.31677,0) node[below] {\small $\tau$};
+  \draw[dashed] (0.48945,-7/3)--(0.48945,0) node[below] {\small $\hat T$};
+  \draw[line width=1.2pt] (0,-4)--(0.48945,-4);
+  \node[right] at (0.49,-4) {\small $u_2\equiv-4$};
+\end{tikzpicture}
+\end{minipage}\hfill
+% ---------- рисунок 4: траектория в плоскости состояний ----------
+\begin{minipage}{0.51\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,x=2.3cm,y=2.3cm]
+  \draw[ax] (-1.25,0)--(1.5,0) node[below] {\small $x_1$};
+  \draw[ax] (0,-0.3)--(0,2.35) node[left] {\small $x_2$};
+  \draw[line width=1pt] plot[domain=0:0.31677,samples=40,smooth]
+    ({-25/6*exp(\x)+7/6*exp(-\x)+4},{-25/6*exp(\x)-7/6*exp(-\x)+22/3});
+  \draw[line width=1pt] plot[domain=0.31677:0.489447,samples=30,smooth]
+    ({exp(\x-0.489447)/3-13*exp(0.489447-\x)/3+4},
+     {exp(\x-0.489447)/3+13*exp(0.489447-\x)/3-14/3});
+  \draw[axs] (0.163,1.488)--(0.043,1.408);
+  \fill (1,2) circle (1.6pt); \node[above right] at (1,2) {\small $x(0)$};
+  \fill (0,0) circle (1.6pt); \node[below right] at (0,0) {\small $x(\hat T)$};
+  \fill (-0.8696,0.7639) circle (1.6pt);
+  \node[left] at (-0.88,0.76) {\small переключение};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\newpage
+%=============================== СТРАНИЦА 4 ===============================
+{\large Ответ:}
+\[
+\hat u_2(t)\equiv-4,\qquad
+\hat u_1(t)=\begin{cases}\tfrac{11}{3}, & 0\le t<\tau,\\[2pt] -\tfrac{7}{3}, & \tau\le t\le\hat T,\end{cases}
+\]
+\[
+\hat T=\ln\frac{1069+\sqrt{1106361}}{1300}\approx0{,}4894,\qquad
+\tau=\ln\frac{26b+7}{36}\approx0{,}3168,\quad b=e^{\hat T}.
+\]
+Траектории по фазам:
+\[
+t\in[0,\tau]:\quad
+\hat x_1=4-\tfrac{25}{6}e^{t}+\tfrac{7}{6}e^{-t},\qquad
+\hat x_2=\tfrac{22}{3}-\tfrac{25}{6}e^{t}-\tfrac{7}{6}e^{-t};
+\]
+\[
+t\in[\tau,\hat T]:\quad
+\hat x_1=4+\tfrac{1}{3}e^{t-\hat T}-\tfrac{13}{3}e^{\hat T-t},\qquad
+\hat x_2=-\tfrac{14}{3}+\tfrac{1}{3}e^{t-\hat T}+\tfrac{13}{3}e^{\hat T-t}.
+\]
+
+{\large Проверки:}
+\[
+x(0)=(1,2)\ \checkmark,\qquad x(\hat T)=(0,0)\ \checkmark,
+\]
+\[
+\text{фаза 1: }6u_1+u_2=18,\qquad \text{фаза 2: }6u_1+u_2=-18
+\quad\Longrightarrow\quad |6u_1+u_2|=18\ \checkmark
+\]
+(модуль существенен: обе фазы на его границах), $u_1\in\{\tfrac{11}{3},-\tfrac{7}{3}\}\ge-3$ ✓, $u_2=-4$ ✓.
+\[
+\lambda_0=\tfrac{2}{3}\alpha e^{-\hat T}+\tfrac{26}{3}\beta e^{\hat T}
+=\tfrac{2}{3}|\alpha|e^{-\hat T}\bigl(13e^{2(\hat T-\tau)}-1\bigr)>0
+\quad\text{--- нормальный случай, ПМП согласован.}
+\]
+
+{\large ? глобальный минимум:}
+для любого допустимого процесса
+\[
+\frac{d}{dt}\bigl(q_1y_1+q_2y_2\bigr)=q_1v_1+q_2v_2\le M(t):=\max_{v\in W}(q_1v_1+q_2v_2),
+\]
+интегрируя от $0$ до его времени $\tilde T$: $-q(0)\cdot y(0)\le\int_0^{\tilde T}M\,dt$.\\
+
+У нашего процесса --- равенство при $\tilde T=\hat T$.\\
+
+При $t>\tau$ максимум даёт вершина $D$:
+$M(t)=\tfrac{2}{3}|\alpha|e^{-t}\bigl(13e^{2(t-\tau)}-1\bigr)>0$, значит $\int_0^{T}M\,dt$ строго растёт,
+и равенство возможно только при $\tilde T\ge\hat T$.\\
+
+Более того, максимум единственен при $t\neq\tau$
+$\Rightarrow$ оптимальное управление единственно --- \textbf{абсолютный строгий сильный min}.
+
+\medskip
+{\large Замечание:} постоянное управление $u=(\tfrac{11}{8},-4)$ тоже допустимо и даёт
+$T=\ln\tfrac{9}{5}\approx0{,}5878$ --- но оно \emph{медленнее}.\\
+
+Выигрыш даёт переключение:
+в интеграле $\int e^{-s}v_1\,ds$ убывает (раннее $v_1$ важнее --- берём минимум $v_1$ в $B$),
+а в $\int e^{s}v_2\,ds$ растёт (позднее $v_2$ важнее --- берём максимум $v_2$ в $D$).
+
+\end{document}

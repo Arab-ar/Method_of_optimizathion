@@ -19,8 +19,8 @@ $$x_1(0)=3,\quad x_2(0)=2,\qquad x_1(T)=0,\quad x_2(T)=0.$$
 1. $\(\dot p_1=\dot p_2=0\)$, $\(p_i\equiv\lambda_i=-\lambda_{i+2}\).$
 2. $U$ — прямоугольник, ПМП распадается:
    \[
-   \min_{u_1\in[-5,4]}(-\lambda_1u_1),\qquad
-   \min_{u_2\in[-1,3]}(-\lambda_2u_2).
+   $\min_{u_1\in[-5,4]}(-\lambda_1u_1)$,$\qquad$
+   $\min_{u_2\in[-1,3]}(-\lambda_2u_2).$
    \]
 3. \((\lambda_1,\lambda_2)=(0,0)\) отбрасывается.  
    \(\lambda_1\neq0\Rightarrow \hat u_1=-5,\ T=3/5\), но для \(x_2\) нужно \(\int_0^{3/5}u_2\,dt=-2\), невозможно.  

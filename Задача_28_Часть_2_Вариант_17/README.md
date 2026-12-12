@@ -16,7 +16,7 @@ $$x_1(0)=3,\quad x_2(0)=2,\qquad x_1(T)=0,\quad x_2(T)=0.$$
 
 ## Кратко
 
-1. \(\dot p_1=\dot p_2=0\), \(p_i\equiv\lambda_i=-\lambda_{i+2}\).
+1. $\(\dot p_1=\dot p_2=0\)$, \(p_i\equiv\lambda_i=-\lambda_{i+2}\).
 2. \(U\) — прямоугольник, ПМП распадается:
    \[
    \min_{u_1\in[-5,4]}(-\lambda_1u_1),\qquad

@@ -1,0 +1,279 @@
+% !TEX program = pdflatex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath}
+
+% ================= pdfLaTeX + кириллица =================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \setmainfont{Liberation Serif}
+  \setmathfont{latinmodern-math.otf}
+\fi
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% ================= макросы =================
+\newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
+         axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+
+\begin{document}
+
+%=============================== СТРАНИЦА 1 ===============================
+{\large 28)\quad $T\to\inf$}
+\[
+\dot x_1=u_1,\qquad \dot x_2=u_2,\qquad u_1\in[-5,4],\quad u_2\in[-1,3],
+\]
+\[
+x_1(0)=3,\quad x_2(0)=2,\qquad x_1(T)=0,\quad x_2(T)=0.
+\]
+
+\medskip
+{\small Задача быстродействия: ищется $\min T$.}
+\medskip
+
+\begin{center}
+% ---------- рисунок 1: плоскость состояний ----------
+\begin{minipage}{0.42\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,scale=1.0]
+  \draw[ax] (-0.5,0)--(4,0) node[below] {\small $x_1$};
+  \draw[ax] (0,-0.5)--(0,3) node[left] {\small $x_2$};
+  \draw (3,-0.08)--(3,0.08);
+  \draw (-0.08,2)--(0.08,2);
+  \node[below] at (3,-0.08) {\small $3$};
+  \node[left] at (-0.08,2) {\small $2$};
+  \fill (0,0) circle (2pt);
+  \fill (3,2) circle (2pt);
+  \node[below left] at (0,0) {\small $x(T)$};
+  \node[above right] at (3,2) {\small $x(0)$};
+  \draw (0,0)--(3,2);
+  \draw[axs] (1.7,1.133)--(1.4,0.933);
+\end{tikzpicture}
+\end{minipage}\hfill
+% ---------- рисунок 2: множество управлений ----------
+\begin{minipage}{0.54\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,x=0.5cm,y=0.5cm]
+  \fill[black!8] (-5,-1) rectangle (4,3);
+  \foreach \k in {-4.5,-3.5,...,3.5}
+    \draw[line width=0.25pt] (\k,-1)--(\k,3);
+  \draw (-5,-1) rectangle (4,3);
+  \draw[ax] (0,-2)--(0,4.2) node[left] {\small $u_2$};
+  \draw[ax] (-6,0)--(5.4,0) node[below] {\small $u_1$};
+  \draw (-5,-0.15)--(-5,0.15);  \node[above] at (-5,0.15) {\small $-5$};
+  \draw (4,-0.15)--(4,0.15);    \node[above right] at (4,0.15) {\small $4$};
+  \draw (-0.15,-1)--(0.15,-1);  \node[below right] at (0.1,-1) {\small $-1$};
+  \draw (-0.15,3)--(0.15,3);    \node[above left] at (0,3) {\small $3$};
+  \node at (-2.5,1.5) {\small $U$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\medskip
+
+Функция Лагранжа:
+\[
+\begin{aligned}
+\mathcal{L}={}&\underbrace{\int\limits_{0}^{T}
+   \bigl[\lambda_0+p_1(t)(\dot x_1-u_1)+p_2(t)(\dot x_2-u_2)\bigr]\,dt}_{L}\\[4pt]
+&+\underbrace{\lambda_1\bigl(x_1(0)-3\bigr)+\lambda_2\bigl(x_2(0)-2\bigr)
+   +\lambda_3x_1(T)+\lambda_4x_2(T)}_{\ell}
+\end{aligned}
+\]
+
+\medskip
+{\large Необходимые условия:}
+\medskip
+
+\punkt{1}\quad Стационарность по $x$:
+\[
+\int_0^T p_i\dot x_i\,dt
+=p_i(T)x_i(T)-p_i(0)x_i(0)-\int_0^T\dot p_i\,x_i\,dt,
+\]
+\[
+\frac{\delta L}{\delta x_i}=0
+\ \Longrightarrow\ \dot p_i=0,\quad i=1,2.
+\]
+
+\punkt{2}\quad Условия трансверсальности:
+\[
+p_i(0)=\lambda_i,\qquad p_i(T)=-\lambda_{i+2},\quad i=1,2,
+\]
+\[
+\dot p_i=0\ \Longrightarrow\ p_i\equiv\lambda_i=-\lambda_{i+2}.
+\]
+
+\newpage
+%=============================== СТРАНИЦА 2 ===============================
+\punkt{3}\quad Принцип максимума Понтрягина:
+\[
+\min_{u\in U}\bigl(-p_1(t)u_1-p_2(t)u_2\bigr)
+=\min_{u\in U}\bigl(-\lambda_1u_1-\lambda_2u_2\bigr),
+\qquad U=[-5,4]\times[-1,3].
+\]
+
+$U$ --- прямоугольник, задача разделяется:
+\[
+\min_{u_1\in[-5,4]}(-\lambda_1u_1)\quad\text{и}\quad
+\min_{u_2\in[-1,3]}(-\lambda_2u_2).
+\]
+
+Минимум линейной функции --- на границе:
+\[
+\hat u_1(t)\equiv
+\begin{cases}
+-5, & \lambda_1<0,\\
+\ 4, & \lambda_1>0,\\
+\text{любое из }[-5,4], & \lambda_1=0,
+\end{cases}
+\qquad
+\hat u_2(t)\equiv
+\begin{cases}
+-1, & \lambda_2<0,\\
+\ 3, & \lambda_2>0,\\
+\text{любое из }[-1,3], & \lambda_2=0.
+\end{cases}
+\]
+
+\medskip
+% ---------- рисунок 3: линии уровня на прямоугольнике ----------
+\begin{center}
+\begin{minipage}{0.49\textwidth}\centering
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,line width=0.5pt]
+  \draw (-5,-1) rectangle (4,3);
+  \draw[ax] (0,-2.2)--(0,4.2) node[left] {\small $u_2$};
+  \draw[ax] (-6,0)--(5.4,0) node[below] {\small $u_1$};
+  \draw (-6.5,0.5)--(-3.5,-2.5);
+  \draw (-4.5,2.5)--(0.5,-2.5);
+  \draw (-2.5,4.5)--(5.5,-3.5);
+  \fill (-5,-1) circle (2.5pt);
+  \draw[ax] (0,0)--(1.8,1.8);
+  \node[right] at (1.8,1.8) {\small $(-\lambda_1,-\lambda_2)$};
+  \node[below,align=center] at (-1,-3.5)
+    {\scriptsize пример: $\lambda_1=\lambda_2<0$:\\[-1pt]
+     минимум в вершине $(-5,-1)$;\\[-1pt]
+     при других знаках --- другие вершины};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,line width=0.5pt]
+  \draw (-5,-1) rectangle (4,3);
+  \draw[ax] (0,-2.2)--(0,4.2) node[left] {\small $u_2$};
+  \draw[ax] (-6,0)--(5.4,0) node[below] {\small $u_1$};
+  \draw (-6,1)--(5,1);
+  \draw (-6,2)--(5,2);
+  \draw[line width=1.6pt] (-5,-1)--(4,-1);
+  \draw[ax] (0,0)--(0,1.8);
+  \node[right] at (0.15,1.6) {\small $(0,-\lambda_2)$};
+  \node[below,align=center] at (-1,-3.5)
+    {\scriptsize $\lambda_1=0,\ \lambda_2<0$:\\[-1pt]
+     минимум на всей стороне};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\medskip
+\punkt{4}\quad Условие стационарности по $T$:
+\[
+L_T=\lambda_0-\lambda_1\dot x_1(T)-\lambda_2\dot x_2(T)=0
+\ \Longrightarrow\
+\lambda_0=\lambda_1\hat u_1(T)+\lambda_2\hat u_2(T),\ \ \lambda_0\ge0 .
+\]
+
+\newpage
+%=============================== СТРАНИЦА 3 ===============================
+{\large Разбор случаев:\\}
+\medskip
+
+I. $(\lambda_1,\lambda_2)=(0,0)
+\ \Rightarrow\ p_1\equiv p_2\equiv0
+\ \Rightarrow\ \lambda_3=\lambda_4=0$;
+из $L_T=0$: $\lambda_0=0$ $\Longrightarrow$ нетривиальность ПМП нарушена.\\
+
+II. $(\lambda_1,\lambda_2)\neq(0,0)$.\\
+
+Из условий на концах:
+\[
+x_1(T)=3+\int_0^T u_1\,dt=0,\qquad
+x_2(T)=2+\int_0^T u_2\,dt=0 .
+\]
+
+\textbf{(a)}\ $\lambda_1\neq0$:
+\[
+\hat u_1\in\{-5,4\},\qquad
+3+\hat u_1T=0
+\ \Longrightarrow\
+\hat u_1=-5,\quad T=\frac35.
+\]
+\[
+-2=\int_0^{3/5}u_2\,dt\ge -\frac35
+\ \Longrightarrow\
+\text{противоречие.}
+\]
+
+\textbf{(b)}\ $\lambda_1=0$, $\lambda_2\neq0$:
+\[
+\hat u_2\in\{-1,3\},\qquad
+2+\hat u_2T=0
+\ \Longrightarrow\
+\hat u_2=-1,\quad T=2,\quad \lambda_2<0.
+\]
+\[
+\lambda_0=\lambda_2\hat u_2=-\lambda_2>0\ \text{--- согласуется.}
+\]
+\[
+\lambda_1=0:\quad \hat u_1\in[-5,4],\quad
+\int_0^2\hat u_1\,dt=-3
+\ \Longrightarrow\
+\text{существует (напр. }u_1\equiv-\tfrac32\text{).}
+\]
+
+\medskip
+Прямая проверка минимальности $T$:
+\[
+0=x_2(T)=2+\int_0^T u_2\,dt\ge 2-T
+\ \Longrightarrow\ T\ge2.
+\]
+\[
+u_2\equiv-1,\quad u_1\equiv-\frac32,\quad T=2
+\ \Longrightarrow\ \hat T=2.
+\]
+
+\bigskip
+\bigskip
+Ответ:
+\[
+\hat T=2,\qquad
+\hat u_2(t)\equiv-1,\qquad
+\hat x_2(t)=2-t,
+\]
+\[
+\mathcal U_1=
+\left\{
+u_1\in L^\infty(0,2):\ u_1(t)\in[-5,4],\
+\int_0^2u_1\,dt=-3
+\right\},
+\]
+\[
+\hat u_1\in\mathcal U_1,\qquad
+\hat x_1(t)=3+\int_0^t\hat u_1(s)\,ds
+\]
+\[
+\left(\text{например, }u_1\equiv-\frac32,\quad
+\hat x_1(t)=3-\frac32\,t\right).
+\]
+
+Минимум по \(T\) достигается при \(\hat T=2\) и \textbf{не является строгим}:
+множество \(\mathcal U_1\) оптимальных управлений \(u_1\) содержит более одной функции.
+
+\end{document}

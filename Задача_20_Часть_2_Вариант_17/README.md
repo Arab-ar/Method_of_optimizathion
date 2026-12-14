@@ -8,18 +8,22 @@ $$T\to\inf,\quad \dot x=u,\quad \int_0^T u^2\,dt\le 1,\quad x(T)=2,\quad x(0)=0.
 
 ## 📊 Краткое описание решения
 
-1. **Изопериметрический множитель.** Ограничение $\int u^2\le1$ — интегральное, учитываем константой $\mu\ge0$ при $I-1\le0$. Расширенная система не нужна.
+1. **Изопериметрический множитель.** Ограничение $\int u^2\le1$ — интегральное, учитываем константой $\mu\ge0$ при $I-1\le0$.
 
-2. **ПМП.** $p\equiv\text{const}$, $\varphi(u)=\mu u^2-pu\to\min_{u\in\mathbb R}$. При $\mu>0$: $\hat u=p/(2\mu)=\text{const}$. Аномальный случай $\lambda_0=0\Rightarrow p=0\Rightarrow u\equiv0\Rightarrow x(T)=0\neq2$ — исключён.
+Расширенная система не нужна.
 
-3. **Разбор случаев.** $\mu=0$ — только нулевой набор. $\mu>0,\ p>0$ — единственная живая ветка: $\lambda_0=p^2/(4\mu)>0$, нормировка $\lambda_0=1$.
+4. **ПМП.** $p\equiv\text{const}$, $\varphi(u)=\mu u^2-pu\to\min_{u\in\mathbb R}$.
 
-4. **Вычисление.** $uT=2$, $u^2T=1\Rightarrow T=4,\ u=1/2$. Множители: $\mu=4,\ p=4,\ \lambda_2=-4$.
+При $\mu>0$: $\hat u=p/(2\mu)=\text{const}$. Аномальный случай $\lambda_0=0\Rightarrow p=0\Rightarrow u\equiv0\Rightarrow x(T)=0\neq2$ — исключён.
 
-5. **Оценка (достаточность).** $\int_0^T(u-2/T)^2dt\ge0\Rightarrow\int u^2\ge4/T\Rightarrow T\ge4$. Равенство $\iff u\equiv2/T,\ \int u^2=1\Rightarrow T=4,\ u=1/2$. Без КБШ.
+7. **Разбор случаев.** $\mu=0$ — только нулевой набор. $\mu>0,\ p>0$ — единственная живая ветка: $\lambda_0=p^2/(4\mu)>0$, нормировка $\lambda_0=1$.
 
-6. **Ответ.**
+8. **Вычисление.** $uT=2$, $u^2T=1\Rightarrow T=4,\ u=1/2$. Множители: $\mu=4,\ p=4,\ \lambda_2=-4$.
+
+9. **Оценка (достаточность).** $\int_0^T(u-2/T)^2dt\ge0\Rightarrow\int u^2\ge4/T\Rightarrow T\ge4$. Равенство $\iff u\equiv2/T,\ \int u^2=1\Rightarrow T=4,\ u=1/2$. Без КБШ.
+
+10. **Ответ.**
    $$\hat T=\frac{14}{9}\text{ — нет, это задача 32. Для 20:}\quad \hat T=4,\quad \hat u\equiv\frac12,\quad \hat x(t)=\frac t2.$$
    $$J_{\min}=T=4,\qquad \int_0^4\hat u^2\,dt=1\ \text{(ограничение активно)}.$$
 
-7. **Абсолютный строгий сильный минимум** — единственный процесс.
+11. **Абсолютный строгий сильный минимум** — единственный процесс.

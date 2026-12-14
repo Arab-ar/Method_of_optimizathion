@@ -1,0 +1,257 @@
+% !TEX program = pdflatex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}   % amssymb: \checkmark
+\usepackage{graphicx}          % \resizebox
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \setmainfont{Liberation Serif}
+  \setmathfont{latinmodern-math.otf}
+\fi
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
+         axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+\begin{document}
+
+%=============================== СТРАНИЦА 1 ===============================
+{\large 32)\quad $\displaystyle\int_0^T\bigl(1+u_1+|u_2|\bigr)dt\to\min$}
+\[
+\dot x_1=u_1,\qquad \dot x_2=u_2,\qquad u_1+3|u_2|\le9,\quad u_1\ge0,
+\]
+\[
+x_1(0)=-8,\quad x_2(0)=-2,\qquad x_1(T)=0,\quad x_2(T)=0.
+\]\\
+
+{\large 1. Ключевое наблюдение: два слагаемых закреплены концами.}
+Интегрируя $\dot x_i=u_i$ и используя концы:
+\[
+\int_0^T u_1\,dt=x_1(T)-x_1(0)=8,\qquad
+\int_0^T u_2\,dt=x_2(T)-x_2(0)=2.
+\]
+Поэтому функционал переписывается как:
+\[
+J=T+8+\int_0^T|u_2|\,dt .
+\]
+Оценка модуля: $\int_0^T|u_2|\,dt\ge\bigl|\int_0^T u_2\,dt\bigr|=2$, причём равенство
+$\iff u_2\ge0$ п.в. Значит, при $u_2\ge0$ имеем $J=T+10$, и задача сводится к
+\textbf{минимизации $T$} при дополнительных равенствах $\int u_1=8$, $\int u_2=2$.\\
+
+\medskip
+{\large 2. Область управлений.} Условия $u_1\ge0$ и $u_1+3|u_2|\le9$ задают \textbf{треугольник}
+\[
+U=\operatorname{conv}\{V_1(9,0),\ V_2(0,3),\ V_3(0,-3)\}.
+\]
+
+\medskip
+Функция Лагранжа:
+\[
+\begin{aligned}
+\mathcal{L}={}&\underbrace{\int_0^T\bigl[\lambda_0(1+u_1+|u_2|)
+   +p_1(\dot x_1-u_1)+p_2(\dot x_2-u_2)\bigr]dt}_{L}\\
+&+\underbrace{\lambda_1(x_1(0)+8)+\lambda_2(x_2(0)+2)+\lambda_3x_1(T)+\lambda_4x_2(T)}_{\ell}
+\end{aligned}
+\]
+
+\punkt{1}\quad Стационарность по $x$: $L_{x_i}=0$, $L_{\dot x_i}=p_i$
+$\ \Longrightarrow\ \dot p_1=\dot p_2=0$, т.е. $p_1,p_2$ --- константы.\\
+
+\punkt{2}\quad Трансверсальность: $p_i(0)=\lambda_i$, $p_i(T)=-\lambda_{i+2}$;
+из постоянства $p_i\equiv\lambda_i=-\lambda_{i+2}$.
+
+\newpage
+%=============================== СТРАНИЦА 2 ===============================
+\punkt{3}\quad Принцип максимума Понтрягина. Минимизируем по $u\in U$:
+\[
+g(u)=(\lambda_0-p_1)u_1+\lambda_0|u_2|-p_2u_2 .
+\]
+На каждой половине ($u_2\ge0$ / $u_2\le0$) функция $g$ линейна, поэтому минимум ---
+в одной из вершин $\{(0,0),V_1,V_2,V_3\}$:
+\[
+g(0,0)=0,\quad g(V_1)=9(\lambda_0-p_1),\quad
+g(V_2)=3(\lambda_0-p_2),\quad g(V_3)=3(\lambda_0+p_2).
+\]
+
+\medskip
+{\large Аномальный случай $\lambda_0=0$ отбрасывается.\\}
+
+Тогда $g(u)=-p_1u_1-p_2u_2$, а условие по $T$ даёт $g(\hat u)=0$.\\
+
+Так как $(0,0)\in U$ и $g(0,0)=0$, то $\min_U g=0$ $\Rightarrow$ значения во всех вершинах
+неотрицательны:
+\[
+-9p_1\ge0,\qquad -3p_2\ge0,\qquad 3p_2\ge0
+\quad\Longrightarrow\quad p_1\le0,\quad p_2=0 .
+\]
+Если $p_1=0$, то $p\equiv0$, откуда $\lambda_1=\lambda_2=\lambda_3=\lambda_4=0$, и вместе с
+$\lambda_0=0$ --- нулевой набор, противоречие нетривиальности $\Rightarrow$ $p_1<0$, и
+\[
+g(u)=|p_1|u_1\ge0,\qquad \min_U g=0\iff u_1=0
+\quad\Longrightarrow\quad \hat u_1\equiv0 .
+\]
+Но тогда $\int_0^T\hat u_1\,dt=0\neq8$ --- противоречие с граничными условиями.\\
+
+Итак, $\lambda_0>0$ (нормальный случай); положим $\lambda_0=1$.
+
+\medskip
+{\large Нормальный случай.\\}
+
+Оптимум лежит на ребре
+$[V_1V_2]=\{u_1+3u_2=9,\ u_2\in[0,3]\}$ (см. стр.~3), значит $g$ постоянна на нём\\
+
+и минимальна: $g(V_1)=g(V_2)=\min=-\lambda_0$, откуда:
+\[
+9(\lambda_0-p_1)=-\lambda_0\ \Longrightarrow\ p_1=\tfrac{10}{9}\lambda_0,\qquad
+3(\lambda_0-p_2)=-\lambda_0\ \Longrightarrow\ p_2=\tfrac{4}{3}\lambda_0 .
+\]
+Остальные вершины не минимальны: $g(V_3)=7\lambda_0>-\lambda_0$, $g(0,0)=0>-\lambda_0$.\\
+
+Минимум достигается \textbf{на всём ребре} --- вырожденность: ПМП не выделяет
+единственную вершину.\\
+
+\medskip
+\punkt{4}\quad Стационарность по $T$ (терминальных слагаемых с $T$ нет):
+\[
+L_T=\lambda_0\bigl(1+\hat u_1+|\hat u_2|\bigr)-p_1\hat u_1-p_2\hat u_2=0
+\quad\Longleftrightarrow\quad \lambda_0+g(\hat u)=0 .
+\]
+
+\newpage
+%=============================== СТРАНИЦА 3 ===============================
+\begin{center}
+\begin{minipage}{0.6\textwidth}\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[line width=0.5pt,x=0.9cm,y=0.9cm]
+  \fill[black!8] (9,0)--(0,3)--(0,-3)--cycle;
+  \draw (9,0)--(0,3)--(0,-3)--cycle;
+  \draw[line width=1.6pt] (9,0)--(0,3);
+  \draw[ax] (-1,0)--(10,0) node[below] {\small $u_1$};
+  \draw[ax] (0,-3.6)--(0,3.6) node[left] {\small $u_2$};
+  \fill (9,0) circle (2pt); \node[below right] at (9,0) {\small $V_1(9,0)$};
+  \fill (0,3) circle (2pt); \node[above right] at (0,3) {\small $V_2(0,3)$};
+  \fill (0,-3) circle (2pt); \node[below right] at (0,-3) {\small $V_3(0,-3)$};
+  \fill ({36/7},{9/7}) circle (2.4pt);
+  \node[right] at ({36/7},{9/7}) {\small представитель $(\tfrac{36}{7},\tfrac{9}{7})$};
+  \node[left] at (-0.2,0) {\small $u_1=0$};
+  \node[above right] at (4.6,1.6) {\small $u_1+3u_2=9$};
+  \node[below right] at (4.6,-1.9) {\small $u_1-3u_2=9$};
+  \node[align=center] at (4.5,-4.3)
+    {\small жирное ребро --- множество минимума $g$\\[-1pt]
+     \small (оптимальные управления лежат на нём)};
+\end{tikzpicture}}
+\end{minipage}
+\end{center}
+
+\medskip
+{\large 3. Минимизация $T$ и описание оптимума.}
+Пусть $A=\int_0^T|u_2|\,dt$. Из $u_1\le9-3|u_2|$:
+\[
+8=\int_0^T u_1\,dt\le\int_0^T(9-3|u_2|)dt=9T-3A
+\quad\Longrightarrow\quad
+T\ge\frac{A}{3}+\frac{8}{9}.
+\]
+Так как $A\ge2$:
+\[
+T\ge\frac{2}{3}+\frac{8}{9}=\frac{14}{9},\qquad
+J=T+8+A\ge\frac{14}{9}+10=\frac{104}{9}.
+\]
+Равенства достигаются одновременно тогда и только тогда, когда
+\[
+u_2\ge0\ (A=2),\qquad u_1=9-3u_2\ \text{п.в.},\qquad T=\frac{14}{9},\qquad
+\int_0^{14/9}u_2\,dt=2 .
+\]
+Это \textbf{семейство} оптимальных управлений: любое $u_2\in[0,3]$ с $\int u_2=2$
+и $u_1=9-3u_2$ оптимально.\\
+
+Простейший представитель --- постоянное управление:
+\[
+u_2\equiv\frac{2}{T}=\frac{9}{7},\qquad u_1\equiv9-\frac{27}{7}=\frac{36}{7}.
+\]
+
+%=============================== СТРАНИЦА 4 ===============================
+\begin{center}
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,x=2.6cm,y=0.5cm]
+  \draw[ax] (0,0)--(1.85,0) node[below right] {\small $t$};
+  \draw[ax] (0,-0.6)--(0,6.2) node[left] {\small $u$};
+  \draw[line width=1.2pt] (0,{36/7})--({14/9},{36/7});
+  \draw[line width=1.2pt] (0,{9/7})--({14/9},{9/7});
+  \node[left] at (0,{36/7}) {\small $\tfrac{36}{7}$};
+  \node[left] at (0,{9/7}) {\small $\tfrac{9}{7}$};
+  \draw[dashed] ({14/9},0)--({14/9},{36/7});
+  \node[below] at ({14/9},0) {\small $\hat T=\tfrac{14}{9}$};
+  \node[right] at (1.5,{36/7}) {\small $u_1$};
+  \node[right] at (1.5,{9/7}) {\small $u_2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}\centering
+\begin{tikzpicture}[line width=0.5pt,x=2.6cm,y=0.42cm]
+  \draw[ax] (0,0)--(1.85,0) node[below right] {\small $t$};
+  \draw[ax] (0,-8.8)--(0,1) node[left] {\small $x$};
+  \draw[line width=1.2pt] (0,-8)--({14/9},0);
+  \draw[line width=1.2pt] (0,-2)--({14/9},0);
+  \node[left] at (0,-8) {\small $-8$};
+  \node[left] at (0,-2) {\small $-2$};
+  \fill ({14/9},0) circle (1.6pt);
+  \node[above right] at ({14/9},0) {\small $x(T)=0$};
+  \node[right] at (0.9,-3.2) {\small $x_2$};
+  \node[right] at (0.9,-6.2) {\small $x_1$};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\newpage
+\bigskip
+{\large Ответ:}
+\[
+\hat T=\frac{14}{9},\qquad J_{\min}=\frac{104}{9}\approx11{,}556,
+\]
+\[
+\hat u_2(t)\in[0,3],\ \ \int_0^{14/9}\hat u_2\,dt=2,\qquad
+\hat u_1(t)=9-3\hat u_2(t)\quad(\text{семейство оптимумов}),
+\]
+представитель:
+\[
+\hat u_1\equiv\frac{36}{7},\qquad \hat u_2\equiv\frac{9}{7},\qquad
+\hat x_1(t)=-8+\frac{36}{7}t,\qquad \hat x_2(t)=-2+\frac{9}{7}t .
+\]
+
+{\large Проверки:}
+\[
+\hat x_1(\hat T)=-8+\frac{36}{7}\cdot\frac{14}{9}=0\ \checkmark,\qquad
+\hat x_2(\hat T)=-2+\frac{9}{7}\cdot\frac{14}{9}=0\ \checkmark
+\]
+\[
+\hat u_1+3|\hat u_2|=\frac{36}{7}+\frac{27}{7}=9\ \checkmark
+\quad\text{(ограничение активно)},\qquad \hat u_1\ge0\ \checkmark
+\]
+\[
+\lambda_0=1,\ p_1=\tfrac{10}{9},\ p_2=\tfrac{4}{3}:\qquad
+L_T=\frac{52}{7}-\frac{10}{9}\cdot\frac{36}{7}-\frac{4}{3}\cdot\frac{9}{7}
+=\frac{52}{7}-\frac{40}{7}-\frac{12}{7}=0\ \checkmark
+\quad\text{(условие по $T$)}
+\]
+\[
+J=\Bigl(1+\frac{36}{7}+\frac{9}{7}\Bigr)\cdot\frac{14}{9}
+=\frac{52}{7}\cdot\frac{14}{9}=\frac{104}{9}\ \checkmark
+\]\\
+
+{\large Минимальность и строгость:} оценка $J\ge\frac{104}{9}$ получена без ПМП
+(только из $\int u_1=8$, $u_1\le9-3|u_2|$, $A\ge2$), поэтому найденное значение ---
+\textbf{абсолютный сильный min}.\\
+
+Он \textbf{не строгий}: оптимумов бесконечно много
+(всё семейство на ребре $u_1+3u_2=9$), траектории у них разные.
+
+\end{document}

@@ -8,13 +8,9 @@ $$T\to\inf,\quad \dot x=u,\quad \int_0^T u^2\,dt\le 1,\quad x(T)=2,\quad x(0)=0.
 
 ## 📊 Краткое описание решения
 
-1. **Изопериметрический множитель.** Ограничение $\int u^2\le1$ — интегральное, учитываем константой $\mu\ge0$ при $I-1\le0$.
+1. **Изопериметрический множитель.** Ограничение $\int u^2\le1$ — интегральное, учитываем константой $\mu\ge0$ при $I-1\le0$. Расширенная система не нужна.
 
-Расширенная система не нужна.
-
-4. **ПМП.** $p\equiv\text{const}$, $\varphi(u)=\mu u^2-pu\to\min_{u\in\mathbb R}$.
-
-При $\mu>0$: $\hat u=p/(2\mu)=\text{const}$. Аномальный случай $\lambda_0=0\Rightarrow p=0\Rightarrow u\equiv0\Rightarrow x(T)=0\neq2$ — исключён.
+4. **ПМП.** $p\equiv\text{const}$, $\varphi(u)=\mu u^2-pu\to\min_{u\in\mathbb R}$. При $\mu>0$: $\hat u=p/(2\mu)=\text{const}$. Аномальный случай $\lambda_0=0\Rightarrow p=0\Rightarrow u\equiv0\Rightarrow x(T)=0\neq2$ — исключён.
 
 7. **Разбор случаев.** $\mu=0$ — только нулевой набор. $\mu>0,\ p>0$ — единственная живая ветка: $\lambda_0=p^2/(4\mu)>0$, нормировка $\lambda_0=1$.
 

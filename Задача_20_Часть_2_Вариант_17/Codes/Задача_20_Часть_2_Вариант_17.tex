@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- базовая поддержка русского языка и математики ---
+\usepackage{cmap}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{indentfirst}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+
+% кружок с номером пункта (как в задаче 27)
+\newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Задача 20}\\[4pt]
+    $T\to\inf,\quad \dot x=u,\quad \displaystyle\int_0^T u^2\,dt\le 1,\quad x(T)=2.$
+\end{center}
+
+\textbf{Условие.} Начальная точка не указана --- берём $x(0)=0$
+(если задано $x(0)=a$, см.\\
+
+раздел 10).
+
+\section*{1. Постановка: изопериметрическое ограничение}
+
+\[
+T\to\inf,\qquad \dot x=u,\qquad x(0)=0,\quad x(T)=2,\qquad
+I:=\int_0^T u^2\,dt\le1.
+\]
+
+Ограничение \emph{интегральное} (не поточечное: $u^2(t)\le1$ из него \textbf{не} следует).\\
+
+Учитываем его одним постоянным множителем $\mu\ge0$ при $I-1\le0$.\\
+
+Новая фазовая переменная не нужна $\Rightarrow$ $\mu\ge0$ плюс нежёсткость.)
+
+\section*{2. Функция Лагранжа}
+
+Слагаемое $\mu(I-1)=\int_0^T\mu u^2\,dt-\mu$, поэтому
+\[
+\mathcal{L}= \int_0^T\!\bigl[\lambda_0+p(t)(\dot x-u)+\mu u^2\bigr]\,dt
+-\mu+\lambda_1 x(0)+\lambda_2(x(T)-2).
+\]
+
+\textbf{Про множители.} $\lambda_1$ при закреплённом $x(0)$ не влияет.\\
+
+$\lambda_2(x(T)-2)$ оставляем: $T$ свободно, и оно даёт вклад $-p\,\dot x(T)$
+в условие стационарности\\
+
+по $T$.
+
+\section*{3. Необходимые условия}
+
+\punkt{1}\quad \textbf{Стационарность по $x$} (Эйлер):
+\[
+L_x=0,\quad L_{\dot x}=p(t)\ \Rightarrow\ \dot p=0
+\quad\Rightarrow\quad p\equiv\mathrm{const}.
+\]
+
+\punkt{2}\quad \textbf{Трансверсальность:}
+$p(0)=\lambda_1,\ p(T)=-\lambda_2\ \Rightarrow\ p\equiv\lambda_1=-\lambda_2.$\\
+
+\punkt{3}\quad \textbf{Принцип минимума:}
+$\varphi(u)=\mu u^2-pu\to\min_{u\in\mathbb R}$ ($u$ поточечно не ограничен).
+\[
+\begin{cases}
+\mu>0: & \varphi'(u)=2\mu u-p=0\ \Rightarrow\
+\boxed{\hat u=\dfrac{p}{2\mu}=\mathrm{const}},\quad
+\varphi''=2\mu>0\ (\text{Лежандр }\checkmark),\\[4pt]
+\mu=0: & \varphi=-pu,\ \min\text{ существует}\iff p=0,\\[2pt]
+\mu<0: & \inf\varphi=-\infty\quad(\text{запрещено }\mu\ge0).
+\end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.9cm,>=Stealth,line join=round]
+    % схема параболы при mu>0 (mu=4, p=4: phi=4u^2-4u)
+    \draw[->,thick] (-0.75,0) -- (1.95,0) node[below left] {$u$};
+    \draw[->,thick] (0,-1.45) -- (0,2.25) node[left] {$\varphi$};
+    \draw[blue!70!black,line width=1.4pt,domain=-0.35:1.35,samples=80,smooth]
+        plot (\x,{4*\x*\x-4*\x});
+    \draw[dashed,gray] (0.5,0) -- (0.5,-1);
+    \draw[dashed,gray] (0,-1) -- (0.5,-1);
+    \fill[blue!70!black] (0.5,-1) circle (2.2pt);
+    \node[below right,font=\small] at (0.5,-1) {$u^*=\dfrac{p}{2\mu}$};
+    \node[font=\small] at (1.05,1.95) {$\varphi(u)=\mu u^2-pu$};
+    \node[font=\small,align=left,anchor=west] at (1.0,0.75)
+        {ветви вверх\\($\mu>0$)\\минимум в вершине};
+\end{tikzpicture}
+\end{center}
+
+\punkt{4}\quad \textbf{Нежёсткость:} $\mu\ge0,\quad \mu\bigl(I-1\bigr)=0.$\\
+
+\punkt{5}\quad \textbf{Стационарность по $T$:}
+$\mathcal{L}_T=\bigl[\lambda_0+p(\dot x-u)+\mu u^2\bigr]_{t=T}+\lambda_2\dot x(T)
+=\lambda_0-pu+\mu u^2=0.$\\
+
+\punkt{6}\quad $\lambda_0\ge0$, набор множителей ненулевой.
+
+\section*{4. Разбор случаев}
+
+\[
+\mu\ge0.
+\]
+
+\textbf{A.} $\mu=0,\ \varphi(u)=-pu$:
+\[
+\begin{aligned}
+A_1:\quad & p\neq0\ \Rightarrow\ \inf_{u\in\mathbb R}\varphi=-\infty\ \Rightarrow\ \emptyset,\\
+A_2:\quad & p=0\ \Rightarrow\ \varphi\equiv0,\ \ \mathcal L_T:\lambda_0=0,\ \
+(\lambda_0,\lambda_1,\lambda_2,\mu)=0\ \Rightarrow\ \emptyset.
+\end{aligned}
+\]
+\[
+\boxed{A\Rightarrow\emptyset}
+\]
+
+\textbf{B.} $\mu>0$: нежёсткость $\Rightarrow I=1$;
+\[
+\hat u=\frac{p}{2\mu},\qquad
+\lambda_0=p\hat u-\mu\hat u^2
+=\frac{p^2}{2\mu}-\frac{p^2}{4\mu}
+=\frac{p^2}{4\mu}\quad(\ast)
+\]
+\[
+\begin{aligned}
+B_1:\quad & p=0\ \Rightarrow\ \hat u\equiv0,\ x(T)=0\neq2\ \Rightarrow\ \emptyset,\\
+B_2:\quad & p<0\ \Rightarrow\ \hat u<0,\ x(T)=\hat uT<0\neq2\ \Rightarrow\ \emptyset,\\
+B_3:\quad & p>0\ \Rightarrow\ \hat u>0,\ \lambda_0=\tfrac{p^2}{4\mu}>0\ \checkmark
+\end{aligned}
+\]
+
+\textbf{Нормальность ($\lambda_0\neq0$).} От противного: $\lambda_0=0$:
+\[
+\begin{cases}
+A:\ \Rightarrow\ \emptyset\ \text{(выше)},\\[2pt]
+B:\ \dfrac{p^2}{4\mu}=0\ \Rightarrow\ p=0\ \Rightarrow\ B_1\ \Rightarrow\ \emptyset.
+\end{cases}
+\qquad\Rightarrow\qquad \lambda_0>0,\quad \lambda_0=1\ \text{(нормировка)}.
+\]
+
+Поперечные проверки:
+\[
+\begin{aligned}
+&\mu>0,\ I<1\ \Rightarrow\ \mu(I-1)\neq0\quad(\text{противоречие});\\
+&\mu>0\ \Rightarrow\ u^*\ \text{единствен}\ \Rightarrow\ u=\mathrm{const}\ \text{п.в.};\\
+&\mu<0\ \Rightarrow\ \text{запрещено }(\mu\ge0)\ \wedge\ \inf\varphi=-\infty.
+\end{aligned}
+\]
+
+\[
+\boxed{\text{Живая ветка: }B_3,\quad \lambda_0=1.}
+\]
+
+\newpage
+\section*{5. Вычисление $T$ и $u$}
+
+$u\equiv\mathrm{const},\ x(0)=0\ \Rightarrow\ x(t)=ut$. Из $x(T)=2$:
+\[
+uT=2\ \Rightarrow\ u=\frac{2}{T}.
+\]
+Активное ограничение $I=u^2T=1$:
+\[
+\Bigl(\frac{2}{T}\Bigr)^2\!\cdot T=\frac{4}{T}=1
+\quad\Longrightarrow\quad \boxed{T=4},\qquad u=\frac{2}{4}=\frac{1}{2}.
+\]
+
+\textbf{Множители.} $u=\dfrac{p}{2\mu}=\dfrac12\Rightarrow p=\mu$;
+$\lambda_0=\dfrac{p^2}{4\mu}=\dfrac{\mu}{4}=1$:
+\[
+\lambda_0=1,\qquad \mu=4,\qquad p\equiv4,\qquad \lambda_2=-4.
+\]
+
+\section*{6. Проверка всех условий}
+
+\[
+\begin{aligned}
+&\dot p=0 &&\checkmark\\
+&p(T)=4=-\lambda_2 &&\checkmark\\
+&\varphi(u)=4u^2-4u,\ u^*=\tfrac12,\ \varphi''=8>0 &&\checkmark\\
+&\mu=4\ge0,\ I=1\Rightarrow\mu(I-1)=0 &&\checkmark\\
+&\lambda_0-pu+\mu u^2=1-4\cdot\tfrac12+4\cdot\tfrac14=1-2+1=0 &&\checkmark\\
+&(\lambda_0,p,\mu)=(1,4,4)\neq0 &&\checkmark
+\end{aligned}
+\]
+
+\section*{7. Достаточные условия: полный квадрат}
+
+Для любого допустимого $(T,u)$:
+$\displaystyle\int_0^T u\,dt=x(T)-x(0)=2,\quad I=\int_0^T u^2\,dt\le1.$\\
+
+Интеграл от квадрата неотрицателен:
+\[
+0\le\int_0^T\Bigl(u-\frac{2}{T}\Bigr)^2 dt
+=\int_0^T u^2\,dt-\frac{4}{T}\underbrace{\int_0^T u\,dt}_{=2}+\frac{4}{T^2}\cdot T
+=\int_0^T u^2\,dt-\frac{8}{T}+\frac{4}{T}
+=\int_0^T u^2\,dt-\frac{4}{T}.
+\]
+
+Отсюда для любого допустимого $u$:
+\[
+\int_0^T u^2\,dt\ \ge\ \frac{4}{T}.
+\]
+
+Сопоставляем с ограничением:
+\[
+\frac{4}{T}\ \le\ \int_0^T u^2\,dt\ \le\ 1
+\quad\Longrightarrow\quad T\ge4.
+\]
+
+Равенство $T=4$ возможно только если $\int_0^T(u-2/T)^2\,dt=0$,
+т.е. $u\equiv2/T$ п.в., и\\
+
+$\int_0^T u^2\,dt=1$; это даёт $T=4$, $u=1/2$ ---
+единственный процесс.\\
+
+Следовательно --- \textbf{абсолютный строгий сильный минимум}.
+
+\section*{8. Ответ}
+
+\[
+\boxed{\;
+\hat T=4,\qquad \hat u(t)\equiv\frac12,\qquad \hat x(t)=\frac{t}{2},\qquad
+\int_0^4 \hat u^2\,dt=1.\;}
+\]
+
+\section*{9. График}
+
+\begin{figure}[ht]\centering
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth,line join=round]
+    % --- левый график: траектория x(t) ---
+    \draw[->,thick] (-0.4,0) -- (4.9,0) node[below left] {$t$};
+    \draw[->,thick] (0,-0.4) -- (0,2.7) node[left] {$x$};
+    \draw[blue!70!black,line width=1.5pt] (0,0) -- (4,2);
+    \draw[dashed,gray] (4,0) -- (4,2) -- (0,2);
+    \fill[blue!70!black] (4,2) circle (2.2pt);
+    \node[above right] at (4,2) {$A\,(4;\,2)$};
+    \node[below] at (4,-0.12) {$\hat T=4$};
+    \node[left] at (-0.1,2) {$2$};
+    \node[below left] at (0,0) {$O$};
+    \node[blue!70!black,font=\small,rotate=26.5] at (2.0,1.35) {$\hat x(t)=t/2$};
+    \draw[->,blue!70!black,thick] (1.3,0.65) -- (2.1,1.05);
+    \node[font=\small,gray] at (2.7,0.5) {наклон $=\hat u=\tfrac12$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}[x=0.95cm,y=5cm,>=Stealth,line join=round]
+    % --- правый график: u^2(t), площадь = интеграл = 1 ---
+    \draw[->,thick] (-0.4,0) -- (4.9,0) node[below left] {$t$};
+    \draw[->,thick] (0,-0.06) -- (0,0.46) node[left] {$u^2$};
+    \fill[yellow!70!orange,opacity=0.5] (0,0) rectangle (4,0.25);
+    \draw[orange!90!black] (0,0) rectangle (4,0.25);
+    \draw[blue!70!black,line width=1.5pt] (0,0.25) -- (4,0.25);
+    \draw (-0.06,0.25) -- (0.06,0.25);
+    \node[left] at (-0.06,0.25) {$\tfrac14$};
+    \draw (4,-0.012) -- (4,0.012);
+    \node[below] at (4,-0.015) {$4$};
+    \node[blue!70!black,font=\small,above] at (2,0.26) {$\hat u^2(t)\equiv\tfrac14$};
+    \node[font=\small,orange!80!black] at (2,0.11) {площадь $=4\cdot\tfrac14=1$};
+\end{tikzpicture}
+\end{minipage}
+\caption{Слева: оптимальная траектория $\hat x(t)=t/2$ (наклон равен управлению).
+Справа: график $\hat u^2(t)$; закрашенная площадь равна
+$\int_0^4\hat u^2\,dt=1$ --- интегральное ограничение активно.}
+\end{figure}
+
+\section*{10. Замечание (если $x(0)=a$)}
+
+$\Delta=2-a>0$: $u=\Delta/T$, $u^2T=\Delta^2/T=1$, откуда
+\[
+\hat T=\Delta^2=(2-a)^2,\qquad \hat u=\frac{1}{\Delta}=\frac{1}{2-a},\qquad
+\hat x(t)=a+\frac{t}{2-a}.
+\]
+При $a=0$: $T=4$, $u=\tfrac12$.
+
+\end{document}

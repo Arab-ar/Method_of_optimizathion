@@ -1,7 +1,8 @@
 % !TEX program = pdflatex
 \documentclass[12pt]{article}
 \usepackage[a4paper,margin=1.5cm]{geometry}
-\usepackage{amsmath,amssymb}   % amssymb нужен для \checkmark
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T2A]{fontenc}
@@ -20,77 +21,124 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
+\newcommand{\rubric}[1]{\par\smallskip{\large\bfseries #1}\par\smallskip}
+\newcommand{\figcap}[1]{\par\smallskip{\small #1}\par}
 \tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
          axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+
 \begin{document}
 
 %=============================== СТРАНИЦА 1 ===============================
-{\large 22)\quad $T\to\inf$}
+{\large\bfseries 22)}\quad $T\to\inf$:
 \[
-\dot x_1=x_2+u_1,\qquad \dot x_2=-x_1+u_2,\qquad |u_1|\le1,\quad 0\le u_2\le1,
+\dot x_1=x_2+u_1,\qquad \dot x_2=-x_1+u_2,
 \]
 \[
-x_1(0)=\xi_1,\quad x_2(0)=\xi_2,\qquad x_1(T)=x_2(T)=0.
+|u_1|\le1,\quad 0\le u_2\le1,\qquad x(0)=\xi,\quad x(T)=0.
+\]
+В векторной форме:
+\[
+\dot x=Ax+u,\qquad
+A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+u\in W=[-1,1]\times[0,1],\qquad A^T=-A,\quad A^2=-I .
 \]
 
-{\small $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ --- поворот, собств. числа $\pm i$:
-вещественного расщепления нет, сопряжённая система колебательная.}
+\rubric{1. Необходимые условия:}
+\[
+\mathcal{L}
+=\int_0^T\bigl[\lambda_0+p(t)\cdot(\dot x-Ax-u)\bigr]dt
++\lambda_1\cdot\bigl(x(0)-\xi\bigr)+\lambda_2\cdot x(T),
+\]
+$\lambda_0\ge0$, $p(t)\in\mathbb R^2$, $\lambda_1,\lambda_2\in\mathbb R^2$ --- множители закреплённых концов.\\
+
+\punkt{1}\ \textbf{Стационарность по $x$ и трансверсальность:}
+\[
+\dot p=-A^Tp,\qquad p(0)=\lambda_1,\qquad p(T)=-\lambda_2 .
+\]
+
+\punkt{2}\ \textbf{Условие по $u$:}\quad
+$\hat u(t)\in\arg\max\limits_{u\in W}p(t)\cdot u$ \quad(минимум слагаемого $-p\cdot u$ в $\mathcal L$).\\
+
+\punkt{3}\ \textbf{Свободное время:} при $x(T)=0$, $\dot x(T)=\hat u(T)$
+\[
+\partial_T\mathcal L=\lambda_0-p(T)\cdot\hat u(T)=0
+\qquad\Longrightarrow\qquad
+\lambda_0=\max_{u\in W}p(T)\cdot u\ \ge0 .
+\]
+
+\punkt{4}\ \textbf{Нетривиальность:} $(\lambda_0,p,\lambda_1,\lambda_2)\ne0$.\\
+
+\rubric{2. Сопряжённая система и вращение $p$}
+\[
+\dot p=Ap
+\iff
+\dot p_1=p_2,\ \dot p_2=-p_1
+\qquad\Longrightarrow\qquad
+p_1=C\cos(t-\varphi),\quad p_2=-C\sin(t-\varphi).
+\]
+Комплексно:
+\begin{center}
+$p=p_1+ip_2$: $\ \dot p=-ip,\ p(t)=Ce^{-i(t-\varphi)}$.
+\end{center}
+
 \medskip
-
-Комплексная форма: $z=x_1+ix_2,\ w=u_1+iu_2$:
+\textbf{Почему по часовой.} $\dot p=(p_2,-p_1)$: при $t=\varphi$ имеем $p=(C,0)$, а при
+$t=\varphi+\varepsilon$
 \[
-\dot z=-iz+w,\qquad
-z(T)=e^{-iT}\Bigl(z_0+\int_0^T e^{is}w(s)\,ds\Bigr)=0
-\ \Longrightarrow\
-\int_0^T e^{is}w(s)\,ds=-z_0 .
+p_1\approx C,\qquad p_2\approx-C\varepsilon<0
 \]
-Множество $W=[-1,1]\times[0,1]$ --- квадрат; его вершины
-$w^{(1)}=1+i,\ w^{(2)}=-1+i,\ w^{(3)}=-1,\ w^{(4)}=1$.\\
+--- конец вектора идёт вниз; эквивалентно $\arg p=\varphi-t$, $\frac{d}{dt}\arg p=-1$.\\
 
-Функция Лагранжа:
-\[
-\begin{aligned}
-\mathcal{L}={}&\underbrace{\int_0^T\bigl[\lambda_0+p_1(\dot x_1-x_2-u_1)+p_2(\dot x_2+x_1-u_2)\bigr]dt}_{L}\\
-&+\underbrace{\lambda_1(x_1(0)-\xi_1)+\lambda_2(x_2(0)-\xi_2)+\lambda_3x_1(T)+\lambda_4x_2(T)}_{\ell}
-\end{aligned}
-\]
+Знак $C$ на направление не влияет.
 
-\punkt{1}\quad Стационарность по $x$:
+\medskip
+\textbf{Почему $C>0$.} Если $C=0$, то
 \[
-L_{x_1}=p_2,\ L_{\dot x_1}=p_1,\qquad L_{x_2}=-p_1,\ L_{\dot x_2}=p_2
-\quad\Longrightarrow\quad
-\dot p_1=p_2,\qquad \dot p_2=-p_1 .
+p\equiv0\ \Rightarrow\ \lambda_1=p(0)=0,\ \lambda_2=-p(T)=0,\
+\lambda_0=\max_{u\in W}0=0\quad\Rightarrow\!\Leftarrow
 \]
-\[
-p_1(t)=C\cos(t-\varphi),\qquad p_2(t)=-C\sin(t-\varphi),\qquad C>0 .
-\]
+(нулевой набор).\\
 
-\punkt{2}\quad Трансверсальность: $p_i(0)=\lambda_i,\ p_i(T)=-\lambda_{i+2}$;
-нетривиальность: $C\neq0$ (иначе все $\lambda=0$).
+Значит $C\ne0$; при $C<0$ замена $\varphi\mapsto\varphi+\pi$ даёт $C>0$
+(набор множителей однороден).
 
 \newpage
 %=============================== СТРАНИЦА 2 ===============================
-\punkt{3}\quad Принцип максимума Понтрягина (прямоугольник $\Rightarrow$ по координатам):
+\rubric{3. Структура оптимального управления\\}
+
+$W$ --- прямоугольник $\Rightarrow$ максимум $p_1u_1+p_2u_2$ покомпонентный:
 \[
 \hat u_1(t)=\operatorname{sign}p_1(t)=\operatorname{sign}\cos(t-\varphi),\qquad
-\hat u_2(t)=\begin{cases}1,&p_2(t)>0,\\0,&p_2(t)<0,\end{cases}
+\hat u_2(t)=\frac{1+\operatorname{sign}p_2(t)}{2}
+=\frac{1-\operatorname{sign}\sin(t-\varphi)}{2}\quad\text{(п.в.)}.
 \]
-т.е. $\hat u_2=1$ при $\sin(t-\varphi)<0$. Нули $p_1$: $t=\varphi+\frac{\pi}{2}+k\pi$;
-нули $p_2$: $t=\varphi+k\pi$.\\
 
-Значит \textbf{переключения каждые $\pi/2$}.
-
-Вектор $(p_1,p_2)$ вращается по часовой стрелке, поэтому \emph{вперёд по времени}
-вершины идут в порядке
 \[
-w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}\to w^{(1)}\to\cdots
+M(t):=\max_{u\in W}p(t)\cdot u=|p_1(t)|+\max\bigl(p_2(t),0\bigr)\ \ge0,
+\qquad
+M(t)=0\iff t\equiv\varphi+\tfrac\pi2\!\!\pmod{2\pi}.
 \]
-(сначала гаснет $p_2$, потом $p_1$ --- видно на графике ниже), а \emph{назад по времени} ---
-$w^{(1)}\to w^{(2)}\to w^{(3)}\to w^{(4)}$.
 
-\medskip
+Нули компонент:
+\[
+p_1=0\iff t=\varphi+\frac{\pi}{2}+k\pi,\qquad
+p_2=0\iff t=\varphi+k\pi
+\qquad\Longrightarrow\qquad
+\Delta t_{\text{перекл}}=\frac{\pi}{2}.
+\]
+
+Вершины $W$:
+\[
+w^{(1)}=(1,1),\quad w^{(2)}=(-1,1),\quad w^{(3)}=(-1,0),\quad w^{(4)}=(1,0).
+\]
+Вращение по часовой $\Rightarrow$ знаки $(p_1,p_2)$ идут как
+$(+,+)\to(+,-)\to(-,-)\to(-,+)$, то есть
+\[
+w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}\to w^{(1)}\to\cdots;
+\qquad\text{назад: } w^{(j)}\to w^{(j+1)}\pmod4 .
+\]
+
 \begin{center}
-% ----------рисунок 1----------
 \begin{minipage}{0.44\textwidth}\centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[line width=0.5pt,x=1.7cm,y=1.7cm]
@@ -105,10 +153,13 @@ $w^{(1)}\to w^{(2)}\to w^{(3)}\to w^{(4)}$.
   \draw[ax] (0,0)--(0.42,1.32);
   \node[left] at (0.36,1.34) {\small $(p_1,p_2)$};
   \draw[axs] (0.75,0.62) arc (39:-14:0.95);
-  \node[align=center] at (0,-1.15) {\small вращается по часовой,\\[-1pt]\small вершина меняется каждые $\pi/2$};
+  \node[align=center] at (0,-1.15)
+    {\small вращение по часовой,\\[-1pt]
+     \small смена вершины каждые $\pi/2$};
 \end{tikzpicture}}
+\figcap{\textbf{Рис. 1.} Прямоугольник $W$ и вектор $p$ (не управление): максимум
+$p\cdot u$ достигается в той вершине, куда «смотрит» $p$.}
 \end{minipage}\hfill
-% ----------рисунок 2----------
 \begin{minipage}{0.54\textwidth}\centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[line width=0.5pt,x=0.9cm,y=0.8cm]
@@ -128,8 +179,6 @@ $w^{(1)}\to w^{(2)}\to w^{(3)}\to w^{(4)}$.
     \draw[line width=1.1pt] (0,0.55)--(2.2708,0.55);
     \draw[line width=1.1pt] (2.2708,-0.55)--(5.4124,-0.55);
     \draw[line width=1.1pt] (5.4124,0.55)--(7.2,0.55);
-    \draw[black!60] (2.2708,0.55)--(2.2708,-0.55);
-    \draw[black!60] (5.4124,-0.55)--(5.4124,0.55);
   \end{scope}
   \begin{scope}[yshift=-3.85cm]
     \draw[black!35] (0,0)--(7.2,0);
@@ -140,249 +189,160 @@ $w^{(1)}\to w^{(2)}\to w^{(3)}\to w^{(4)}$.
     \draw[line width=1.1pt] (0.7,0)--(3.8416,0);
     \draw[line width=1.1pt] (3.8416,0.6)--(6.9832,0.6);
     \draw[line width=1.1pt] (6.9832,0)--(7.2,0);
-    \draw[black!60] (0.7,0.6)--(0.7,0);
-    \draw[black!60] (3.8416,0)--(3.8416,0.6);
-    \draw[black!60] (6.9832,0.6)--(6.9832,0);
   \end{scope}
-  \node at (3.6,-5.15) {\small переключения: $t=\varphi+\frac{k\pi}{2}$};
+  \node at (3.6,-5.15) {\small $t_k=\varphi+\frac{k\pi}{2}$};
 \end{tikzpicture}}
+\figcap{\textbf{Рис. 2.} Сопряжённые $p_1=C\cos(t-\varphi)$, $p_2=-C\sin(t-\varphi)$
+и управления $\hat u_1=\operatorname{sign}p_1$, $\hat u_2=\frac{1+\operatorname{sign}p_2}{2}$; переключения через $\pi/2$.}
 \end{minipage}
 \end{center}
-
-\medskip
-\punkt{4}\quad Стационарность по $T$ (в нуле $x(T)=0$):
-\[
-\lambda_0=p_1(T)\hat u_1(T)+p_2(T)\hat u_2(T)\ge0 .
-\]
 
 \newpage
 %=============================== СТРАНИЦА 3 ===============================
-{\large Как найти $\varphi$: множества начальных позиций $\mathcal M_k$}
-\medskip
+\rubric{4. Обратный ход и клетки $\mathcal M_k^{(j)}$}
 
-Управление известно с точностью до двух чисел: угла $\varphi$ и времени $T$.
-Их находят \emph{из $\xi$}: плоскость разбивается на клетки
-\[
-\mathcal M_k=\{\xi:\ \text{оптимальное управление имеет ровно }k\text{ переключений}\},
-\]
-и внутри клетки $\varphi,T$ считаются явно. Строим клетки \textbf{обратным ходом от нуля}.
+$z=x_1+ix_2$, $w=u_1+iu_2$: $\ \dot z=-iz+w$.\\
 
-\medskip
-{\large Обратный ход:} $\tau=T-t$, $\zeta(\tau)=z(T-\tau)$:
+В обратном времени $\tau=T-t$, $\zeta(\tau)=z(T-\tau)$:
 \[
-\zeta'=i\zeta-w,\quad \zeta(0)=0;\qquad
-w=\mathrm{const}\ \Rightarrow\
-\zeta(\tau)=F_c^{\tau}(\zeta_0),\quad
-F_c^{\tau}(z):=c+(z-c)e^{i\tau},\quad c=-iw
+\zeta'=i\zeta-w,\qquad \zeta(0)=0;\qquad
+w\equiv\mathrm{const}:\quad \zeta(\tau)=F_c^\tau(0),\quad
+F_c^\tau(z):=c+(z-c)e^{i\tau},\quad c=-iw
 \]
---- поворот \emph{против} часовой стрелки вокруг $c$ на угол $\tau$.
+--- поворот против часовой на угол $\tau$ вокруг $c$.\\
 
 Центры:
 \[
-c_1=(1,-1),\quad c_2=(1,1),\quad c_3=(0,1),\quad c_4=(0,-1)
-\qquad(c_j=-iw^{(j)}).
+c_1=1-i,\qquad c_2=1+i,\qquad c_3=i,\qquad c_4=-i .
 \]
-Назад по времени вершины идут $w^{(j)}\to w^{(j+1)}\to\cdots$ (индексы по модулю 4:
-$w^{(j+4)}=w^{(j)}$, $c_{j+4}=c_j$), каждая внутренняя дуга --- ровно четверть оборота,
-$\tau=\frac{\pi}{2}$.
+Назад вершины идут $w^{(j)}\to w^{(j+1)}\pmod4$, внутренние дуги --- по $\pi/2$.
 
 \medskip
-{\large $\mathcal M_0$ --- переключений нет:} одна дуга, $\hat T=\alpha\le\frac{\pi}{2}$:
-\[
-\mathcal M_0=\bigcup_{j=1}^{4}A_j,\qquad
-A_j=\bigl\{F_{c_j}^{\alpha}(0)=c_j(1-e^{i\alpha}):\ 0<\alpha\le\tfrac{\pi}{2}\bigr\}.
-\]
-\[
-A_1:\ 0\to(0,-2),\qquad A_2:\ 0\to(2,0),\qquad A_3:\ 0\to(1,1),\qquad A_4:\ 0\to(-1,-1).
-\]
-Это \emph{кривые}, а не области: при фиксированной вершине траектория из нуля единственна.\\
-
-Здесь $\hat w\equiv w^{(j)}$, $\hat T=\alpha$, а $\varphi$ не единственна: годится любое
-$\varphi$, при котором на $[0,\alpha]$ знаки $p_1,p_2$ не меняются; например $\varphi=j\pi/2$.
-Множители определены неоднозначно, но управление единственно.
+$\mathcal M_k^{(j)}$ --- множество начальных $\xi$, для которых оптимальное управление имеет
+$k$ переключений, а $w^{(j)}$ --- \textbf{первая в обратном времени} вершина
+(= последняя вперёд).
 
 \medskip
-\begin{center}
-\begin{minipage}{0.60\textwidth}\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[line width=0.5pt,x=1.5cm,y=1.5cm,
-  rad/.style={-{Straight Barb[length=1.6mm,width=2mm]},
-              dash pattern=on 3pt off 2pt,black!70,line width=0.7pt},
-  rl/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
-  \draw[ax] (-1.9,0)--(2.9,0) node[below right] {\small $x_1$};
-  \draw[ax] (0,-2.7)--(0,1.8) node[left] {\small $x_2$};
-  \draw[line width=1.2pt] plot[domain=0:90,samples=40,smooth] ({sin(\x)},{1-cos(\x)});
-  \draw[line width=1.2pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)+sin(\x)},{1-cos(\x)-sin(\x)});
-  \draw[line width=1.2pt] plot[domain=0:90,samples=40,smooth] ({-sin(\x)},{-(1-cos(\x))});
-  \draw[line width=1.2pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)-sin(\x)},{-(1-cos(\x))-sin(\x)});
-  \draw[rad] (0,1)--node[rl,pos=0.5,above]{$R=1$}(1,1);
-  \draw[rad] (1,1)--node[rl,pos=0.5,above right]{$R=\sqrt2$}(2,0);
-  \draw[rad] (0,-1)--node[rl,pos=0.72,above]{$R=1$}(-1,-1);
-  \draw[rad] (1,-1)--node[rl,pos=0.5,above right]{$R=\sqrt2$}(0,-2);
-  \foreach \c in {(0,1),(1,1),(0,-1),(1,-1)} \fill[black!55] \c circle (1.7pt);
-  \node[left] at (0,1) {\small $c_3$};
-  \node[above right] at (1,1) {\small $c_2$};
-  \node[left] at (0,-1) {\small $c_4$};
-  \node[below right] at (1,-1) {\small $c_1$};
-  \foreach \p in {(2,0),(-1,-1),(0,-2)} \fill \p circle (1.7pt);
-  \fill (0,0) circle (2pt); \node[above left] at (0,0) {\small $0$};
-  \node[above] at (2,0.07) {\small $(2,0)$};
-  \node[below left] at (-1,-1) {\small $(-1,-1)$};
-  \node[left] at (-0.06,-2) {\small $(0,-2)$};
-  \node[align=center] at (0.6,-3.15)
-    {\small $\mathcal M_0$: четыре дуги из нуля ($k=0$),\\[-1pt]
-     \small пунктир --- радиус $R=|c_j|$ к концу своей дуги};
-\end{tikzpicture}}
-\end{minipage}
-\end{center}
+\textbf{$k=0$.\\} Одна дуга, $0<\alpha\le\pi/2$:
+\[
+\mathcal M_0^{(j)}=A_j=\{c_j(1-e^{i\alpha}):0<\alpha\le\tfrac\pi2\},\qquad
+\hat u\equiv w^{(j)},\quad \hat T=\alpha,\quad \varphi=\tfrac{j\pi}2\ (\text{не единственно});
+\]
+\[
+A_1:0\to(0,-2),\quad A_2:0\to(2,0),\quad A_3:0\to(1,1),\quad A_4:0\to(-1,-1)
+\qquad(\dim=1).
+\]
+
+\medskip
+\textbf{$k\ge1$.\\} $k+1$ дуг: последняя $\alpha$, первая $\beta$, средние $k-1$ --- по $\pi/2$:
+\[
+\xi=
+F_{c_{j+k}}^{\beta}\circ
+\underbrace{F_{c_{j+k-1}}^{\pi/2}\circ\cdots\circ F_{c_{j+1}}^{\pi/2}}_{k-1}\circ
+F_{c_j}^{\alpha}(0),
+\qquad 0<\alpha,\beta\le\frac{\pi}{2}\quad(\dim=2).
+\]
+Вперёд: $w^{(j+k)}$ (время $\beta$) $\to\cdots\to w^{(j)}$ (время $\alpha$), поэтому
+\[
+\boxed{\hat T=\alpha+\beta+(k-1)\frac{\pi}{2}},\qquad
+\boxed{\varphi=\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi}}\quad(k\ge1),
+\]
+где учтено, что первое переключение происходит при $t=\beta$, а переключения --- это
+$t=\varphi+\frac{k\pi}{2}$.
+
+\medskip
+\textbf{Границы клеток} (кривые переключений): при $\beta=\frac\pi2$ и при $\alpha=\frac\pi2$
+\[
+\Gamma^{(j)}=F_{c_{j+1}}^{\pi/2}(A_j),\qquad
+\Delta^{(j)}=\bigl\{F_{c_{j+1}}^{\beta}\bigl(c_j(1-i)\bigr):0<\beta\le\tfrac\pi2\bigr\};
+\]
+$\Gamma^{(j)}$ --- общая граница с $\mathcal M_2^{(j)}$, $\Delta^{(j)}$ --- с $\mathcal M_2^{(j-1)}$.
+Углы клеток ($\alpha=\beta=\frac\pi2$): $(4,0),\ (1,3),\ (-2,0),\ (1,-3)$.
+
+\medskip
+{\small Алгоритм: $\xi\Rightarrow(k,j)\Rightarrow(\alpha,\beta)$ из $\Re,\Im$ равенства выше
+$\Rightarrow\hat T,\varphi$.}
 
 \newpage
 %=============================== СТРАНИЦА 4 ===============================
-{\large $\mathcal M_1$ --- одно переключение:} две дуги, $\alpha$ (последняя) и $\beta$ (первая):
-\[
-\mathcal M_1^{(j)}=\Bigl\{F_{c_{j+1}}^{\beta}\bigl(F_{c_j}^{\alpha}(0)\bigr):\
-0<\alpha\le\tfrac{\pi}{2},\ 0<\beta\le\tfrac{\pi}{2}\Bigr\},\qquad
-\hat T=\alpha+\beta .
-\]
-Это уже \emph{двумерные клетки}: четыре штуки, между соседними дугами $A_j$ и $A_{j+1}$.
-Управление вперёд: сначала $w^{(j+1)}$ (время $\beta$), затем $w^{(j)}$ (время $\alpha$).\\
-
-\medskip
-{\large Границы клеток (кривые переключений):} при $\beta=\frac{\pi}{2}$ и при $\alpha=\frac{\pi}{2}$
-\[
-\Gamma^{(j)}=F_{c_{j+1}}^{\pi/2}(A_j),
-\qquad
-\Delta^{(j)}=\bigl\{F_{c_{j+1}}^{\beta}\bigl(c_j(1-i)\bigr):\ 0<\beta\le\tfrac{\pi}{2}\bigr\}.
-\]
-$\Gamma^{(j)}$ --- поворот кривой $A_j$ на $\frac{\pi}{2}$ вокруг $c_{j+1}$ (идёт из конца $A_{j+1}$
-в угловую точку); $\Delta^{(j)}$ --- дуга вокруг $c_{j+1}$ из конца $A_j$ в ту же угловую точку.\\
-
-\textbf{За обеими границами появляется ещё одно переключение:}
-\[
-\Gamma^{(j)}\ \text{--- общая граница с }\mathcal M_2^{(j)},\qquad
-\Delta^{(j)}\ \text{--- общая граница с }\mathcal M_2^{(j-1)} .
-\]
-Две остальные стороны клетки --- сами дуги $A_j,A_{j+1}$ (там $\alpha\to0$ или $\beta\to0$,
-переключение уходит на край и клетка вырождается в $\mathcal M_0$).
-
-\medskip
-Угловые точки (все дуги полные, $\alpha=\beta=\frac{\pi}{2}$):
-\[
-\begin{array}{c|cccc}
- & j=1 & j=2 & j=3 & j=4\\\hline
-\mathcal M_0: & (0,-2) & (2,0) & (1,1) & (-1,-1)\\
-\mathcal M_1: & (4,0) & (1,3) & (-2,0) & (1,-3)\\
-\mathcal M_2: & (1,5) & (-4,0) & (0,-4) & (5,1)
-\end{array}
-\]
-
-\medskip
 \begin{center}
-\begin{minipage}{0.72\textwidth}\centering
+\begin{minipage}{0.70\textwidth}\centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[line width=0.5pt,x=1.05cm,y=1.05cm]
-  \draw[ax] (-2.7,0)--(4.8,0) node[below right] {\small $x_1$};
-  \draw[ax] (0,-3.7)--(0,3.7) node[left] {\small $x_2$};
-  % внешняя граница: 8 дуг (Gamma^j и Delta^j)
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({1-cos(\x)+3*sin(\x)},{1-sin(\x)-3*cos(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({3-cos(\x)+sin(\x)},{1-cos(\x)-sin(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({2*cos(\x)+sin(\x)},{1+2*sin(\x)-cos(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({cos(\x)+sin(\x)},{2-cos(\x)+sin(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({cos(\x)-2*sin(\x)},{-1+sin(\x)+2*cos(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({cos(\x)-2},{sin(\x)-1});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({1-2*cos(\x)},{-1-2*sin(\x)});
-  \draw[black!60,line width=0.9pt] plot[domain=0:90,samples=30,smooth] ({1-cos(\x)},{-2-sin(\x)});
-  % дуги M0
-  \draw[line width=1.3pt] plot[domain=0:90,samples=40,smooth] ({sin(\x)},{1-cos(\x)});
-  \draw[line width=1.3pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)+sin(\x)},{1-cos(\x)-sin(\x)});
-  \draw[line width=1.3pt] plot[domain=0:90,samples=40,smooth] ({-sin(\x)},{-(1-cos(\x))});
-  \draw[line width=1.3pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)-sin(\x)},{-(1-cos(\x))-sin(\x)});
-  % точки
-  \foreach \p in {(0,-2),(2,0),(1,1),(-1,-1),(4,0),(1,3),(-2,0),(1,-3)} \fill \p circle (1.6pt);
+  \draw[ax] (-2.9,0)--(5.2,0) node[below] {\small $x_1$};
+  \draw[ax] (0,-3.9)--(0,3.9) node[left] {\small $x_2$};
+  % --- границы клеток: Gamma^{(j)} и Delta^{(j)}, j=1..4 ---
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({3-cos(\x)+sin(\x)},{1-cos(\x)-sin(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)+3*sin(\x)},{1-sin(\x)-3*cos(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({cos(\x)+sin(\x)},{2-cos(\x)+sin(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({2*cos(\x)+sin(\x)},{1+2*sin(\x)-cos(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({cos(\x)-2},{sin(\x)-1});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({cos(\x)-2*sin(\x)},{-1+sin(\x)+2*cos(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)},{-2-sin(\x)});
+  \draw[black!55,line width=0.9pt] plot[domain=0:90,samples=40,smooth] ({1-2*cos(\x)},{-1-2*sin(\x)});
+  % --- дуги M_0 ---
+  \draw[line width=1.4pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)-sin(\x)},{-(1-cos(\x))-sin(\x)});
+  \draw[line width=1.4pt] plot[domain=0:90,samples=40,smooth] ({1-cos(\x)+sin(\x)},{1-cos(\x)-sin(\x)});
+  \draw[line width=1.4pt] plot[domain=0:90,samples=40,smooth] ({sin(\x)},{1-cos(\x)});
+  \draw[line width=1.4pt] plot[domain=0:90,samples=40,smooth] ({-sin(\x)},{-(1-cos(\x))});
+  % --- точки ---
+  \foreach \p in {(0,-2),(2,0),(1,1),(-1,-1),(4,0),(1,3),(-2,0),(1,-3)} \fill \p circle (1.7pt);
   \fill (0,0) circle (2pt);
+  % --- подписи точек ---
   \node[above left] at (0,0) {\small $0$};
   \node[below left] at (0,-2) {\small $(0,-2)$};
-  \node[below right] at (2,0) {\small $(2,0)$};
-  \node[left] at (1,1) {\small $(1,1)$};
+  \node[below right,fill=white,inner sep=1.5pt] at (2,0) {\small $(2,0)$};
+  \node[left,fill=white,inner sep=1.5pt] at (1,1) {\small $(1,1)$};
   \node[below left] at (-1,-1) {\small $(-1,-1)$};
-  \node[right] at (4.05,0) {\small $(4,0)$};
+  \node[above right] at (4,0) {\small $(4,0)$};
   \node[above right] at (1,3) {\small $(1,3)$};
   \node[left] at (-2,0) {\small $(-2,0)$};
   \node[below right] at (1,-3) {\small $(1,-3)$};
-  % метки клеток
-  \node[font=\small] at (1.75,-1.35) {$\mathcal M_1^{(1)}$};
-  \node[font=\small] at (1.45,0.62) {$\mathcal M_1^{(2)}$};
-  \node[font=\small] at (-0.85,0.55) {$\mathcal M_1^{(3)}$};
-  \node[font=\small] at (-0.55,-1.55) {$\mathcal M_1^{(4)}$};
-  \node[align=center] at (1.0,-4.35)
-    {\small жирные дуги из $0$ --- $\mathcal M_0$ ($k=0$); четыре клетки вокруг --- $\mathcal M_1$;\\[-1pt]
-     \small серая граница ($\Gamma^{(j)},\Delta^{(j)}$) --- за ней $\mathcal M_2$ и далее};
+  % --- метки клеток ---
+  \node[font=\small] at (1.9,-1.5) {$\mathcal M_1^{(1)}$};
+  \node[font=\small] at (1.45,0.75) {$\mathcal M_1^{(2)}$};
+  \node[font=\small] at (-0.95,0.6) {$\mathcal M_1^{(3)}$};
+  \node[font=\small] at (-0.6,-1.7) {$\mathcal M_1^{(4)}$};
 \end{tikzpicture}}
+\figcap{\textbf{Рис. 3.} Клетки $\mathcal M_1^{(j)}$ ($k=1$). Жирные дуги из нуля ---
+$\mathcal M_0^{(j)}=A_j$ (без переключений); серые --- границы $\Gamma^{(j)}$ ($\beta=\frac\pi2$)
+и $\Delta^{(j)}$ ($\alpha=\frac\pi2$), за ними начинаются клетки $\mathcal M_2$.
+Точки --- концы дуг $A_j$ и углы клеток при $\alpha=\beta=\frac\pi2$.}
 \end{minipage}
 \end{center}
 
-\newpage
-%=============================== СТРАНИЦА 5 ===============================
-{\large Общий случай $\mathcal M_k$ и ответ}
-\medskip
+\rubric{5. Достаточность}
 
-При $k\ge1$ клетка $\mathcal M_k^{(j)}$ состоит из $k+1$ дуг: последняя $\alpha$, первая $\beta$,
-средние ($k-1$ штука, есть только при $k\ge2$) --- по $\frac{\pi}{2}$:
+Для любого допустимого $(x,u,T)$, так как $\dot p=-A^Tp$:
 \[
-\xi=F_{c_{j+k}}^{\beta}\circ
-\underbrace{F_{c_{j+k-1}}^{\pi/2}\circ\cdots\circ F_{c_{j+1}}^{\pi/2}}_{k-1\ \text{дуг, при }k\ge2}
-\circ F_{c_j}^{\alpha}(0),
-\qquad 0<\alpha,\beta\le\tfrac{\pi}{2},
+\frac{d}{dt}(p\cdot x)=\dot p\cdot x+p\cdot(Ax+u)=p\cdot u
+\quad\Longrightarrow\quad
+-p(0)\cdot\xi=\int_0^T p\cdot u\,dt\le\int_0^T M(t)\,dt,
 \]
-индексы по модулю 4; вперёд по времени вершины
-$w^{(j+k)}\to w^{(j+k-1)}\to\cdots\to w^{(j)}$.
-Первое переключение в момент $t_1=\beta$, поэтому
+а для построенного процесса --- равенство: $-p(0)\cdot\xi=\int_0^{\hat T}M\,dt$.\\
+Здесь $M=|p_1|+\max(p_2,0)\ge0$ и $M=0$ лишь в изолированных точках
+$t\equiv\varphi+\frac\pi2\pmod{2\pi}$, поэтому $\int_I M>0$ на любом интервале
+положительной длины:
 \[
-\boxed{\ \hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad
-\varphi=\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi}\ }\qquad(k\ge1),
+\int_0^{\hat T}M\,dt\le\int_0^{T}M\,dt\quad\Longrightarrow\quad T\ge\hat T .
 \]
-\[
-k=0:\quad \hat T=\alpha,\qquad \varphi=\frac{j\pi}{2}\ (\text{не единственно}).
-\]
-{\small Алгоритм: по $\xi$ определяем клетку $\Rightarrow$ знаем $k$ и $j$ $\Rightarrow$
-комплексное равенство выше (это два скалярных уравнения) даёт $\alpha,\beta$
-$\Rightarrow$ по формулам получаем $\hat T$ и $\varphi$.\\}
+При $T=\hat T$ поточечное неравенство обращается в равенство п.в.: $p\cdot u=M$ п.в.;
+вне нулей $p_1,p_2$ максимизатор единственен $\Rightarrow u=\hat u$ п.в.
+$\Rightarrow$ \textbf{абсолютный строгий сильный минимум}.
 
-\medskip
-{\large Примеры (все дуги полные, $\alpha=\beta=\frac{\pi}{2}$):}
+\rubric{Ответ}
 \[
-\small
-\begin{array}{c|c|c|c|c|l}
-\xi & k & j & \hat T & \varphi & \hat u(t)\ \text{вперёд}\\\hline
-(2,0) & 0 & 2 & \frac{\pi}{2} & \pi & (-1,1)\\
-(4,0) & 1 & 1 & \pi & \pi & (-1,1)\to(1,1)\\
-(1,5) & 2 & 1 & \frac{3\pi}{2} & \frac{3\pi}{2} & (-1,0)\to(-1,1)\to(1,1)
-\end{array}
+\boxed{
+\begin{aligned}
+&\hat u_1(t)=\operatorname{sign}\cos(t-\varphi),\qquad
+\hat u_2(t)=\frac{1-\operatorname{sign}\sin(t-\varphi)}{2},\qquad
+\Delta t_{\text{перекл}}=\frac{\pi}{2},\\
+&k\ge1:\quad \hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad
+\varphi=\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi},\\
+&k=0:\quad \hat T=\alpha,\qquad \varphi=\frac{j\pi}{2}\ \text{(не единственно)},
+\end{aligned}}
 \]
-{\small Проверка для $\xi=(4,0)$: вперёд от $z_0=4$ вокруг $c_2=1+i$ за $\frac{\pi}{2}$:
-$(1+i)+(3-i)(-i)=-2i$; затем вокруг $c_1=1-i$: $(1-i)+(-1-i)(-i)=0$ \checkmark}\\
-
-\medskip
-{\large Ответ:}
-\[
-\hat u_1=\operatorname{sign}\cos(t-\varphi),\qquad
-\hat u_2=\frac{1-\operatorname{sign}\sin(t-\varphi)}{2},\qquad
-\Delta t_{\text{перекл}}=\frac{\pi}{2},
-\]
-\[
-\hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad
-\varphi=\beta+(j+k-1)\frac{\pi}{2},
-\]
-где $(k,j,\alpha,\beta)$ определяются положением $\xi$ в разбиении $\{\mathcal M_k^{(j)}\}$
-(обратный ход от нуля: повороты на $\frac{\pi}{2}$ вокруг $c_1,\dots,c_4$).
-\[
-\lambda_0=p_1(\hat T)\hat u_1(\hat T)+p_2(\hat T)\hat u_2(\hat T)>0,\qquad
-\frac{d}{dt}(p\cdot x)=p_1u_1+p_2u_2\le M(t):=\max_W(p_1u_1+p_2u_2),
-\]
-\[
-M(t)>0\ \text{в конце}\quad\Longrightarrow\quad \tilde T\ge\hat T,\qquad
-\tilde T=\hat T\ \Rightarrow\ \tilde u=\hat u\ \text{п.в.}
-\quad\Longrightarrow\quad\text{абсолютный строгий сильный min}.
-\]
+где $(k,j,\alpha,\beta)$ определяются клеткой $\mathcal M_k^{(j)}\ni\xi$
+(обратный ход из нуля: повороты на $\frac\pi2$ вокруг $c_1,\dots,c_4$).
 
 \end{document}

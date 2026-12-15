@@ -1,7 +1,7 @@
 % !TEX program = pdflatex
 \documentclass[12pt]{article}
 \usepackage[a4paper,margin=1.5cm]{geometry}
-\usepackage{amsmath,amssymb}   % amssymb: \checkmark, \mathbb
+\usepackage{amsmath,amssymb}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T2A]{fontenc}
@@ -14,378 +14,105 @@
   \setmainfont{Liberation Serif}
   \setmathfont{latinmodern-math.otf}
 \fi
+\usepackage{microtype}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{4pt}%
+  \setlength{\belowdisplayshortskip}{4pt}}
 \newcommand{\punkt}[1]{\tikz[baseline=-0.5ex]\node[draw,circle,inner sep=1.8pt,line width=0.5pt]{#1};}
-\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}},
-         axs/.style={-{Straight Barb[length=1.7mm,width=2.1mm]}}}
+\newcommand{\rubric}[1]{\par\smallskip{\large\bfseries #1}\par\smallskip}
+\newcommand{\captionstyle}[1]{\par\smallskip{\small #1}\par}
+\tikzset{ax/.style={-{Straight Barb[length=2.4mm,width=3mm]}}}
+
 \begin{document}
 
 %=============================== СТРАНИЦА 1 ===============================
-{\large 18)\quad $T\to\inf$}
+{\large\bfseries 18)}\quad $T\to\inf$:
 \[
-\dot x=x+u,\qquad x(0)=\xi,\qquad x(T)=0.
-\]
-{\small В условии ограничение на $u$ не указано, поэтому разбираем два варианта:\\
-\textbf{A} --- $|u|\le1$ (стр.~1--3); \quad \textbf{B} --- $u\in\mathbb R$, ограничения нет (стр.~4--5).}
-
-\medskip
-{\large Вариант A: $|u|\le1$}
-\medskip
-
-{\large 1. Матричная форма и ЛНЗ:} $n=1$, $\dot x=Ax+bu$, где $A=(1)$, $b=(1)$, $u\in[-1,1]$:
-\[
-(b)=(1),\qquad \operatorname{rank}(b)=1=n
-\quad\Longrightarrow\quad \text{ЛНЗ выполнено},\qquad\\
-\hat u\in\{-1,+1\},\quad \text{переключений}\le n-1=0 .
-\]\\
-
-Значит, $u\equiv\mathrm{const}$: остаются две структуры --- $u\equiv-1$ и $u\equiv+1$.\\
-
-\medskip
-{\large 2. Функция Лагранжа:}
-интегрант функционала $T=\int_0^T 1\,dt$ есть $f_0\equiv1$; связь $f_1=\dot x-x-u=0$;
-терминальные ограничения $x(0)-\xi=0$, $x(T)=0$:
-\[
-\mathcal{L}=\underbrace{\int_0^T\bigl[\lambda_0\cdot 1+p(t)(\dot x-x-u)\bigr]dt}_{L}
-+\underbrace{\lambda_1\bigl(x(0)-\xi\bigr)+\lambda_2\,x(T)}_{\ell}
+\dot x=x+u,\qquad x(0)=\xi,\qquad x(T)=0,\qquad u\in U=\mathbb R .
 \]
 
-\punkt{1}\quad Стационарность по $x$. Подынтегральная функция $L=\lambda_0+p(\dot x-x-u)$:
+\rubric{1. Строим допустимые процессы: достижимо любое $T>0$\\}
+Формула Коши и условие попадания в нуль:
 \[
-L_x=-p,\qquad L_{\dot x}=p .
+x(t)=e^{t}\Bigl(\xi+\int_0^t e^{-s}u(s)\,ds\Bigr),\qquad
+x(T)=0\iff\int_0^T e^{-s}u(s)\,ds=-\xi .
 \]
-Уравнение Эйлера $\dfrac{d}{dt}L_{\dot x}=L_x$ даёт
+Берём $u\equiv c$ и подбираем $c$ под каждое $T$:
 \[
-\dot p=-p
-\quad\Longrightarrow\quad
-\frac{dp}{p}=-dt
-\quad\Longrightarrow\quad
-\ln|p|=-t+\mathrm{const}
-\quad\Longrightarrow\quad
-p(t)=Ce^{-t}.
-\]
-
-\punkt{2}\quad Трансверсальность. Из $\ell=\lambda_1(x(0)-\xi)+\lambda_2x(T)$:
-\[
-\ell_{x(0)}=\lambda_1,\qquad \ell_{x(T)}=\lambda_2
-\quad\Longrightarrow\quad
-p(0)=\lambda_1,\qquad p(T)=-\lambda_2 .
-\]
-Нетривиальность: если $C=0$, то $p\equiv0$, откуда $\lambda_1=\lambda_2=0$,
-а из п.~4 тогда и $\lambda_0=0$ --- нулевой набор.\\
-
-Значит $C\neq0$.
-
-\newpage
-%=============================== СТРАНИЦА 2 ===============================
-\punkt{3}\quad Принцип максимума Понтрягина. Минимизируем линейную по $u$ функцию:
-\[
-\min_{|u|\le1}\bigl(-p\,u\bigr):
-\qquad
 \begin{aligned}
-p>0:&\quad -p<0\ \Rightarrow\ \text{минимум при } u=+1,\ \text{значение } -p;\\
-p<0:&\quad -p>0\ \Rightarrow\ \text{минимум при } u=-1,\ \text{значение } +p;
+&u\equiv c:\quad x(t)=(\xi+c)e^{t}-c,\qquad
+x(T)=0\iff c=c(T)=-\frac{\xi}{1-e^{-T}},\\
+&x_T(t)=\xi\,\frac{1-e^{\,t-T}}{1-e^{-T}},\qquad x_T(0)=\xi,\quad x_T(T)=0,\qquad T>0\ \text{--- любое}.
 \end{aligned}
 \]
-то есть $\hat u=\operatorname{sign}p$, а значение минимума равно $-|p|$.\\
-
-Так как $p(t)=Ce^{-t}$ и $e^{-t}>0$ при всех $t$:
 \[
-\operatorname{sign}p(t)=\operatorname{sign}C=\mathrm{const}
-\quad\Longrightarrow\quad
-\hat u\equiv\operatorname{sign}C\in\{-1,+1\}.
-\]
-Функция переключения $Ce^{-t}$ при $C\neq0$ \textbf{нулей не имеет} $\Rightarrow$ переключений нет
-(согласуется с оценкой $n-1=0$).
+\Rightarrow\quad \inf T=0;\qquad
+\xi\ne0:\ \ T=0\Rightarrow x(0)=\xi\ne0=x(T)\ \Rightarrow\!\Leftarrow
+\qquad\Rightarrow\qquad \inf\ \text{не достигается}.
+\]\\
 
-\medskip
-\punkt{4}\quad Стационарность по $T$.\\
-
-Дифференцируя $\mathcal L$ по верхнему пределу и учитывая
-$p(T)=-\lambda_2$ (связь на траектории обращается в ноль):
+\rubric{2. Проверяем необходимые условия (множители Лагранжа)}
 \[
-\mathcal L_T=\lambda_0-p(T)\dot x(T)=0 .
-\]
-В конечный момент $x(T)=0$, поэтому $\dot x(T)=x(T)+\hat u(T)=\hat u(T)$, и
-\[
-\lambda_0=p(T)\hat u(T)=Ce^{-T}\operatorname{sign}C=|C|e^{-T}>0
-\quad\text{--- нормальный случай.}
+\mathcal L=\underbrace{\int_0^T\bigl[\lambda_0+p(\dot x-x-u)\bigr]dt}_{L}
++\underbrace{\lambda_1\bigl(x(0)-\xi\bigr)+\lambda_2x(T)}_{\ell}
 \]
 
-\medskip
-{\large 3. Разбор структур (интегрируем ДУ):}
-\medskip
+\punkt{1}\ \textbf{Стационарность по $x$:}\ $L_x=-p,\ L_{\dot x}=p\ \Rightarrow\ \dot p=-p\ \Rightarrow\ p(t)=Ce^{-t}$.\\
 
-\textbf{(I)} $u\equiv-1$, тогда $\dot x=x-1$. Замена $y=x-1$:
-\[
-\dot y=\dot x=x-1=y,\qquad y(0)=\xi-1
-\quad\Longrightarrow\quad
-y(t)=(\xi-1)e^{t}
-\quad\Longrightarrow\quad
-x(t)=(\xi-1)e^{t}+1 .
-\]
-Условие $x(T)=0$:
-\[
-(\xi-1)e^{T}+1=0
-\ \Longrightarrow\
-e^{T}=\frac{-1}{\xi-1}=\frac{1}{1-\xi}.
-\]
-Так как $T>0$, нужно $e^T>1$, т.е. $0<1-\xi<1$:
-\[
-\boxed{0<\xi<1},\qquad T=-\ln(1-\xi)=\ln\frac{1}{1-\xi}.
-\]
-Согласование знаков: $\hat u=-1=\operatorname{sign}C\Rightarrow C<0$.
+\punkt{2}\ \textbf{Трансверсальность:}\ $p(0)=\lambda_1,\ p(T)=-\lambda_2$;\ нетривиальность: $(\lambda_0,\lambda_1,\lambda_2,p)\ne0$.\\
 
-\medskip
-\textbf{(II)} $u\equiv+1$, тогда $\dot x=x+1$. Замена $y=x+1$:
+\punkt{3}\ \textbf{Условие по $u$:}\ $u$ --- внутренняя точка $U=\mathbb R$, значит стационарность:
 \[
-\dot y=y,\qquad y(0)=\xi+1
-\quad\Longrightarrow\quad
-x(t)=(\xi+1)e^{t}-1 .
-\]
-Условие $x(T)=0$:
-\[
-(\xi+1)e^{T}=1
-\ \Longrightarrow\
-e^{T}=\frac{1}{1+\xi}>1
-\ \Longrightarrow\
-0<1+\xi<1:
-\]
-\[
-\boxed{-1<\xi<0},\qquad T=-\ln(1+\xi)=\ln\frac{1}{1+\xi},\qquad C>0 .
+L_u=-p=0\quad\Rightarrow\quad p\equiv0\ (C=0);\qquad
+\text{ПМП:}\ \sup_{u\in\mathbb R}pu=+\infty\ \text{при}\ p\ne0\ \Rightarrow\ p\equiv0 .
 \]
 
-\textbf{(III)} $\xi=0$: уже в нуле, $\hat T=0$.\\
+\punkt{4}\ \textbf{Стационарность по $T$:}\ $\partial_T\mathcal L=\lambda_0-p(T)\dot x(T)=\lambda_0=0$.
+\[
+\Rightarrow\quad p\equiv0,\quad \lambda_0=\lambda_1=\lambda_2=0\quad\Rightarrow\!\Leftarrow
+\qquad\Rightarrow\qquad \text{экстремалей нет}.
+\]
 
-\textbf{(IV)} $|\xi|\ge1$: ни при $u=-1$, ни при $u=+1$ не получается $e^T>1$ --- перехода нет
-(строгое обоснование --- оценка ниже).
+{\small\textbf{Почему вырождается:} $u=\dot x-x$ произвольно $\Rightarrow$ $J=T$ не зависит от $x$
+$\Rightarrow$ $\delta_xJ\equiv0$, но $\partial_TJ=1\ne0$ --- стационарных точек нет.\\}
+
+\rubric{3. Ищем слабый и сильный минимум:}
+$\hat\sigma=(\hat x,\hat u,\hat T)$ --- допустимый процесс; сравнение на общем отрезке:
+\[
+\begin{aligned}
+\text{сильный min:}\quad &\exists\varepsilon>0:\ \|x-\hat x\|_{C}<\varepsilon\ \Rightarrow\ T\ge\hat T
+\qquad(u\ \text{--- любое}),\\
+\text{слабый min:}\quad &\exists\varepsilon>0:\ \|x-\hat x\|_{C}<\varepsilon,\
+\|u-\hat u\|_{\infty}<\varepsilon\ \Rightarrow\ T\ge\hat T .
+\end{aligned}
+\]
+$\text{сильный}\Rightarrow\text{слабый}$;\quad $\|u-\hat u\|_\infty$ мало $\iff$ $\|\dot x-\dot{\hat x}\|_\infty$ мало.
+\[
+\text{слабый:}\ \ L_u=-p=0;\qquad
+\text{сильный:}\ \ \max_{u\in\mathbb R}pu<\infty
+\qquad\Longrightarrow\qquad p\equiv0\ \text{--- в обоих случаях},
+\]
+а с \punkt{1},\punkt{2},\punkt{4} это даёт $\lambda_0=\lambda_1=\lambda_2=0$ --- нулевой набор
+$\Rightarrow$ \textbf{ни слабых, ни сильных экстремалей}.
 
 \newpage
-%=============================== СТРАНИЦА 3 ===============================
-{\large 4. Проверка минимальности:\\}
+\rubric{Ответ}
+\[
+\boxed{\begin{aligned}
+&\xi\ne0:\quad \inf T=0\ \text{не достигается};\\
+&p\equiv0,\quad \lambda_0=\lambda_1=\lambda_2=0
+\quad\Longrightarrow\quad \text{экстремалей нет};\\
+&\text{минимума нет: ни слабого, ни сильного, ни абсолютного};\\
+&\xi=0:\quad T=0,\quad u\equiv0.
+\end{aligned}}
+\]
 
-Формула Коши для $\dot x=x+u$:
-\[
-x(t)=e^{t}\xi+\int_0^t e^{\,t-s}u(s)\,ds .
-\]
-При $t=T$ имеем $x(T)=0$; делим на $e^{T}>0$:
-\[
-0=\xi+\int_0^T e^{-s}u(s)\,ds
-\quad\Longrightarrow\quad
-\xi=-\int_0^T e^{-s}u(s)\,ds .
-\]
-Оцениваем модуль, используя $|u(s)|\le1$ и $e^{-s}>0$:
-\[
-|\xi|=\left|\int_0^T e^{-s}u\,ds\right|
-\le\int_0^T e^{-s}|u|\,ds
-\le\int_0^T e^{-s}\,ds
-=\bigl[-e^{-s}\bigr]_0^T
-=1-e^{-T}.
-\]
-Отсюда
-\[
-e^{-T}\le 1-|\xi|
-\quad\Longrightarrow\quad
--T\le\ln\bigl(1-|\xi|\bigr)
-\quad\Longrightarrow\quad
-T\ge\ln\frac{1}{1-|\xi|} .
-\]
-Равенство в обоих неравенствах достигается только если $|u(s)|=1$ п.в. и знак $u$ постоянен
-и противоположен знаку $\xi$, т.е. $u=-\operatorname{sign}\xi$ (п.в.).\\
-
-Значит, найденное управление оптимально и единственно: \textbf{абсолютный строгий сильный min}.\\
-
-При $|\xi|\ge1$ оценка даёт $|\xi|\le1-e^{-T}<1$ --- противоречие, перехода в ноль нет.\\
-
-\medskip
-{\large 5. Числовой пример к графику:} возьмём $\xi=\pm0{,}7$. Тогда $1-|\xi|=0{,}3$ и
-\[
-\hat T=\ln\frac{1}{0{,}3}=\ln\frac{10}{3}\approx1{,}2040,
-\]
-\[
-\xi=0{,}7:\ \hat u=-1,\ \hat x(t)=(0{,}7-1)e^{t}+1=1-0{,}3e^{t};
-\qquad
-\xi=-0{,}7:\ \hat u=+1,\ \hat x(t)=0{,}3e^{t}-1 .
-\]
-Обе кривые обращаются в ноль при $t=\hat T$ (на графике --- вертикальный пунктир).
-
-\medskip
-\begin{center}
-\begin{minipage}{0.66\textwidth}\centering
-\begin{tikzpicture}[line width=0.5pt,x=2.6cm,y=1.6cm]
-  \draw[ax] (0,0)--(1.62,0) node[below right] {\small $t$};
-  \draw[ax] (0,-1.15)--(0,1.15) node[left] {\small $x$};
-  \draw[line width=1.1pt] plot[domain=0:1.204,samples=60,smooth] (\x,{1-0.3*exp(\x)});
-  \draw[line width=1.1pt] plot[domain=0:1.204,samples=60,smooth] (\x,{0.3*exp(\x)-1});
-  \draw[dotted] (1.204,0.7)--(1.204,-0.7);
-  \fill (0,0.7) circle (1.8pt);
-  \node[above right] at (0,0.7) {\small $\xi=0{,}7,\ u\equiv-1$};
-  \fill (0,-0.7) circle (1.8pt);
-  \node[below right] at (0,-0.7) {\small $\xi=-0{,}7,\ u\equiv+1$};
-  \fill (1.204,0) circle (1.8pt);
-  \node[right] at (1.22,0.28) {\small $\hat T\approx1{,}20$};
-\end{tikzpicture}
-\end{minipage}
-\end{center}
-
-\bigskip
-{\large Ответ варианта A ($0<|\xi|<1$):}
-\[
-\hat u(t)\equiv-\operatorname{sign}\xi,\qquad
-\hat T=\ln\frac{1}{1-|\xi|},\qquad
-\hat x(t)=(\xi-\operatorname{sign}\xi)e^{t}+\operatorname{sign}\xi .
-\]
-Проверка траектории: обозначим $s=\operatorname{sign}\xi$, тогда $s|\xi|=\xi$ и
-\[
-\hat x(0)=(\xi-s)+s=\xi\ \checkmark,\qquad
-\hat x(\hat T)=\frac{\xi-s}{1-|\xi|}+s
-=\frac{\xi-s+s(1-|\xi|)}{1-|\xi|}
-=\frac{\xi-s|\xi|}{1-|\xi|}=0\ \checkmark
-\]
-\[
-\xi=0:\ \hat T=0;\qquad |\xi|\ge1:\ \text{решения нет}.
-\]
-{\small Для общего ограничения $|u|\le m$ те же выкладки дают
-$\hat u=-m\operatorname{sign}\xi$, $\hat T=\ln\frac{m}{m-|\xi|}$ при $|\xi|<m$.}
-
-\newpage
-%=============================== СТРАНИЦА 4 ===============================
-{\large Вариант B: $u\in\mathbb R$ (ограничения на управление нет)\\}
-\medskip
-
-{\large 1. Прямое построение: осуществимо любое $T>0$.\\}
-
-При $u\equiv c$ решение то же: $x(t)=(\xi+c)e^{t}-c$. Условие $x(T)=0$:
-\[
-(\xi+c)e^{T}=c
-\ \Longrightarrow\
-\xi e^{T}=c\bigl(1-e^{T}\bigr)
-\ \Longrightarrow\
-c=c(T)=\frac{\xi e^{T}}{1-e^{T}}=-\frac{\xi}{1-e^{-T}} .
-\]
-Такое $c$ найдётся при \emph{любом} $T>0$ (знаменатель $1-e^{-T}>0$), причём
-\[
-\xi+c=-\frac{\xi e^{-T}}{1-e^{-T}}
-\quad\Longrightarrow\quad
-x_T(t)=\xi\,\frac{1-e^{\,t-T}}{1-e^{-T}},\qquad
-x_T(0)=\xi,\quad x_T(T)=0 .
-\]
-Значит, множество допустимых --- весь луч $(0,\infty)$, и
-\[
-\inf T=0 .
-\]
-При $\xi\neq0$ значение $T=0$ невозможно: $x(0)=\xi\neq0=x(T)$.\\
-
-Инфимум \textbf{не достигается}.\\
-
-\medskip
-{\large 2. Необходимые условия: экстремалей нет.\\}
-
-Лагранжиан тот же, что в варианте A:
-\[
-\mathcal{L}=\int_0^T\bigl[\lambda_0+p(\dot x-x-u)\bigr]dt
-+\lambda_1\bigl(x(0)-\xi\bigr)+\lambda_2x(T).
-\]
-Пункты 1--2 не меняются: $\dot p=-p$, $p(t)=Ce^{-t}$, $p(0)=\lambda_1$, $p(T)=-\lambda_2$.\\
-
-Меняется только условие по $u$: теперь $u$ --- \emph{внутренняя} точка допустимого множества
-$U=\mathbb R$, поэтому вместо минимума на границе --- стационарность:
-\[
-L_u=-p=0
-\quad\Longrightarrow\quad
-p\equiv0\quad(C=0).
-\]
-Тот же вывод из ПМП: при $p\neq0$
-\[
-\inf_{u\in\mathbb R}\bigl(-p\,u\bigr)=-\infty
-\quad\text{--- минимум не достигается},
-\]
-значит необходимо $p\equiv0$. Тогда $\lambda_1=p(0)=0$, $\lambda_2=-p(T)=0$, а из стационарности
-по $T$:
-\[
-\mathcal L_T=\lambda_0-p(T)\dot x(T)=\lambda_0=0 .
-\]
-Итого $p\equiv0$ и $\lambda_0=\lambda_1=\lambda_2=0$ --- \textbf{нулевой набор}, нетривиальность
-нарушена $\Longrightarrow$ экстремалей нет, оптимального управления не существует.\\
-
-Это согласуется с тем, что $\inf T=0$ не достигается.
-
-\newpage
-%=============================== СТРАНИЦА 5 ===============================
-{\large 3. Минимизирующая последовательность (вариант B).}
-\[
-T_k\downarrow0,\qquad
-u_{T_k}\equiv-\frac{\xi}{1-e^{-T_k}},\qquad
-|u_{T_k}|=\frac{|\xi|}{1-e^{-T_k}} .
-\]
-Разложение $1-e^{-T}=T-\frac{T^2}{2}+\dots$ даёт
-\[
-|u_{T}|=\frac{|\xi|}{T}\Bigl(1+\frac{T}{2}+\dots\Bigr)\sim\frac{|\xi|}{T}\longrightarrow\infty .
-\]
-В масштабе $s=t/T\in[0,1]$ траектории сходятся к прямой:
-\[
-x_T(sT)=\xi\,\frac{1-e^{T(s-1)}}{1-e^{-T}}
-\xrightarrow[T\to0]{}\xi(1-s),
-\]
-т.е. переход становится ``мгновенным''; для него нужно $u=-\xi\delta(t)$,
-не входящий в допустимые управления.
-
-\medskip
-\begin{center}
-\begin{minipage}{0.74\textwidth}\centering
-\begin{tikzpicture}[line width=0.5pt,x=3.4cm,y=2.1cm]
-  \draw[ax] (0,0)--(1.78,0) node[below right] {\small $t$};
-  \draw[ax] (0,-0.2)--(0,1.2) node[left] {\small $x$};
-  \draw[line width=1.1pt] plot[domain=0:1,samples=60,smooth]
-      (\x,{(1-exp(\x-1))/(1-exp(-1))});
-  \draw[line width=1.1pt,dashed] plot[domain=0:0.5,samples=50,smooth]
-      (\x,{(1-exp(\x-0.5))/(1-exp(-0.5))});
-  \draw[line width=1.1pt,dotted] plot[domain=0:0.2,samples=40,smooth]
-      (\x,{(1-exp(\x-0.2))/(1-exp(-0.2))});
-  \fill (0,1) circle (1.8pt); \node[above right] at (0,1) {\small $\xi=1$};
-  \foreach \p in {(1,0),(0.5,0),(0.2,0)} \fill \p circle (1.6pt);
-  \node[below] at (1,0) {\small $1$};
-  \node[below] at (0.5,0) {\small $0{,}5$};
-  \node[below] at (0.2,0) {\small $0{,}2$};
-  \draw[line width=1.1pt] (0.60,1.00)--(0.76,1.00);
-  \node[right,font=\small] at (0.76,1.00) {$T=1,\ u\approx-1{,}58$};
-  \draw[line width=1.1pt,dashed] (0.60,0.87)--(0.76,0.87);
-  \node[right,font=\small] at (0.76,0.87) {$T=0{,}5,\ u\approx-2{,}54$};
-  \draw[line width=1.1pt,dotted] (0.60,0.74)--(0.76,0.74);
-  \node[right,font=\small] at (0.76,0.74) {$T=0{,}2,\ u\approx-5{,}52$};
-  \node[align=center,font=\small] at (0.85,-0.34)
-    {\\ чем меньше $T$, тем больше $|u|$; все кривые приходят в ноль,\\[-1pt]
-     но $T=0$ недостижимо --- минимума нет};
-\end{tikzpicture}
-\end{minipage}
-\end{center}
-
-\bigskip
-{\large Ответ варианта B:}
-\[
-\xi=0:\quad \hat T=0,\ \hat u\equiv0;
-\]
-\[
-\xi\neq0:\quad \inf T=0,\ \text{минимум не достигается};\qquad
-u_T\equiv-\frac{\xi}{1-e^{-T}}\ (T\downarrow0),\quad |u_T|\to\infty .
-\]
-Оптимального управления нет: необходимые условия дают лишь нулевой набор множителей.
-
-\medskip
-{\large Сравнение вариантов:}
-\[
-\small
-\begin{array}{l|l|l}
- & \text{A: }|u|\le1 & \text{B: }u\in\mathbb R\\\hline
-\text{условие по }u & \min_{|u|\le1}(-pu)\Rightarrow \hat u=\operatorname{sign}p & L_u=-p=0\Rightarrow p\equiv0\\
-\hat u & -\operatorname{sign}\xi & \text{нет};\ |u_T|\sim|\xi|/T\to\infty\\
-\hat T & \ln\dfrac{1}{1-|\xi|} & \inf T=0,\ \text{не достигается}\\
-\text{множители} & \lambda_0=|C|e^{-T}>0 & \text{все }\lambda=0\ \text{(противоречие)}\\
-\text{итог} & \text{строгий сильный min при }|\xi|<1 & \text{экстремалей нет}
-\end{array}
-\]
 \end{document}

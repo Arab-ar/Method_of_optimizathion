@@ -1,6 +1,7 @@
 # Задача 22
 
 $$T\to\inf,\qquad \dot x_1=x_2+u_1,\quad \dot x_2=-x_1+u_2,\qquad |u_1|\le1,\ \ 0\le u_2\le1,$$
+
 $$x(0)=\xi,\qquad x(T)=0.$$
 
 ## 📄 Документы
@@ -11,16 +12,20 @@ $$x(0)=\xi,\qquad x(T)=0.$$
 
 ## 📊 Суть решения
 
-1. **Комплексная форма.** $z=x_1+ix_2,\ w=u_1+iu_2\Rightarrow\dot z=-iz+w$. Управление — **прямоугольник** $W=[-1,1]\times[0,1]$, вершины $w^{(1)}(1,1),\,w^{(2)}(-1,1),\,w^{(3)}(-1,0),\,w^{(4)}(1,0)$.
+1. **Комплексная форма.** $z=x_1+ix_2,\ w=u_1+iu_2\Rightarrow\dot z=-iz+w$. Управление — **прямоугольник** $W=[-1,1]\times[0,1]$, вершины $w^{(1)}(1,1),\ w^{(2)}(-1,1),\ w^{(3)}(-1,0),\ w^{(4)}(1,0)$.
 
 2. **ПМП.** $\dot p=Ap\Rightarrow p=Ce^{-i(t-\varphi)}$ — вращение **по часовой**, $C>0$. Значит
-$$\hat u_1=\operatorname{sign}\cos(t-\varphi),\qquad \hat u_2=\tfrac12\bigl(1-\operatorname{sign}\sin(t-\varphi)\bigr),$$
-переключения каждые $\pi/2$, вершины идут $w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}$.
+
+   $$\hat u_1=\mathrm{sign}\,\cos(t-\varphi),\qquad \hat u_2=\frac{1}{2}\left(1-\mathrm{sign}\,\sin(t-\varphi)\right),$$
+
+   переключения каждые $\pi/2$, вершины идут $w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}$.
 
 3. **Синтез обратным ходом от нуля.** Повороты $F_c^\tau(z)=c+(z-c)e^{i\tau}$ вокруг $c_j=-iw^{(j)}$: $1-i,\ 1+i,\ i,\ -i$. Клетка $\mathcal M_k^{(j)}$ — $k+1$ дуг: крайние $\alpha,\beta\in(0,\pi/2]$, средние по $\pi/2$; $j$ — первая вершина **назад** по времени. $\mathcal M_0$ — четыре **дуги** (концы $(0,-2),(2,0),(1,1),(-1,-1)$), $\mathcal M_1$ — четыре клетки (углы $(4,0),(1,3),(-2,0),(1,-3)$).
 
 4. **Ответ.** По $\xi$ находим клетку $(k,j)$ и $\alpha,\beta$:
-$$\hat T=\alpha+\beta+(k-1)\frac\pi2,\qquad \varphi\equiv\beta+(j+k-1)\frac\pi2\pmod{2\pi}\quad(k\ge1);$$
-$k=0$: $\hat T=\alpha$, $\varphi=j\pi/2$ (не единственно, управление единственно).
+
+   $$\hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad \varphi\equiv\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi}\quad(k\ge1);$$
+
+   при $k=0$: $\hat T=\alpha$, $\varphi=j\pi/2$ (не единственно, управление единственно).
 
 5. **Минимальность.** $\frac{d}{dt}(p\cdot x)=p\cdot u$ и $M=|p_1|+\max(p_2,0)>0$ п.в. $\Rightarrow T\ge\hat T$, равенство только при $u=\hat u$ — **абсолютный строгий сильный минимум**.

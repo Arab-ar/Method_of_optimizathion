@@ -1,8 +1,8 @@
 % !TEX program = pdflatex
 \documentclass[12pt]{article}
 \usepackage[a4paper,margin=1.5cm]{geometry}
-\usepackage{amsmath,amssymb}   % amssymb: \checkmark
-\usepackage{graphicx}          % \resizebox
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T2A]{fontenc}
@@ -32,9 +32,10 @@
 \]
 \[
 x_1(0)=-8,\quad x_2(0)=-2,\qquad x_1(T)=0,\quad x_2(T)=0.
-\]\\
+\]
 
-{\large 1. Ключевое наблюдение: два слагаемых закреплены концами.}
+{\large 1. Ключевое наблюдение: два слагаемых закреплены концами.\\}
+
 Интегрируя $\dot x_i=u_i$ и используя концы:
 \[
 \int_0^T u_1\,dt=x_1(T)-x_1(0)=8,\qquad
@@ -45,8 +46,10 @@ x_1(0)=-8,\quad x_2(0)=-2,\qquad x_1(T)=0,\quad x_2(T)=0.
 J=T+8+\int_0^T|u_2|\,dt .
 \]
 Оценка модуля: $\int_0^T|u_2|\,dt\ge\bigl|\int_0^T u_2\,dt\bigr|=2$, причём равенство
-$\iff u_2\ge0$ п.в. Значит, при $u_2\ge0$ имеем $J=T+10$, и задача сводится к
-\textbf{минимизации $T$} при дополнительных равенствах $\int u_1=8$, $\int u_2=2$.\\
+$\iff u_2\ge0$ п.в.\\
+
+Значит, при $u_2\ge0$ имеем $J=T+10$, и задача сводится к
+\textbf{минимизации $T$} при дополнительных равенствах $\int u_1=8$, $\int u_2=2$.
 
 \medskip
 {\large 2. Область управлений.} Условия $u_1\ge0$ и $u_1+3|u_2|\le9$ задают \textbf{треугольник}
@@ -72,50 +75,64 @@ $\ \Longrightarrow\ \dot p_1=\dot p_2=0$, т.е. $p_1,p_2$ --- констант�
 
 \newpage
 %=============================== СТРАНИЦА 2 ===============================
-\punkt{3}\quad Принцип максимума Понтрягина. Минимизируем по $u\in U$:
+\punkt{3}\quad Принцип максимума Понтрягина.\\
+
+Минимизируем по $u\in U$:
 \[
 g(u)=(\lambda_0-p_1)u_1+\lambda_0|u_2|-p_2u_2 .
 \]
-На каждой половине ($u_2\ge0$ / $u_2\le0$) функция $g$ линейна, поэтому минимум ---
-в одной из вершин $\{(0,0),V_1,V_2,V_3\}$:
+
+Функция $g$ не линейна на всём $U$ из-за слагаемого $\lambda_0|u_2|$,
+но линейна на каждом из двух полу-треугольников
+\[
+U_+=U\cap\{u_2\ge0\}=\operatorname{conv}\{(0,0),V_1,V_2\},
+\qquad
+U_-=U\cap\{u_2\le0\}=\operatorname{conv}\{(0,0),V_1,V_3\}.
+\]
+На каждом из $U_\pm$ линейная функция достигает минимума в вершине,
+поэтому
+\[
+\min_U g=\min\Bigl\{\min_{U_+}g,\ \min_{U_-}g\Bigr\}
+=\min\bigl\{g(0,0),\,g(V_1),\,g(V_2),\,g(V_3)\bigr\}.
+\]
+Здесь $(0,0)$ --- вершина полу-треугольников $U_\pm$, а не всего $U$
+(на $U$ она лежит на ребре $V_2V_3$).\\
+
+Значения:
 \[
 g(0,0)=0,\quad g(V_1)=9(\lambda_0-p_1),\quad
 g(V_2)=3(\lambda_0-p_2),\quad g(V_3)=3(\lambda_0+p_2).
 \]
 
 \medskip
-{\large Аномальный случай $\lambda_0=0$ отбрасывается.\\}
+{\large $\lambda_0=0$ невозможно.\\}
 
-Тогда $g(u)=-p_1u_1-p_2u_2$, а условие по $T$ даёт $g(\hat u)=0$.\\
-
-Так как $(0,0)\in U$ и $g(0,0)=0$, то $\min_U g=0$ $\Rightarrow$ значения во всех вершинах
-неотрицательны:
+$g=-p_1u_1-p_2u_2$, $g(\hat u)=0$, $(0,0)\in U$, $g(0,0)=0$
+$\Rightarrow \min_U g=0$ $\Rightarrow$
 \[
--9p_1\ge0,\qquad -3p_2\ge0,\qquad 3p_2\ge0
-\quad\Longrightarrow\quad p_1\le0,\quad p_2=0 .
+-9p_1\ge0,\quad -3p_2\ge0,\quad 3p_2\ge0
+\ \Rightarrow\ p_1\le0,\ p_2=0.
 \]
-Если $p_1=0$, то $p\equiv0$, откуда $\lambda_1=\lambda_2=\lambda_3=\lambda_4=0$, и вместе с
-$\lambda_0=0$ --- нулевой набор, противоречие нетривиальности $\Rightarrow$ $p_1<0$, и
-\[
-g(u)=|p_1|u_1\ge0,\qquad \min_U g=0\iff u_1=0
-\quad\Longrightarrow\quad \hat u_1\equiv0 .
-\]
-Но тогда $\int_0^T\hat u_1\,dt=0\neq8$ --- противоречие с граничными условиями.\\
+$p_1=0\Rightarrow p\equiv0\Rightarrow\lambda_1=\dots=\lambda_4=0$
+(вместе с $\lambda_0=0$) --- нулевой набор, $\Rightarrow\!\Leftarrow$.\\
 
-Итак, $\lambda_0>0$ (нормальный случай); положим $\lambda_0=1$.
+Значит $p_1<0$: $\ g=|p_1|u_1\ge0$, $\ \min_U g=0\iff u_1=0$
+$\Rightarrow \hat u_1\equiv0$, $\ \int_0^T\hat u_1=0\ne8$ --- $\Rightarrow\!\Leftarrow$.\\
+
+Значит $\lambda_0>0$.\\
 
 \medskip
-{\large Нормальный случай.\\}
+{\large Нормальный случай: $\lambda_0>0$; нормируем $\lambda_0=1$.\\}
 
 Оптимум лежит на ребре
-$[V_1V_2]=\{u_1+3u_2=9,\ u_2\in[0,3]\}$ (см. стр.~3), значит $g$ постоянна на нём\\
-
-и минимальна: $g(V_1)=g(V_2)=\min=-\lambda_0$, откуда:
+$[V_1V_2]=\{u_1+3u_2=9,\ u_2\in[0,3]\}$ (см.~стр.~3): на нём
+$g(V_1)=g(V_2)=\min g=-\lambda_0$, откуда
 \[
 9(\lambda_0-p_1)=-\lambda_0\ \Longrightarrow\ p_1=\tfrac{10}{9}\lambda_0,\qquad
 3(\lambda_0-p_2)=-\lambda_0\ \Longrightarrow\ p_2=\tfrac{4}{3}\lambda_0 .
 \]
-Остальные вершины не минимальны: $g(V_3)=7\lambda_0>-\lambda_0$, $g(0,0)=0>-\lambda_0$.\\
+Остальные кандидаты не минимальны:
+$g(V_3)=7\lambda_0>-\lambda_0$, $g(0,0)=0>-\lambda_0$.\\
 
 Минимум достигается \textbf{на всём ребре} --- вырожденность: ПМП не выделяет
 единственную вершину.\\
@@ -130,25 +147,29 @@ L_T=\lambda_0\bigl(1+\hat u_1+|\hat u_2|\bigr)-p_1\hat u_1-p_2\hat u_2=0
 \newpage
 %=============================== СТРАНИЦА 3 ===============================
 \begin{center}
-\begin{minipage}{0.6\textwidth}\centering
+\begin{minipage}{0.66\textwidth}\centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[line width=0.5pt,x=0.9cm,y=0.9cm]
   \fill[black!8] (9,0)--(0,3)--(0,-3)--cycle;
   \draw (9,0)--(0,3)--(0,-3)--cycle;
   \draw[line width=1.6pt] (9,0)--(0,3);
+  \draw[line width=1.1pt] (0,3)--(0,-3);
   \draw[ax] (-1,0)--(10,0) node[below] {\small $u_1$};
   \draw[ax] (0,-3.6)--(0,3.6) node[left] {\small $u_2$};
   \fill (9,0) circle (2pt); \node[below right] at (9,0) {\small $V_1(9,0)$};
   \fill (0,3) circle (2pt); \node[above right] at (0,3) {\small $V_2(0,3)$};
   \fill (0,-3) circle (2pt); \node[below right] at (0,-3) {\small $V_3(0,-3)$};
+  \fill (0,0) circle (2.4pt);
+  \node[right] at (0.15,0.35) {\small $(0,0)$ --- вершина $U_\pm$};
+  \node[right] at (0.15,-0.35) {\small (не вершина $U$: лежит на $V_2V_3$)};
   \fill ({36/7},{9/7}) circle (2.4pt);
   \node[right] at ({36/7},{9/7}) {\small представитель $(\tfrac{36}{7},\tfrac{9}{7})$};
-  \node[left] at (-0.2,0) {\small $u_1=0$};
   \node[above right] at (4.6,1.6) {\small $u_1+3u_2=9$};
   \node[below right] at (4.6,-1.9) {\small $u_1-3u_2=9$};
   \node[align=center] at (4.5,-4.3)
-    {\small жирное ребро --- множество минимума $g$\\[-1pt]
-     \small (оптимальные управления лежат на нём)};
+    {\small жирное ребро $V_1V_2$ --- множество минимума $g$\\[-1pt]
+     \small (оптимальные управления лежат на нём);\\[-1pt]
+     \small $(0,0)$ --- вершина полу-треугольников $U_+$ и $U_-$};
 \end{tikzpicture}}
 \end{minipage}
 \end{center}
@@ -240,12 +261,11 @@ u_2\equiv\frac{2}{T}=\frac{9}{7},\qquad u_1\equiv9-\frac{27}{7}=\frac{36}{7}.
 \lambda_0=1,\ p_1=\tfrac{10}{9},\ p_2=\tfrac{4}{3}:\qquad
 L_T=\frac{52}{7}-\frac{10}{9}\cdot\frac{36}{7}-\frac{4}{3}\cdot\frac{9}{7}
 =\frac{52}{7}-\frac{40}{7}-\frac{12}{7}=0\ \checkmark
-\quad\text{(условие по $T$)}
 \]
 \[
 J=\Bigl(1+\frac{36}{7}+\frac{9}{7}\Bigr)\cdot\frac{14}{9}
 =\frac{52}{7}\cdot\frac{14}{9}=\frac{104}{9}\ \checkmark
-\]\\
+\]
 
 {\large Минимальность и строгость:} оценка $J\ge\frac{104}{9}$ получена без ПМП
 (только из $\int u_1=8$, $u_1\le9-3|u_2|$, $A\ge2$), поэтому найденное значение ---

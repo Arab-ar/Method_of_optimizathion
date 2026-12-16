@@ -36,7 +36,11 @@ $$
 $$
 
 $$
-\hat u(t) = \begin{cases} -2, & 0\le t<t_1 \\ 0, & t_1\le t<t_2 \\ 6, & t_2\le t\le\hat T \end{cases}
+\hat u(t) = \begin{aligned}
+&-2, && 0\le t<t_1,\\
+&0,  && t_1\le t<t_2,\\
+&6,  && t_2\le t\le\hat T.
+\end{aligned}
 $$
 
 $$

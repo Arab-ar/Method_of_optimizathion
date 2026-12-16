@@ -1,0 +1,466 @@
+% !TEX program = pdflatex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \setmainfont{Liberation Serif}
+  \setmathfont{latinmodern-math.otf}
+\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\rubric}[1]{\par\smallskip{\large\bfseries #1}\par\smallskip}
+
+\begin{document}
+
+{\large\bfseries 31)}\quad
+\[
+\int_0^T(1+|u|)\,dt\to\min,
+\qquad
+\dot x_1=x_2,\quad \dot x_2=u,\quad u\in[-2,6],
+\]
+\[
+x_1(0)=-2,\quad x_2(0)=7,\qquad x_1(T)=x_2(T)=0.
+\]
+
+\rubric{1. Условия.\\}
+
+Из $\dot x_2=u$ и концов:
+\[
+\int_0^T u\,dt=x_2(T)-x_2(0)=-7. \tag{1}
+\]
+Из $\dot x_1=x_2$:
+\[
+0=x_1(T)=-2+\int_0^T x_2(t)\,dt
+=-2+7T+\int_0^T(T-t)u(t)\,dt .
+\]
+С учётом (1):
+\[
+\int_0^T t\,u(t)\,dt=-2. \tag{2}
+\]
+Функционал:
+\[
+J=T+\int_0^T|u(t)|\,dt. \tag{3}
+\]
+
+\rubric{2. Расширенный функционал и стационарность.}
+
+\[
+\mathcal L
+=\int_0^T\Bigl[\lambda_0(1+|u|)
++p_1(\dot x_1-x_2)+p_2(\dot x_2-u)\Bigr]dt,
+\qquad \lambda_0\ge0,
+\]
+где \(p_1,p_2\) --- множители (можно считать \(p=(p_1,p_2)\) строкой).\\
+
+Концы закреплены, поэтому
+граничных условий на \(p\) нет.\\
+
+\textbf{Условие нетривиальности:}
+\[
+(\lambda_0,p)\ne(0,0).
+\]
+
+\textbf{Стационарность по \(x\):}
+\[
+\dot p_1=0,\qquad \dot p_2=-p_1. \tag{4}
+\]
+Следовательно, \(p_2(t)\) --- линейная функция.\\
+
+\textbf{Условие по \(u\):}
+\[
+\hat u(t)\in\arg\min_{u\in[-2,6]}
+\bigl(\lambda_0|u|-p_2(t)u\bigr). \tag{5}
+\]
+
+\newpage
+\medskip
+\textbf{Стационарность по \(T\).\\}
+
+Пусть
+\[
+F(t,x,\dot x,u)
+=\lambda_0(1+|u|)+p_1(\dot x_1-x_2)+p_2(\dot x_2-u).
+\]
+При вариации \(T\to T+\delta T\) конец закреплён:
+\[
+x(T)=0,\qquad x(T+\delta T)=0
+\quad\Longrightarrow\quad
+\delta x(T)=-\dot x(T)\,\delta T
+=-\binom{0}{\hat u(T)}\,\delta T .
+\]
+Вариация расширенного функционала:
+\[
+\delta_T\mathcal L
+=\bigl[F(T)-p(T)\dot x(T)\bigr]\delta T,
+\]
+так как \(\delta x(0)=0\), а интегральный член исчезает в силу
+стационарности по \(x\) и \(u\).\\
+
+В точке \(T\):
+\[
+x(T)=0,\qquad
+\dot x_1(T)=x_2(T)=0,\qquad
+\dot x_2(T)=\hat u(T),
+\]
+поэтому
+\[
+F(T)=\lambda_0\bigl(1+|\hat u(T)|\bigr),
+\qquad
+p(T)\dot x(T)=p_2(T)\hat u(T).
+\]
+
+Условие стационарности по \(T\):
+\[
+\boxed{\ 
+0=\partial_T\mathcal L
+=\lambda_0\bigl(1+|\hat u(T)|\bigr)
+-p_2(T)\hat u(T).
+\ } \tag{6}
+\]
+
+В нормальном случае \(\lambda_0=1\), на последней дуге \(\hat u=6\):
+\[
+1+6-6p_2(T)=0
+\quad\Longrightarrow\quad
+p_2(T)=\frac76.
+\]
+
+На дуге \(\hat u=0\):
+\[
+p_2(a)=-1,\qquad p_2(a+b)=1,\qquad
+\dot p_2=\frac{2}{b},
+\]
+откуда на последней дуге длины \(c\):
+\[
+p_2(T)=1+\frac{2c}{b}=\frac76
+\quad\Longrightarrow\quad
+b=12c.
+\]
+
+При \(\lambda_0=0\) условие (6) даёт
+\[
+-p_2(T)\hat u(T)=0,
+\]
+что несовместимо с последней дугой \(\hat u=6\) и \(p_2(T)>0\).
+
+\newpage
+\rubric{3. Случай \(\lambda_0=0\) (аномальный).\\}
+
+Здесь (5) превращается в:
+\[
+\hat u(t)\in\arg\min_{u\in[-2,6]}\bigl(-p_2(t)u\bigr).
+\]
+Поэтому:
+\[
+p_2<0\Rightarrow u=-2,\qquad
+p_2>0\Rightarrow u=6,\qquad
+p_2=0\Rightarrow u\in[-2,6].
+\]
+Так как \(p_2\) линейна, возможны следующие варианты.\\
+
+\textbf{3.1. \(p_2<0\) на всём \([0,T]\).\\}
+
+Тогда \(u\equiv-2\), из (1) \(T=7/2\), но
+\[
+\int_0^T t u\,dt=-T^2=-\frac{49}{4}\ne-2.
+\]
+Противоречие.\\
+
+\textbf{3.2. \(p_2>0\) на всём \([0,T]\).\\}
+
+Тогда \(u\equiv6\), и \(\int_0^T u\,dt>0\ne-7\).\\
+
+\textbf{3.3. \(p_2\) убывает: \(p_2>0\) сначала, затем \(p_2<0\).}
+Тогда
+\[
+u=6\ \text{на }[0,d],\qquad u=-2\ \text{на }[d,d+a].
+\]
+Из (1):
+\[
+6d-2a=-7\quad\Longrightarrow\quad a=\frac72+3d. \tag{6a}
+\]
+Из (2):
+\[
+6\int_0^d t\,dt-2\int_d^{d+a}t\,dt=-2.
+\]
+После подстановки (6a):
+\[
+12d^2+28d+\frac{41}{4}=0,
+\]
+что невозможно при \(d\ge0\).\\
+
+\textbf{3.4. \(p_2\) возрастает: \(p_2<0\) сначала, затем \(p_2>0\).}
+Тогда
+\[
+u=-2\ \text{на }[0,a],\qquad u=6\ \text{на }[a,a+c].
+\]
+Из (1):
+\[
+-2a+6c=-7\quad\Longrightarrow\quad a=\frac72+3c. \tag{7}
+\]
+Из (2):
+\[
+-2\int_0^a t\,dt+6\int_a^{a+c}t\,dt=-2.
+\]
+С учётом (7):
+\[
+-a^2+3c(2a+c)=-2
+\quad\Longrightarrow\quad
+12c^2=\frac{41}{4},
+\]
+\[
+c=\sqrt{\frac{41}{48}},\qquad a=\frac72+3c.
+\]
+Тогда \(T=a+c=\frac72+4c\) и
+\[
+J_{\rm abn}=T+2a+6c
+=\frac{21}{2}+16\sqrt{\frac{41}{48}}
+ \tag{8}
+\]
+Это единственный допустимый аномальный экстремал по \(x,u\).\\
+
+Однако условие (6) при \(\lambda_0=0\) даёт
+\[
+-p_2(T)\hat u(T)=0.
+\]
+В этом случае \(p_2(T)>0\) и \(\hat u(T)=6\), поэтому (6) не выполнено: полным экстремалом он не является.\\
+
+\textbf{3.5. \(p_2\equiv0\).}
+Тогда \(p_1=0\) и \(p\equiv0\); вместе с \(\lambda_0=0\) это даёт тривиальный набор множителей.\\
+
+\rubric{4. Случай \(\lambda_0>0\) (нормальный).\\}
+
+Нормируем \(\lambda_0=1\). Тогда
+\[
+\hat u(t)\in\arg\min_{u\in[-2,6]}\bigl(|u|-p_2(t)u\bigr). \tag{9}
+\]
+Положим \(q(t)=p_2(t)\).\\
+
+(9):
+\[
+\hat u(t)=
+\begin{cases}
+-2,& q(t)<-1,\\
+0,& -1<q(t)<1,\\
+6,& q(t)>1.
+\end{cases} \tag{10}
+\]
+При \(q=-1\) минимум достигается на любом \(u\in[-2,0]\);
+при \(q=1\) --- на любом \(u\in[0,6]\).\\
+
+Так как \(q\) линейна, возможны следующие варианты.\\
+
+\textbf{4.1. \(q\) возрастает.\\}
+
+Тогда последовательность дуг:
+\[
+u=-2\ \text{на }[0,a],\qquad
+u=0\ \text{на }[a,a+b],\qquad
+u=6\ \text{на }[a+b,a+b+c].
+\]
+Обозначим \(T=a+b+c\), \(a,b,c\ge0\). Из (1):
+\[
+-2a+6c=-7\quad\Longrightarrow\quad a=\frac72+3c. \tag{11}
+\]
+Из (2):
+\[
+-a^2+3c\bigl(2T-c\bigr)=-2. \tag{12}
+\]
+Из (12):
+\[
+T=\frac{41}{24c}+\frac72+2c, \tag{13}
+\]
+\[
+b=T-a-c=\frac{41}{24c}-2c\ge0
+\quad\Longrightarrow\quad
+c^2\le\frac{41}{48}. \tag{14}
+\]
+
+При этом \(c>0\): при \(c=0\) условие (12) даёт \(a^2=2\), а (11) --- \(a=7/2\), противоречие; \(a=0\) невозможно из (11).\\
+
+Функционал:
+\[
+J(c)=T+2a+6c
+=\frac{41}{24c}+\frac{21}{2}+14c. \tag{15}
+\]
+
+Минимизация:
+\[
+J'(c)=-\frac{41}{24c^2}+14=0
+\quad\Longrightarrow\quad
+c^2=\frac{41}{336},
+\]
+\[
+c_*=\frac14\sqrt{\frac{41}{21}}.
+\]
+
+Обозначим
+\[
+\tau:=\sqrt{\frac{41}{21}}.
+\]
+
+Тогда
+\[
+c_*=\frac{\tau}{4},\qquad
+a_*=\frac72+\frac{3\tau}{4}
+=\frac{14+3\tau}{4},
+\]
+\[
+b_*=12c_*=3\tau,\qquad
+a_*+b_*=\frac{14+15\tau}{4},
+\]
+\[
+\hat T=\frac72+4\tau=\frac{14+16\tau}{4}.
+\]
+При этом \(c_*^2=41/336<41/48\), то есть \(b_*>0\).\\
+
+Значение функционала:
+\[
+J_*=J(c_*)=\frac{21}{2}+7\tau
+\approx20.281. \tag{16}
+\]
+
+\textbf{4.2. \(q\) убывает.\\}
+
+Тогда последовательность дуг:
+\[
+u=6\ \text{на }[0,d],\qquad
+u=0\ \text{на }[d,d+b],\qquad
+u=-2\ \text{на }[d+b,d+b+a].
+\]
+Из (1):
+\[
+6d-2a=-7\quad\Longrightarrow\quad a=\frac72+3d. \tag{17}
+\]
+Из (2), обозначив \(s=d+b\ge d\ge0\):
+\[
+6\int_0^d t\,dt-2\int_s^{s+a}t\,dt=-2
+\quad\Longrightarrow\quad
+2as=3d^2-a^2+2.
+\]
+Но с учётом (17):
+\[
+3d^2-a^2+2
+=-6d^2-21d-\frac{41}{4}<0,
+\]
+тогда как \(2as\ge0\).\\
+
+Противоречие.\\
+
+Значит, убывающий случай невозможен.\\
+
+\newpage
+\textbf{4.3. Особые дуги.\\}
+
+Случай \(q\equiv1\): \(u\in[0,6]\), значит \(\int_0^T u\,dt\ge0\ne-7\).\\
+
+Случай \(q\equiv-1\): \(u\in[-2,0]\). Положим \(v=-u\in[0,2]\); тогда из (1)--(2):
+\[
+\int_0^T v\,dt=7,\qquad \int_0^T t\,v\,dt=2.
+\]
+
+При \(0\le v\le2\) минимально возможное значение \(\int_0^T t v\,dt\) при \(\int v=7\) достигается при \(v=2\) на \([0,7/2]\) и равно:
+\[
+\int_0^{7/2}2t\,dt=\frac{49}{4}>2.
+\]
+
+Противоречие.\\
+
+Случаи \(q\equiv0\) и \(|q|>1\) дают \(u=0\) или \(u=-2\) (при \(u=6\) противоречит (1)); для \(u=-2\) противоречит (2), для \(u=0\) --- (1), т.е. невозможны по (1)--(2).\\
+
+\textbf{4.4. Граница \(b=0\).\\}
+
+Из (14) при \(c^2=41/48\) получаем \(b=0\), то есть:
+\[
+c=\sqrt{\frac{41}{48}},\qquad
+a=\frac72+3\sqrt{\frac{41}{48}},
+\]
+\[
+J=\frac{21}{2}+16\sqrt{\frac{41}{48}},
+\]
+что совпадает с аномальным значением (8).\\
+
+Однако при нормальном \(\lambda_0=1\) линейная функция \(q(t)\) не может мгновенно перейти от \(-1\) к \(1\), поэтому \(b=0\) не является нормальным экстремалом.\\
+
+Кроме того, \(J_{\rm abn}>J_*\).\\
+
+\newpage
+\rubric{5. Сравнение случаев и ответ.\\}
+
+Существование минимума: для допустимых \(u,T\)
+\[
+J=T+\int_0^T|u|\,dt\ge T+\left|\int_0^T u\,dt\right|=T+7,
+\]
+поэтому минимизирующая последовательность имеет ограниченные \(T\) и \(u\in[-2,6]\); слабая-* компактность и полунепрерывность снизу \(\int|u|\) дают существование минимума.\\
+
+Единственный кандидат с наименьшим значением --- нормальный экстремал \(4.1\):
+\[
+J_*=\frac{21}{2}+7\tau,\qquad
+\tau=\sqrt{\frac{41}{21}}.
+\]
+Аномальный экстремал даёт большее значение:
+\[
+J_{\rm abn}=\frac{21}{2}+16\sqrt{\frac{41}{48}}
+>J_*.
+\]
+
+Итак,
+\[
+\boxed{
+\begin{aligned}
+&\tau=\sqrt{\frac{41}{21}},\qquad
+\hat T=\frac72+4\tau,\\
+&\hat u(t)=
+\begin{cases}
+-2,&0\le t<\dfrac{14+3\tau}{4},\\[1mm]
+0,&\dfrac{14+3\tau}{4}\le t<\dfrac{14+15\tau}{4},\\[1mm]
+6,&\dfrac{14+15\tau}{4}\le t\le \hat T,
+\end{cases}\\
+&J_{\min}=\frac{21}{2}+7\tau
+=\frac{21}{2}+7\sqrt{\frac{41}{21}}
+\end{aligned}}
+\]
+Численно:
+\[
+\tau\approx1.39728,\qquad
+\hat T\approx9.0891,
+\]
+
+\[
+t_1=\frac{14+3\tau}{4}\approx4.548,\qquad
+t_2=\frac{14+15\tau}{4}\approx8.740.
+\]
+
+\rubric{6. Проверка.}
+
+\[
+-2a+6c=-7,\qquad
+\int_0^{\hat T}t\,\hat u(t)\,dt=-2,
+\]
+\[
+\hat x_2(\hat T)=7+\int_0^{\hat T}\hat u(t)\,dt=0,
+\]
+\[
+\hat x_1(\hat T)=-2+\int_0^{\hat T}\hat x_2(t)\,dt=0.
+\]
+Все моментные условия выполнены; функционал равен
+\[
+J=\hat T+2a+6c=\frac{21}{2}+7\tau.
+\]
+Стационарность по \(T\): при \(\lambda_0=1\), \(\hat u(T)=6\),
+\[
+p_2(T)=\frac76,\qquad
+\lambda_0\bigl(1+|\hat u(T)|\bigr)-p_2(T)\hat u(T)
+=7-6\cdot\frac76=0.
+\]
+
+\end{document}

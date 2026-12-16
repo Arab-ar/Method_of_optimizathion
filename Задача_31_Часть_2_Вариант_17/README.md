@@ -43,7 +43,6 @@ $$
 \end{cases}
 $$
 
-
 $$
 t_1=\frac{14+3\tau}{4}\approx4.548,\qquad t_2=\frac{14+15\tau}{4}\approx8.740.
 $$

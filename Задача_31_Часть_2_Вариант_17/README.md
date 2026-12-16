@@ -37,8 +37,7 @@ $$\hat u(t)=\begin{cases}-2,&0\le t<t_1,\\0,&t_1\le t<t_2,\\6,&t_2\le t\le\hat T
 ## Анимации (Maple)
 
 **1. Управление $u(t)$**:
-![Управление]
-(images/anim_u.gif)
+![Управление](images/anim_u.gif)
 
 Дуги $-2\to 0\to 6$; пунктиры — переключения $t_1\approx 4.55$, $t_2\approx 8.74$; бегущая точка с текущим $t$.
 

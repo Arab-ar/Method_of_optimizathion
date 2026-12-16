@@ -30,10 +30,24 @@ $$\dot x_1=x_2,\quad \dot x_2=u,\quad u\in[-2,6],\qquad x(0)=(-2,7),\quad x(T)=0
 5. **Существование и проверка**: $J\ge T+7$ (коэрцитивность), моментные условия и стационарность по $T$ выполнены точно; единственный экстремал ⟹ абсолютный минимум.
 
 ## Ответ
-$$\tau=\sqrt{\tfrac{41}{21}}\approx1.39728,\qquad \hat T=\tfrac72+4\tau\approx9.0891,\qquad J_{\min}=\tfrac{21}{2}+7\tau\approx20.281.$$
-$$\hat u(t)=\begin{cases}-2,&0\le t<t_1,\\0,&t_1\le t<t_2,\\6,&t_2\le t\le\hat T,\end{cases}\qquad t_1=\frac{14+3\tau}{4}\approx4.548,\quad t_2=\frac{14+15\tau}{4}\approx8.740.$$
-Длительности дуг: $a=\frac{14+3\tau}{4}$, $b=3\tau$, $c=\frac{\tau}{4}$ (причём $b=12c$), $p_2(\hat T)=\frac76$.
 
+$$
+\tau=\sqrt{\frac{41}{21}}\approx1.39728,\qquad \hat T=\frac72+4\tau\approx9.0891,\qquad J_{\min}=\frac{21}{2}+7\tau\approx20.281.
+$$
+
+$$
+\hat u(t)=\begin{cases}
+-2,&0\le t<t_1,\\
+0,&t_1\le t<t_2,\\
+6,&t_2\le t\le\hat T,
+\end{cases}
+$$
+
+$$
+t_1=\frac{14+3\tau}{4}\approx4.548,\qquad t_2=\frac{14+15\tau}{4}\approx8.740.
+$$
+
+Длительности дуг: $a=\dfrac{14+3\tau}{4}$, $b=3\tau$, $c=\dfrac{\tau}{4}$ (причём $b=12c$), $p_2(\hat T)=\dfrac76$.
 ## Анимации (Maple)
 
 **1. Управление $u(t)$**:

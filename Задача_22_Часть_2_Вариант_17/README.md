@@ -1,6 +1,6 @@
-# Задача 22 — оптимальное быстродействие для осциллятора
+# Задача 22 — оптимальное быстродействие
 
-LaTeX-конспект решения задачи $T\to\min$:
+$T\to\min$:
 
 $$\dot x_1=x_2+u_1,\quad \dot x_2=-x_1+u_2,\qquad |u_1|\le 1,\ \ 0\le u_2\le 1,\qquad x(0)=\xi,\ \ x(T)=0.$$
 
@@ -10,20 +10,8 @@ $$\dot x_1=x_2+u_1,\quad \dot x_2=-x_1+u_2,\qquad |u_1|\le 1,\ \ 0\le u_2\le 1,\
 3. **Структура управления**: максимум опорной функции прямоугольника $W$ по вершинам, переключения каждые $\pi/2$, цикл $w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}$.
 4. **Обратный ход и клетки $\mathcal M_k^{(j)}$**: повороты вокруг $c_1=1-i,\ c_2=1+i,\ c_3=i,\ c_4=-i$; границы $\Gamma^{(j)},\Delta^{(j)}$.
 5. **Достаточность**: интеграл Аумана, опорный ковектор к множеству достижимости $\mathcal R_T$ ⟹ абсолютный строгий сильный минимум.
-6. Три рисунка на TikZ: прямоугольник $W$ и ковектор, графики $p$ и управлений, карта клеток.
 
 ## Ответ
 $$\hat u_1=\mathrm{sign}\,\cos(t-\varphi),\qquad \hat u_2=\frac{1-\mathrm{sign}\,\sin(t-\varphi)}{2},$$
 $$k\ge 1:\quad \hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad \varphi=\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi},$$
 где $(k,j,\alpha,\beta)$ определяются клеткой $\mathcal M_k^{(j)}\ni\xi$; при $k=0$: $\hat T=\alpha$.
-
-## Сборка
-```bash
-pdflatex main.tex     # работает также lualatex / xelatex (ветка iftex)
-```
-Нужны: `geometry`, `amsmath`, `amssymb`, `graphicx`, `iftex`, `tikz` (`arrows.meta`, `calc`);
-шрифты — `tempora` + `newtxmath` (pdfTeX) либо `Liberation Serif` + `latinmodern-math.otf` (Lua/XeLaTeX).
-Проще всего: TeX Live (full) или MiKTeX с автоустановкой пакетов.
-
-## Файлы
-- `main.tex` — весь документ (A4, 12pt), вся графика на TikZ, внешних изображений нет.

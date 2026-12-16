@@ -37,9 +37,9 @@ $$
 
 $$
 \hat u(t)=\begin{cases}
--2,&0\le t<t_1,\\
-0,&t_1\le t<t_2,\\
-6,&t_2\le t\le\hat T,
+-2, & 0\le t<t_1,\\
+0,  & t_1\le t<t_2,\\
+6,  & t_2\le t\le\hat T,
 \end{cases}
 $$
 
@@ -48,6 +48,7 @@ t_1=\frac{14+3\tau}{4}\approx4.548,\qquad t_2=\frac{14+15\tau}{4}\approx8.740.
 $$
 
 Длительности дуг: $a=\dfrac{14+3\tau}{4}$, $b=3\tau$, $c=\dfrac{\tau}{4}$ (причём $b=12c$), $p_2(\hat T)=\dfrac76$.
+
 ## Анимации (Maple)
 
 **1. Управление $u(t)$**:

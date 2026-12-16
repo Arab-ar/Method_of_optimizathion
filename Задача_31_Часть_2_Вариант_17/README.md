@@ -36,12 +36,13 @@ $$
 $$
 
 $$
-\hat u(t) = \begin{aligned}
-&-2, && 0\le t<t_1,\\
-&0,  && t_1\le t<t_2,\\
-&6,  && t_2\le t\le\hat T.
-\end{aligned}
+\hat{u}(t) = \begin{cases}
+-2, & 0 \le t < t_1 \\
+0, & t_1 \le t < t_2 \\
+6, & t_2 \le t \le \hat{T}
+\end{cases}
 $$
+
 
 $$
 t_1=\frac{14+3\tau}{4}\approx4.548,\qquad t_2=\frac{14+15\tau}{4}\approx8.740.

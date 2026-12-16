@@ -17,14 +17,6 @@ $$\hat u(t)=\begin{cases}-2,&0\le t<t_1,\\0,&t_1\le t<t_2,\\6,&t_2\le t\le\hat T
 Длительности дуг: $a=\frac{14+3\tau}{4}$, $b=3\tau$, $c=\frac{\tau}{4}$ (причём $b=12c$), $p_2(\hat T)=\frac76$.
 
 ## Анимации (Maple)
-Скрипт `Codes/animations.mpl` выводит **4 анимации подряд** (одиночные `display`, без `Array` — нет предупреждений `_AXIS[n]`; Maple 2016+). Экспорт в GIF (папку `assets/` создать заранее):
-```maple
-Export("assets/anim_u.gif",     AnimU):
-Export("assets/anim_x.gif",     AnimX):
-Export("assets/anim_phase.gif", AnimPh):
-Export("assets/anim_p2.gif",    AnimP):
-```
-либо ПКМ по анимации → **Export → GIF**.
 
 **1. Управление $u(t)$**:
 ![Управление](assets/anim_u.gif)

@@ -10,22 +10,25 @@ $$x(0)=\xi,\qquad x(T)=0.$$
 
 ---
 
-## 📊 Суть решения
+**Аппарат.** $p\in V^*$ — ковектор (строка), $pv$ — спаривание; $q=B^*p=pB$ — переключательная
+функция; $M(t)=s_W(q)$ — опорная функция $W$ (максимум — в вершине, чей конус нормалей содержит $q$).
 
-1. **Комплексная форма.** $z=x_1+ix_2,\ w=u_1+iu_2\Rightarrow\dot z=-iz+w$. Управление — **прямоугольник** $W=[-1,1]\times[0,1]$, вершины $w^{(1)}(1,1),\ w^{(2)}(-1,1),\ w^{(3)}(-1,0),\ w^{(4)}(1,0)$.
+**Необходимые условия.**
+- $\dot p=-pA$; при $A^T=-A$ ковектор вращается по часовой, $|p|=C>0$; переключения каждые $\pi/2$.
+- $\hat u_1=\operatorname{sign}p_1=\operatorname{sign}\cos(t-\varphi)$, $\hat u_2=\frac{1+\operatorname{sign}p_2}{2}=\frac{1-\operatorname{sign}\sin(t-\varphi)}{2}$.
+- Свободное $T$: $\lambda_0=p(T)\dot x(T)=\max_{u\in W}p(T)(A\hat x(T)+Bu)$;
+  автономность $\Rightarrow p(t)(A\hat x+B\hat u)\equiv\lambda_0=M(\hat T)\ge0$.
 
-2. **ПМП.** $\dot p=Ap\Rightarrow p=Ce^{-i(t-\varphi)}$ — вращение **по часовой**, $C>0$. Значит
+**Синтез — обратный ход из нуля.** $\zeta'=i\zeta-w$: поворот против часовой вокруг $c_j=-iw_j$:
+$c_1=1-i,\ c_2=1+i,\ c_3=i,\ c_4=-i$. Клетка $\mathcal M_k^{(j)}$: $k$ переключений, первая назад
+вершина $w^{(j)}$ (назад $w^{(j)}\to w^{(j+1)}\bmod 4$); дуги: последняя $\alpha$, первая $\beta$,
+средние $\pi/2$; $0<\alpha,\beta\le\pi/2$.
+- $k=0$: $\hat T=\alpha$, $\varphi=j\pi/2$ (не единственно).
+- $k\ge1$: $\hat T=\alpha+\beta+(k-1)\frac{\pi}{2}$, $\varphi=\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi}$.
 
-   $$\hat u_1=\mathrm{sign}\,\cos(t-\varphi),\qquad \hat u_2=\frac{1}{2}\left(1-\mathrm{sign}\,\sin(t-\varphi)\right),$$
+**Достаточность.** $\frac{d}{dt}(px)=pBu \Rightarrow -p(0)\xi=\int_0^T pBu\,dt\le\int_0^T M\,dt$;
+$M=|p_1|+\max(p_2,0)\ge0$, нули изолированы $\Rightarrow T\ge\hat T$; равенство $\Rightarrow u=\hat u$ п.в. —
+**абсолютный строгий сильный минимум**. Геометрия: $\mathcal R_T=\int_0^T(-e^{-As}B)W\,ds$
+(интеграл Аумана), $-p(0)$ — опорный ковектор к $\mathcal R_{\hat T}$ в точке $\xi$.
 
-   переключения каждые $\pi/2$, вершины идут $w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}$.
-
-3. **Синтез обратным ходом от нуля.** Повороты $F_c^\tau(z)=c+(z-c)e^{i\tau}$ вокруг $c_j=-iw^{(j)}$: $1-i,\ 1+i,\ i,\ -i$. Клетка $\mathcal M_k^{(j)}$ — $k+1$ дуг: крайние $\alpha,\beta\in(0,\pi/2]$, средние по $\pi/2$; $j$ — первая вершина **назад** по времени. $\mathcal M_0$ — четыре **дуги** (концы $(0,-2),(2,0),(1,1),(-1,-1)$), $\mathcal M_1$ — четыре клетки (углы $(4,0),(1,3),(-2,0),(1,-3)$).
-
-4. **Ответ.** По $\xi$ находим клетку $(k,j)$ и $\alpha,\beta$:
-
-   $$\hat T=\alpha+\beta+(k-1)\frac{\pi}{2},\qquad \varphi\equiv\beta+(j+k-1)\frac{\pi}{2}\pmod{2\pi}\quad(k\ge1);$$
-
-   при $k=0$: $\hat T=\alpha$, $\varphi=j\pi/2$ (не единственно, управление единственно).
-
-5. **Минимальность.** $\frac{d}{dt}(p\cdot x)=p\cdot u$ и $M=|p_1|+\max(p_2,0)>0$ п.в. $\Rightarrow T\ge\hat T$, равенство только при $u=\hat u$ — **абсолютный строгий сильный минимум**.
+**Алгоритм.** $\xi\Rightarrow(k,j)\Rightarrow(\alpha,\beta)\Rightarrow\hat T,\varphi$.

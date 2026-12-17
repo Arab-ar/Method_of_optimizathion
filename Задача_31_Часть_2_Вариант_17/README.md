@@ -1,7 +1,6 @@
 # Задача 31
 
 $$
-\textbf{31)}\qquad
 \int_0^T(1+|u|)\,dt\to\min,\qquad
 \dot x_1=x_2,\quad \dot x_2=u,\quad u\in[-2,6],
 $$

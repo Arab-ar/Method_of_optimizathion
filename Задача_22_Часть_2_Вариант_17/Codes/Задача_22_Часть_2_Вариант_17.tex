@@ -58,25 +58,27 @@ u\in W=[-1,1]\times[0,1],\qquad A^T=-A .
 \]
 так как $B=I_2$. Обозначим $M(t)=\max\limits_{u\in W}(\psi(t),u)$.
 
-\punkt{3}\ \textbf{Свободное время:}
+\punkt{3}\ \textbf{Стационарность по $T$:}
+Дифференцируя $\mathcal L$ по свободному верхнему пределу $T$ (с учётом производной интеграла и терминального члена $(\lambda_2,x(T))$), получаем:
 \[
-\delta x(T)=-\dot x(T)\,\delta T,\qquad \lambda_2=-\psi(T).
+0=\frac{d\mathcal L}{dT}
+=\bigl[\lambda_0+(\psi,\dot x-Ax-Bu)\bigr]_{t=T}
++(\lambda_2,\dot x(T)).
 \]
-Поскольку $(\psi,\dot x-Ax-Bu)\big|_T=0$,
+На допустимом процессе $\dot x-Ax-Bu=0$ и $\lambda_2=-\psi(T)$, поэтому
 \[
-0=\partial_T\mathcal L=\lambda_0+(\lambda_2,\dot x(T))
-=\lambda_0-(\psi(T),\dot x(T)),
+\lambda_0-(\psi(T),\dot x(T))=0.
 \]
+Так как $x(T)=0$, то $\dot x(T)=B\hat u(T)$, откуда
 \[
-\lambda_0=(\psi(T),A\hat x(T))+M(T).
+\lambda_0=(\psi(T),B\hat u(T))=M(T)\ge0.
 \]
-Система автономна: между переключениями
+Далее, система автономна: между переключениями
 $\frac{d}{dt}(\psi,Ax+Bu)=0$, а в точках переключения
 $(\psi,\hat u^+-\hat u^-)=0$. Поэтому
 \[
 (\psi(t),A\hat x(t)+B\hat u(t))\equiv\lambda_0.
 \]
-Так как $x(T)=0$, то $\lambda_0=M(T)\ge0$.
 
 \punkt{4}\ \textbf{Нетривиальность:}
 $(\lambda_0,\psi,\lambda_1,\lambda_2)\ne0$.
@@ -88,12 +90,16 @@ $(\lambda_0,\psi,\lambda_1,\lambda_2)\ne0$.
 \quad\Longrightarrow\quad
 \psi_1=C\cos(t-\varphi),\quad \psi_2=-C\sin(t-\varphi).
 \]
-Вектор $\psi$ вращается по часовой стрелке с единичной угловой скоростью,
-$|\psi|=|C|$.
+Вектор $\psi=(\psi_1,\psi_2)$ вращается по часовой стрелке: его скорость
+$\dot\psi=(\psi_2,-\psi_1)$ есть поворот $\psi$ на $-\frac{\pi}{2}$, то есть
+угловая скорость равна $-1$ (в момент $t=\varphi$ при $C>0$ вектор направлен вдоль
+$+O\psi_1$, а производная равна $(0,-C)$ и направлена вниз).
+При этом $|\psi|=|C|$.
 
-Если $C=0$, то $\psi\equiv0$, откуда $\lambda_1=\lambda_2=0$ и $\lambda_0=0$,
-что противоречит \punkt{4}. Значит $C\ne0$; заменой
-$\varphi\mapsto\varphi+\pi$ добиваемся $C>0$.
+Если $C=0$, то $\psi\equiv0$, откуда $\lambda_1=\psi(0)=0$, $\lambda_2=-\psi(T)=0$ и
+$\lambda_0=M(T)=0$, что противоречит \punkt{4}. Значит $C\ne0$.
+Если $C<0$, то заменой $\varphi\mapsto\varphi+\pi$ и $C\mapsto -C>0$ функции
+$\psi_1,\psi_2$ не меняются, поэтому без ограничения общности считаем $C>0$.
 
 \newpage
 \rubric{3. Структура оптимального управления}
@@ -122,11 +128,27 @@ M(t)=0\iff t\equiv\varphi+\tfrac\pi2\!\!\pmod{2\pi}.
 \[
 w^{(1)}=(1,1),\quad w^{(2)}=(-1,1),\quad w^{(3)}=(-1,0),\quad w^{(4)}=(1,0).
 \]
-Вращение по часовой $\Rightarrow$ знаки $(\psi_1,\psi_2)$ идут как
-$(+,+)\to(+,-)\to(-,-)\to(-,+)$, то есть
+Положим $\theta=t-\varphi$. При $C>0$ имеем $\psi_1=C\cos\theta$, $\psi_2=-C\sin\theta$.
+При росте $t$ (и $\theta$) знаки $(\psi_1,\psi_2)$ последовательно меняются на интервалах:
+\[
+\begin{array}{c|c|c}
+\theta \pmod{2\pi} & (\psi_1,\psi_2) & \hat u \\ \hline
+(-\frac{\pi}{2},\,0) & (+,+) & w^{(1)}=(1,1)\\
+(0,\,\frac{\pi}{2}) & (+,-) & w^{(4)}=(1,0)\\
+(\frac{\pi}{2},\,\pi) & (-,-) & w^{(3)}=(-1,0)\\
+(\pi,\,\frac{3\pi}{2}) & (-,+) & w^{(2)}=(-1,1)
+\end{array}
+\]
+В момент $\theta=0$ ($\psi_2=0,\ \psi_1>0$) происходит переключение
+$w^{(1)}\to w^{(4)}$; при $\theta=\frac{\pi}{2}$ ($\psi_1=0,\ \psi_2<0$) ---
+$w^{(4)}\to w^{(3)}$; при $\theta=\pi$ ($\psi_2=0,\ \psi_1<0$) ---
+$w^{(3)}\to w^{(2)}$; при $\theta=\frac{3\pi}{2}$ ($\psi_1=0,\ \psi_2>0$) ---
+$w^{(2)}\to w^{(1)}$.
+
+Итого вперёд по времени:
 \[
 w^{(1)}\to w^{(4)}\to w^{(3)}\to w^{(2)}\to w^{(1)}\to\cdots;
-\qquad\text{назад: } w^{(j)}\to w^{(j+1)}\pmod4 .
+\qquad\text{назад (в обратном времени): } w^{(j)}\to w^{(j+1)}\pmod4 .
 \]
 
 \begin{center}
